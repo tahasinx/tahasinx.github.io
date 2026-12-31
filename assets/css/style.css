@@ -4204,3 +4204,28 @@ body.dark .tokyo_tm_portfolio .portfolio_list li .inner.no-shot .work_initial {
 .tokyo_tm_modalbox .popup_details .work_links .tokyo_tm_button a span i {
 	margin-right: 6px;
 }
+
+/* ---------------------------------------------------- */
+/* ------------------   MOTION LAYER   ----------------- */
+/* ---------------------------------------------------- */
+
+.reveal-up {
+	opacity   : 0;
+	transform : translateY(24px);
+	transition: opacity .6s ease, transform .6s ease;
+}
+.reveal-up.revealed {
+	opacity  : 1;
+	transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+	.reveal-up {
+		opacity  : 1;
+		transform: none;
+		transition: none;
+	}
+}
+
+.tokyo_tm_portfolio .inner {
+	transition: transform .25s ease;
+}

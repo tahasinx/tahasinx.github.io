@@ -27,7 +27,7 @@
 
     <link rel="stylesheet" type="text/css" href="assets/css/plugins.css" />
     <link rel="stylesheet" type="text/css" href="assets/css/dark.css" />
-    <link rel="stylesheet" type="text/css" href="assets/css/style.css?v=1.0.2" />
+    <link rel="stylesheet" type="text/css" href="assets/css/style.css?v=1.0.3" />
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const body = document.body;
@@ -83,6 +83,9 @@
 
     <!-- WRAPPER ALL -->
     <div class="tokyo_tm_all_wrap" data-magic-cursor="show" data-enter="fadeInLeft" data-exit="">
+
+        <div class="mouse-cursor cursor-outer"></div>
+        <div class="mouse-cursor cursor-inner"></div>
 
         <!-- MOBILE MENU -->
         <div class="tokyo_tm_topbar">
@@ -700,12 +703,21 @@
                                         <span>Work</span>
                                         <h3>Selected Projects</h3>
                                     </div>
+                                    <div class="portfolio_filter">
+                                        <ul>
+                                            <li><a class="current" data-filter="*">All</a></li>
+                                            <li><a data-filter=".stack-dotnet">.NET</a></li>
+                                            <li><a data-filter=".stack-nextjs">Next.js</a></li>
+                                            <li><a data-filter=".stack-js">JavaScript</a></li>
+                                            <li><a data-filter=".stack-laravel">Laravel</a></li>
+                                        </ul>
+                                    </div>
                                 </div>
                             </div>
-                            <p class="work_intro">Fourteen apps, built end to end and shipped to GitHub: ERPs that run a real factory floor, computer vision that needs no cloud, and tools people actually open in a browser. Click any one to read what it does.</p>
+                            <p class="work_intro">Fourteen apps, built end to end and shipped to GitHub: ERPs that run a real factory floor, computer vision that needs no cloud, and tools people actually open in a browser. Click any one to read what it does, or filter by stack.</p>
                             <div class="list_wrapper">
                                 <ul class="portfolio_list">
-                                <li class="tokyo_tm_portfolio_animation_wrap" data-title="Karkhana" data-category="ERP &middot; Next.js">
+                                <li class="tokyo_tm_portfolio_animation_wrap stack-nextjs" data-title="Karkhana" data-category="ERP &middot; Next.js">
                                     <div class="inner">
                                         <a href="#" class="popup_info">
                                                 <img src="assets/img/work/karkhana-erp.png" alt="Karkhana">
@@ -724,7 +736,7 @@
                                         </div>
                                     </div>
                                 </li>
-                                <li class="tokyo_tm_portfolio_animation_wrap" data-title="Garments Floor" data-category="Shop Floor &middot; .NET">
+                                <li class="tokyo_tm_portfolio_animation_wrap stack-dotnet" data-title="Garments Floor" data-category="Shop Floor &middot; .NET">
                                     <div class="inner">
                                         <a href="#" class="popup_info">
                                                 <img src="assets/img/work/garments-floor.png" alt="Garments Floor">
@@ -743,7 +755,7 @@
                                         </div>
                                     </div>
                                 </li>
-                                <li class="tokyo_tm_portfolio_animation_wrap" data-title="Carbon Ledger" data-category="Sustainability &middot; Next.js">
+                                <li class="tokyo_tm_portfolio_animation_wrap stack-nextjs" data-title="Carbon Ledger" data-category="Sustainability &middot; Next.js">
                                     <div class="inner">
                                         <a href="#" class="popup_info">
                                                 <img src="assets/img/work/carbon-ledger.webp" alt="Carbon Ledger">
@@ -762,7 +774,7 @@
                                         </div>
                                     </div>
                                 </li>
-                                <li class="tokyo_tm_portfolio_animation_wrap" data-title="Loading Bay" data-category="Logistics &middot; Next.js">
+                                <li class="tokyo_tm_portfolio_animation_wrap stack-nextjs" data-title="Loading Bay" data-category="Logistics &middot; Next.js">
                                     <div class="inner">
                                         <a href="#" class="popup_info">
                                                 <img src="assets/img/work/loading-bay.webp" alt="Loading Bay">
@@ -781,7 +793,7 @@
                                         </div>
                                     </div>
                                 </li>
-                                <li class="tokyo_tm_portfolio_animation_wrap" data-title="Sharp Eye" data-category="Computer Vision &middot; .NET">
+                                <li class="tokyo_tm_portfolio_animation_wrap stack-dotnet" data-title="Sharp Eye" data-category="Computer Vision &middot; .NET">
                                     <div class="inner">
                                         <a href="#" class="popup_info">
                                                 <img src="assets/img/work/sharp-eye.webp" alt="Sharp Eye">
@@ -800,7 +812,7 @@
                                         </div>
                                     </div>
                                 </li>
-                                <li class="tokyo_tm_portfolio_animation_wrap" data-title="Paper Tray" data-category="Document AI &middot; .NET">
+                                <li class="tokyo_tm_portfolio_animation_wrap stack-dotnet" data-title="Paper Tray" data-category="Document AI &middot; .NET">
                                     <div class="inner">
                                         <a href="#" class="popup_info">
                                                 <img src="assets/img/work/paper-tray.webp" alt="Paper Tray">
@@ -819,7 +831,7 @@
                                         </div>
                                     </div>
                                 </li>
-                                <li class="tokyo_tm_portfolio_animation_wrap" data-title="Quality Desk" data-category="Quality Mgmt &middot; .NET">
+                                <li class="tokyo_tm_portfolio_animation_wrap stack-dotnet" data-title="Quality Desk" data-category="Quality Mgmt &middot; .NET">
                                     <div class="inner">
                                         <a href="#" class="popup_info">
                                                 <img src="assets/img/work/quality-desk.webp" alt="Quality Desk">
@@ -838,7 +850,7 @@
                                         </div>
                                     </div>
                                 </li>
-                                <li class="tokyo_tm_portfolio_animation_wrap" data-title="Bearing Watch" data-category="Predictive Maintenance &middot; .NET">
+                                <li class="tokyo_tm_portfolio_animation_wrap stack-dotnet" data-title="Bearing Watch" data-category="Predictive Maintenance &middot; .NET">
                                     <div class="inner">
                                         <a href="#" class="popup_info">
                                                 <img src="assets/img/work/bearing-watch.webp" alt="Bearing Watch">
@@ -857,7 +869,7 @@
                                         </div>
                                     </div>
                                 </li>
-                                <li class="tokyo_tm_portfolio_animation_wrap" data-title="Asset Care" data-category="Maintenance &middot; .NET">
+                                <li class="tokyo_tm_portfolio_animation_wrap stack-dotnet" data-title="Asset Care" data-category="Maintenance &middot; .NET">
                                     <div class="inner">
                                         <a href="#" class="popup_info">
                                                 <img src="assets/img/work/asset-care.webp" alt="Asset Care">
@@ -876,7 +888,7 @@
                                         </div>
                                     </div>
                                 </li>
-                                <li class="tokyo_tm_portfolio_animation_wrap" data-title="Almirah" data-category="Cloud Storage &middot; Laravel">
+                                <li class="tokyo_tm_portfolio_animation_wrap stack-laravel" data-title="Almirah" data-category="Cloud Storage &middot; Laravel">
                                     <div class="inner">
                                         <a href="#" class="popup_info">
                                                 <img src="assets/img/work/almirah.webp" alt="Almirah">
@@ -895,7 +907,7 @@
                                         </div>
                                     </div>
                                 </li>
-                                <li class="tokyo_tm_portfolio_animation_wrap" data-title="QRShare" data-category="P2P File Transfer &middot; JS">
+                                <li class="tokyo_tm_portfolio_animation_wrap stack-js" data-title="QRShare" data-category="P2P File Transfer &middot; JS">
                                     <div class="inner no-shot">
                                         <a href="#" class="popup_info">
                                                 <span class="work_initial">Q</span>
@@ -914,7 +926,7 @@
                                         </div>
                                     </div>
                                 </li>
-                                <li class="tokyo_tm_portfolio_animation_wrap" data-title="Live Connect" data-category="WebRTC &middot; JS">
+                                <li class="tokyo_tm_portfolio_animation_wrap stack-js" data-title="Live Connect" data-category="WebRTC &middot; JS">
                                     <div class="inner no-shot">
                                         <a href="#" class="popup_info">
                                                 <span class="work_initial">LC</span>
@@ -933,7 +945,7 @@
                                         </div>
                                     </div>
                                 </li>
-                                <li class="tokyo_tm_portfolio_animation_wrap" data-title="Framecatcher" data-category="Browser Tool &middot; JS">
+                                <li class="tokyo_tm_portfolio_animation_wrap stack-js" data-title="Framecatcher" data-category="Browser Tool &middot; JS">
                                     <div class="inner no-shot">
                                         <a href="#" class="popup_info">
                                                 <span class="work_initial">F</span>
@@ -952,7 +964,7 @@
                                         </div>
                                     </div>
                                 </li>
-                                <li class="tokyo_tm_portfolio_animation_wrap" data-title="Vanilla SPA Framework" data-category="Framework &middot; JS">
+                                <li class="tokyo_tm_portfolio_animation_wrap stack-js" data-title="Vanilla SPA Framework" data-category="Framework &middot; JS">
                                     <div class="inner no-shot">
                                         <a href="#" class="popup_info">
                                                 <span class="work_initial">VS</span>
@@ -1102,7 +1114,8 @@
     <script src="assets/js/plugins.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-    <script src="assets/js/init.js?v=1.0.2"></script>
+    <script src="assets/js/init.js?v=1.0.3"></script>
+    <script src="assets/js/motion.js?v=1.0.0"></script>
     <script src="assets/js/email.js"></script>
     <script src="assets/js/block-context.js"></script>
     <!-- /SCRIPTS -->
