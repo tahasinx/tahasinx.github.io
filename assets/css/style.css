@@ -4143,3 +4143,64 @@ body.modal {
 		margin-bottom: 20px;
 	}
 }
+/* ---------------------------------------------------- */
+/* ------------------   WORK SECTION   ----------------- */
+/* ---------------------------------------------------- */
+
+.work_intro {
+	max-width    : 640px;
+	margin       : -10px 0 10px 0;
+	color        : #767676;
+	font-size    : 16px;
+	line-height  : 1.6;
+}
+body.dark .work_intro { color: #bbb; }
+
+.tokyo_tm_portfolio .portfolio_list li .inner {
+	aspect-ratio: 4 / 3;
+}
+.tokyo_tm_portfolio .portfolio_list li .inner.no-shot {
+	display        : flex;
+	align-items    : center;
+	justify-content: center;
+	background     : linear-gradient(135deg, #f3f3f3, #e4e4e4);
+}
+body.dark .tokyo_tm_portfolio .portfolio_list li .inner.no-shot {
+	background: linear-gradient(135deg, #3c3d42, #2c2d31);
+}
+.tokyo_tm_portfolio .portfolio_list li .inner.no-shot .work_initial {
+	font-family   : "Montserrat";
+	font-weight   : 800;
+	font-size     : 2.6rem;
+	letter-spacing: 1px;
+	color         : #000;
+	opacity       : .14;
+}
+body.dark .tokyo_tm_portfolio .portfolio_list li .inner.no-shot .work_initial {
+	color  : #fff;
+	opacity: .18;
+}
+
+.tokyo_tm_modalbox .popup_details .top_image {
+	aspect-ratio: 16 / 9;
+	min-height  : 220px;
+}
+
+.tokyo_tm_modalbox .popup_details .work_stack {
+	margin: 20px 0 0 0;
+}
+.tokyo_tm_modalbox .popup_details .work_links {
+	display  : flex;
+	flex-wrap: wrap;
+	gap      : 12px;
+	margin-top: 26px;
+}
+.tokyo_tm_modalbox .popup_details .work_links .tokyo_tm_button {
+	margin: 0;
+	width : auto;
+	float : none;
+	clear : none;
+}
+.tokyo_tm_modalbox .popup_details .work_links .tokyo_tm_button a span i {
+	margin-right: 6px;
+}
