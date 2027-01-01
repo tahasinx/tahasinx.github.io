@@ -1,493 +1,364 @@
 /*
- * Copyright (c) 2022 Marketify
- * Author: Marketify
- * This file is made for CURRENT TEMPLATE
-*/
-
-jQuery(document).ready(function () {
-
+ * Portfolio behaviour. No dependencies.
+ * (jQuery is still loaded, but only for the contact form in email.js.)
+ *
+ * The address is the state: #work, #about/experience, #work/karkhana. Every link
+ * is a plain link to one of those, so Back, refresh and sharing just work.
+ */
+(function () {
 	"use strict";
 
-	// here all ready functions
+	var root = document.documentElement;
+	var $ = function (s, c) { return (c || document).querySelector(s); };
+	var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+	var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-	tokyo_tm_modalbox();
-	tokyo_tm_page_transition();
-	tokyo_tm_trigger_menu();
-	tokyo_tm_service_popup();
-	tokyo_tm_modalbox_news();
-	tokyo_tm_modalbox_portfolio();
-	tokyo_tm_my_progress();
-	tokyo_tm_projects();
-	tokyo_tm_portfolio();
-	tokyo_tm_cursor();
-	tokyo_tm_imgtosvg();
-	tokyo_tm_popup();
-	tokyo_tm_data_images();
-	tokyo_tm_contact_form();
-	tokyo_tm_owl_carousel();
+	/* ---- Theme ------------------------------------------------------ */
 
-	jQuery(window).on('load', function () {
-		tokyo_tm_my_load();
-	});
+	// The new theme spreads from (x, y), where the cord was pulled
+	window.change_mode = function (x, y) {
+		var mode = root.classList.contains("dark") ? "light" : "dark";
+		var apply = function () { root.classList.toggle("dark", mode === "dark"); };
+		if (document.startViewTransition && !calm) {
+			root.style.setProperty("--x", x + "px");
+			root.style.setProperty("--y", y + "px");
+			root.style.setProperty("--r", Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + "px");
+			document.startViewTransition(apply);
+		} else apply();
+		try { localStorage.setItem("mode", mode); } catch (e) { }
+	};
 
-});
+	/* ---- Sections --------------------------------------------------- */
 
-// -----------------------------------------------------
-// ---------------   FUNCTIONS    ----------------------
-// -----------------------------------------------------
+	var sections = $$(".section");
+	var current = "home";
 
-// -----------------------------------------------------
-// --------------------   MODALBOX    ------------------
-// -----------------------------------------------------
+	function showSection(id) {
+		sections.forEach(function (s) { s.classList.toggle("is-current", s.id === id); });
+		$$(".nav a").forEach(function (a) {
+			if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "page");
+			else a.removeAttribute("aria-current");
+		});
+		current = id;
+		window.scrollTo(0, 0);
+	}
 
-function tokyo_tm_modalbox() {
-	"use strict";
+	function route(first) {
+		var parts = location.hash.slice(1).split("/");
+		var known = sections.some(function (s) { return s.id === parts[0]; });
+		if (parts[0] && !known && first !== true) return; // an in-page anchor such as the skip link
+		var id = known ? parts[0] : "home";
 
-	jQuery('.tokyo_tm_all_wrap').prepend('<div class="tokyo_tm_modalbox"><div class="box_inner"><div class="close"><a href="#"><i class="icon-cancel"></i></a></div><div class="description_wrap"></div></div></div>');
-}
-
-// -----------------------------------------------------
-// -------------   PAGE TRANSITION    ------------------
-// -----------------------------------------------------
-
-function tokyo_tm_page_transition() {
-
-	"use strict";
-
-	var section = jQuery('.tokyo_tm_section');
-	var allLi = jQuery('.transition_link li');
-	var button = jQuery('.transition_link a');
-	var wrapper = jQuery('.tokyo_tm_all_wrap');
-	var enter = wrapper.data('enter');
-	var exit = wrapper.data('exit');
-
-	button.on('click', function () {
-		var element = jQuery(this);
-		var href = element.attr('href');
-		if (element.parent().hasClass('tokyo_tm_button')) {
-			jQuery('.menu .transition_link a[href="' + href + '"]').trigger('click');
-			hashtag();
-			return false;
+		closeMenu();
+		if (service.open) service.close();
+		if (id !== current) {
+			showSection(id);
+			if (first !== true) shutter();
+			if (first !== true) $("#content").focus({ preventScroll: true });
 		}
-		var sectionID = jQuery(href);
-		var parent = element.closest('li');
-		if (!parent.hasClass('active')) {
-			allLi.removeClass('active');
-			wrapper.find(section).removeClass('animated ' + enter);
-			if (wrapper.hasClass('opened')) {
-				wrapper.find(section).addClass('animated ' + exit);
-			}
-			parent.addClass('active');
-			wrapper.addClass('opened');
-			wrapper.find(sectionID).removeClass('animated ' + exit).addClass('animated ' + enter);
-			jQuery(section).addClass('hidden');
-			jQuery(sectionID).removeClass('hidden').addClass('active');
-		}
-		return false;
+		if (id === "about") selectTab(parts[1]);
+		if (id === "work" && parts[1]) openProject(parts[1]); else closeProject();
+	}
+
+	// Covers the new section, then lifts off it strip by strip.
+	function shutter() {
+		if (calm) return;
+		var old = $(".shutter"), next = old.cloneNode(true);
+		next.hidden = false;
+		old.replaceWith(next); // a fresh node restarts the animation
+		next.lastElementChild.addEventListener("animationend", function () { next.hidden = true; });
+	}
+
+	/* ---- Menu (small screens) --------------------------------------- */
+
+	var menu = $("#menu");
+	var menuBtn = $(".menu_btn");
+
+	function setMenu(open) {
+		menu.classList.toggle("is-open", open);
+		menuBtn.setAttribute("aria-expanded", String(open));
+		menuBtn.textContent = open ? "Close" : "Menu";
+		document.body.classList.toggle("is-locked", open);
+		$("#content").inert = open;
+	}
+	function closeMenu() { if (menu.classList.contains("is-open")) setMenu(false); }
+
+	menuBtn.addEventListener("click", function () { setMenu(!menu.classList.contains("is-open")); });
+	document.addEventListener("click", function (e) {
+		if (e.target.closest("#menu a") || !e.target.closest("#menu, .topbar, .cord")) closeMenu();
 	});
-}
-
-// -----------------------------------------------------
-// ---------------   TRIGGER MENU    -------------------
-// -----------------------------------------------------
-
-function tokyo_tm_trigger_menu() {
-
-	"use strict";
-
-	var hamburger = jQuery('.tokyo_tm_topbar .trigger .hamburger');
-	var mobileMenu = jQuery('.tokyo_tm_mobile_menu');
-	var mobileMenuList = jQuery('.tokyo_tm_mobile_menu ul li a');
-
-	hamburger.on('click', function () {
-		var element = jQuery(this);
-
-		if (element.hasClass('is-active')) {
-			element.removeClass('is-active');
-			mobileMenu.removeClass('opened');
-		} else {
-			element.addClass('is-active');
-			mobileMenu.addClass('opened');
-		}
-		return false;
+	document.addEventListener("keydown", function (e) {
+		if (e.key === "Escape" && menu.classList.contains("is-open")) { closeMenu(); menuBtn.focus(); }
 	});
+	matchMedia("(max-width: 1040px)").addEventListener("change", closeMenu);
 
-	mobileMenuList.on('click', function () {
-		jQuery('.tokyo_tm_topbar .trigger .hamburger').removeClass('is-active');
-		mobileMenu.removeClass('opened');
-		return false;
-	});
-}
+	/* ---- About tabs ------------------------------------------------- */
 
-// -------------------------------------------------
-// -------------  SERVICE POPUP  -------------------
-// -------------------------------------------------
+	var tabs = $$(".tab");
 
-function tokyo_tm_service_popup() {
-
-	"use strict";
-
-	var modalBox = jQuery('.tokyo_tm_modalbox');
-	var button = jQuery('.tokyo_tm_services .tokyo_tm_full_link');
-	var closePopup = modalBox.find('.close');
-
-	button.on('click', function () {
-		var element = jQuery(this);
-		var parent = element.closest('.tokyo_tm_services .list ul li');
-		var elImage = parent.find('.popup_service_image').attr('src');
-		var title = parent.find('.title').text();
-		var content = parent.find('.service_hidden_details').html();
-		modalBox.addClass('opened');
-		modalBox.find('.description_wrap').html(content);
-		modalBox.find('.service_popup_informations').prepend('<div class="image"><img src="img/thumbs/4-2.jpg" alt="" /><div class="main" data-img-url="' + elImage + '"></div></div>');
-		tokyo_tm_data_images();
-		modalBox.find('.service_popup_informations .image').after('<div class="main_title"><h3>' + title + '</h3></div>');
-		return false;
-	});
-	closePopup.on('click', function () {
-		modalBox.removeClass('opened');
-		modalBox.find('.description_wrap').html('');
-		return false;
-	});
-}
-
-// -------------------------------------------------
-// -------------  MODALBOX NEWS  -------------------
-// -------------------------------------------------
-
-function tokyo_tm_modalbox_news() {
-
-	"use strict";
-
-	var modalBox = jQuery('.tokyo_tm_modalbox');
-	var list = jQuery('.tokyo_tm_news ul li');
-	var closePopup = modalBox.find('.close');
-
-	list.each(function () {
-		var element = jQuery(this);
-		var details = element.find('.list_inner').html();
-		var buttons = element.find('.details .title a,.tokyo_tm_full_link,.tokyo_tm_read_more a');
-		var mainImage = element.find('.main');
-		var imgData = mainImage.data('img-url');
-		var title = element.find('.title');
-		var titleHref = element.find('.title a').html();
-		buttons.on('click', function () {
-			jQuery('body').addClass('modal');
-			modalBox.addClass('opened');
-			modalBox.find('.description_wrap').html(details);
-			mainImage = modalBox.find('.main');
-			mainImage.css({ backgroundImage: 'url(' + imgData + ')' });
-			title = modalBox.find('.title');
-			title.html(titleHref);
-			tokyo_tm_imgtosvg();
-			return false;
+	function selectTab(name) {
+		var tab = tabs.filter(function (t) { return t.dataset.tab === name; })[0] || tabs[0];
+		tabs.forEach(function (t) {
+			var on = t === tab;
+			t.setAttribute("aria-selected", String(on));
+			t.tabIndex = on ? 0 : -1;
+			$("#tab-" + t.dataset.tab).hidden = !on;
+		});
+		var bar = tab.parentNode; // keep the chosen tab in view where the row scrolls
+		bar.scrollLeft = tab.offsetLeft - bar.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2;
+	}
+	function goTab(tab) {
+		history.replaceState(null, "", "#about" + (tab === tabs[0] ? "" : "/" + tab.dataset.tab));
+		selectTab(tab.dataset.tab);
+	}
+	tabs.forEach(function (tab, i) {
+		tab.addEventListener("click", function () { goTab(tab); });
+		tab.addEventListener("keydown", function (e) {
+			var to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+			if (to === undefined) return;
+			e.preventDefault();
+			to = tabs[(to + tabs.length) % tabs.length];
+			goTab(to);
+			to.focus();
 		});
 	});
-	closePopup.on('click', function () {
-		modalBox.removeClass('opened');
-		modalBox.find('.description_wrap').html('');
-		jQuery('body').removeClass('modal');
-		return false;
+
+	/* ---- Dialogs: shared behaviour ---------------------------------- */
+
+	function openDialog(d) {
+		d.showModal();
+		d.scrollTop = 0;
+		document.body.classList.add("is-locked");
+	}
+	$$("dialog").forEach(function (d) {
+		d.addEventListener("close", function () { document.body.classList.remove("is-locked"); });
 	});
-}
+	function wantsClose(d, e) { return e.target === d || e.target.closest("[data-close]"); }
 
-// -------------------------------------------------
-// -------------  MODALBOX PORTFOLIO  --------------
-// -------------------------------------------------
+	/* ---- Services --------------------------------------------------- */
 
-function tokyo_tm_modalbox_portfolio() {
+	var service = $("#service_sheet");
 
-	"use strict";
-
-	var modalBox = jQuery('.tokyo_tm_modalbox');
-	var button = jQuery('.tokyo_tm_portfolio .popup_info');
-
-	button.on('click', function () {
-		var element = jQuery(this);
-		var parent = element.closest('li');
-		var image = parent.find('.abs_image').data('img-url');
-		var details = parent.find('.details_all_wrap').html();
-		var title = parent.find('.entry').data('title');
-		var category = parent.find('.entry').data('category');
-		console.log(image);
-
-		modalBox.addClass('opened');
-		modalBox.find('.description_wrap').html(details);
-		modalBox.find('.popup_details').prepend('<div class="top_image"><img src="img/thumbs/4-2.jpg" alt="" /><div class="main" data-img-url="' + image + '"></div></div>');
-		modalBox.find('.popup_details .top_image').after('<div class="portfolio_main_title"><h3>' + title + '</h3><span>' + category + '</span><div>');
-		tokyo_tm_data_images();
-		return false;
+	$$(".card").forEach(function (card) {
+		$(".more", card).addEventListener("click", function () {
+			$("#service_sheet_title").textContent = $("h3", card).textContent;
+			$(".sheet_body", service).innerHTML = $(".card_more", card).innerHTML;
+			openDialog(service);
+			$("#service_sheet_title").focus();
+		});
 	});
-}
+	service.addEventListener("click", function (e) { if (wantsClose(service, e)) service.close(); });
 
-// -------------------------------------------------
-// -----------------    PORTFOLIO    ---------------
-// -------------------------------------------------
+	/* ---- Work ------------------------------------------------------- */
 
-function tokyo_tm_projects() {
+	var projects = $$(".project");
+	var filters = $$(".filters button");
 
-	"use strict";
+	filters.forEach(function (btn) {
+		btn.addEventListener("click", function () {
+			var key = btn.dataset.filter, shown = 0;
+			filters.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+			projects.forEach(function (p) {
+				p.hidden = key !== "*" && !p.classList.contains(key);
+				if (!p.hidden) shown++;
+			});
+			$("#filter_status").textContent = shown + " projects shown";
+		});
+	});
 
-	jQuery('.tokyo_tm_portfolio_animation_wrap').each(function () {
-		jQuery(this).on('mouseenter', function () {
-			if (jQuery(this).data('title')) {
-				jQuery('.tokyo_tm_portfolio_titles').html(jQuery(this).data('title') + '<span class="work__cat">' + jQuery(this).data('category') + '</span>');
-				jQuery('.tokyo_tm_portfolio_titles').addClass('visible');
-			}
+	var sheet = $("#project_sheet");
+	var openSlug = null;
 
-			jQuery(document).on('mousemove', function (e) {
-				jQuery('.tokyo_tm_portfolio_titles').css({
-					left: e.clientX - 10,
-					top: e.clientY + 25
+	function openProject(slug) {
+		var item = projects.filter(function (p) { return p.dataset.slug === slug; })[0];
+		if (!item || (sheet.open && openSlug === slug)) return;
+		openSlug = slug;
+
+		var img = $(".shot:not(.shot_icon) img", item), big = $(".sheet_shot img", sheet);
+		sheet.classList.toggle("no-shot", !img);
+		if (img) {
+			["width", "height", "alt"].forEach(function (a) { big.setAttribute(a, img.getAttribute(a)); });
+			big.sizes = "(max-width: 860px) 100vw, 790px";
+			big.srcset = img.srcset;
+			big.src = img.src;
+		}
+		$("#sheet_title").textContent = $("strong", item).textContent;
+		$(".sheet_head .meta", sheet).textContent = $(".meta", item).textContent;
+		$(".sheet_body", sheet).innerHTML = $(".project_more", item).innerHTML;
+		if (!sheet.open) openDialog(sheet);
+		sheet.scrollTop = 0;
+		$("#sheet_title").focus({ preventScroll: true });
+	}
+	function closeProject() {
+		if (!sheet.open) return;
+		sheet.close();
+		if (current === "work") $("#p-" + openSlug + " .project_link").focus({ preventScroll: true });
+		openSlug = null;
+	}
+	function leaveProject() { history.pushState(null, "", "#work"); closeProject(); }
+
+	sheet.addEventListener("cancel", function (e) { e.preventDefault(); leaveProject(); });
+	sheet.addEventListener("click", function (e) {
+		var step = e.target.closest("[data-step]");
+		if (step) {
+			var all = projects.filter(function (p) { return !p.hidden; });
+			var at = all.findIndex(function (p) { return p.dataset.slug === openSlug; });
+			var to = all[(at + Number(step.dataset.step) + all.length) % all.length].dataset.slug;
+			history.replaceState(null, "", "#work/" + to);
+			openProject(to);
+		} else if (wantsClose(sheet, e)) {
+			leaveProject();
+		}
+	});
+
+	/* ---- CV preview ------------------------------------------------- */
+
+	var cv = $("#cv_preview_modal");
+	var frame = $("#cv_preview_frame");
+
+	function showCv(ok) {
+		frame.hidden = !ok;
+		$("#cv_modal_fallback").hidden = ok;
+		if (ok && cv.open) frame.src = cv.dataset.cvUrl;
+	}
+	$$("[data-open-cv]").forEach(function (btn) {
+		btn.addEventListener("click", function () {
+			openDialog(cv);
+			fetch(cv.dataset.cvUrl, { method: "HEAD" })
+				.then(function (r) { showCv(r.ok); }, function () { showCv(false); });
+		});
+	});
+	cv.addEventListener("click", function (e) { if (wantsClose(cv, e)) cv.close(); });
+	cv.addEventListener("close", function () { frame.src = "about:blank"; });
+
+	/* ---- Motion graphics that need a hand --------------------------- */
+
+	// Order of arrival
+	[".card", ".project", ".skill"].forEach(function (s) {
+		$$(s).forEach(function (el, i) { el.style.setProperty("--i", Math.min(i, 9)); });
+	});
+
+	// Counters: each digit becomes a strip of 0 to 9
+	$$(".stats dd").forEach(function (dd) {
+		var text = dd.textContent;
+		dd.innerHTML = '<span class="sr">' + text + '</span><span class="roll" aria-hidden="true">' +
+			text.split("").map(function (ch, i) {
+				return /\d/.test(ch)
+					? '<span style="--d:' + (10 + Number(ch)) + ";--n:" + i + '" data-strip="' + "01234567890123456789".split("").join("\n") + '">' + ch + "</span>"
+					: "<span>" + ch + "</span>";
+			}).join("") + "</span>";
+	});
+
+	// The crate on the career line follows the reading position
+	(function () {
+		var box = $(".experience"), queued = false;
+		box.insertAdjacentHTML("afterbegin", '<div class="route_line" aria-hidden="true"><i></i></div>');
+		function move() {
+			queued = false;
+			if (!box.offsetHeight) return;
+			var r = box.getBoundingClientRect(), eye = innerHeight * .55;
+			var end = document.documentElement.scrollHeight - innerHeight;
+			var p = end - scrollY < 2 ? 1 : (eye - r.top - 50) / (r.height - 50);
+			box.style.setProperty("--p", Math.max(0, Math.min(1, p)).toFixed(4));
+		}
+		function ask() { if (!queued) { queued = true; requestAnimationFrame(move); } }
+		addEventListener("scroll", ask, { passive: true });
+		new ResizeObserver(ask).observe(box);
+	})();
+
+	// Skills lean towards the pointer
+	if (!calm && matchMedia("(hover: hover) and (pointer: fine)").matches) (function () {
+		var area = $(".skills"), tags = $$(".skill li"), spots = null, x = 0, y = 0, queued = false;
+		function measure() {
+			spots = tags.map(function (t) { var r = t.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2 + scrollY]; });
+		}
+		area.addEventListener("pointerenter", measure);
+		area.addEventListener("pointermove", function (e) {
+			x = e.clientX; y = e.clientY + scrollY;
+			if (queued) return;
+			queued = true;
+			requestAnimationFrame(function () {
+				queued = false;
+				if (!spots) measure();
+				tags.forEach(function (t, i) {
+					var d = Math.hypot(spots[i][0] - x, spots[i][1] - y);
+					t.style.setProperty("--near", Math.max(0, 1 - d / 150).toFixed(2));
 				});
 			});
-		}).on('mouseleave', function () {
-			jQuery('.tokyo_tm_portfolio_titles').removeClass('visible');
 		});
-	});
-}
+		area.addEventListener("pointerleave", function () { tags.forEach(function (t) { t.style.setProperty("--near", 0); }); });
+	})();
 
-// filterable 
+	// ink.js repaints the letterbox when email.js reports that the message left
+	new MutationObserver(function () {
+		if ($(".returnmessage .contact_success")) $("#contact").classList.add("is-sent");
+	}).observe($(".returnmessage"), { childList: true });
 
-function tokyo_tm_portfolio() {
+	/* ---- The roles type themselves ------------------------------------ */
 
-	"use strict";
+	if (!calm) (function () {
+		var at = $(".typing"), roles = at.dataset.roles.split("|"), n = 0, shown = roles[0];
+		var said = document.createElement("span"), live = document.createElement("span"), caret = document.createElement("i");
+		said.className = "said"; said.textContent = roles[0]; // screen readers get one steady sentence
+		live.setAttribute("aria-hidden", "true"); caret.setAttribute("aria-hidden", "true");
+		at.textContent = ""; at.append(said, live, caret);
+		function show(t, idle) { shown = t; live.textContent = t; caret.className = idle ? "caret is-idle" : "caret"; }
+		function step() {
+			var to = roles[n], wait;
+			if (!at.offsetWidth || document.hidden) return setTimeout(step, 500);
+			if (shown === to) { show(to, true); n = (n + 1) % roles.length; wait = 1800; }
+			else if (to.indexOf(shown) === 0) { show(to.slice(0, shown.length + 1)); wait = 100; }
+			else { show(shown.slice(0, -1)); wait = 60; }
+			setTimeout(step, wait);
+		}
+		show(""); setTimeout(step, 700);
+	})();
 
-	if (jQuery().isotope) {
+	/* ---- The time in Dhaka; digits that change slide in ---------------- */
 
-		// Needed variables
-		var list = jQuery('.tokyo_tm_portfolio .portfolio_list');
-		var filter = jQuery('.tokyo_tm_portfolio .portfolio_filter ul');
-
-		if (filter.length) {
-			// Isotope Filter 
-			filter.find('a').on('click', function () {
-				var selector = jQuery(this).attr('data-filter');
-				list.isotope({
-					filter: selector,
-					animationOptions: {
-						duration: 750,
-						easing: 'linear',
-						queue: false
-					}
-				});
-				return false;
+	(function () {
+		var at = $(".clock"), was = "", parts = [], fmt;
+		try { fmt = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Dhaka", hour: "numeric", minute: "2-digit", second: "2-digit" }); } catch (e) { return; }
+		(function tick() {
+			var now = " · " + fmt.format(new Date());
+			if (now.length !== was.length) {
+				at.textContent = "";
+				parts = now.split("").map(function (c) { var i = document.createElement("i"); i.textContent = c; at.appendChild(i); return i; });
+			} else parts.forEach(function (i, n) {
+				if (now[n] === was[n]) return;
+				i.textContent = now[n];
+				if (!calm && i.animate && at.offsetWidth) i.animate([{ transform: "translateY(-45%)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "ease-out" });
 			});
+			was = now; at.hidden = false;
+			setTimeout(tick, 1000 - Date.now() % 1000);
+		})();
+	})();
 
-			// Change active element class
-			filter.find('a').on('click', function () {
-				filter.find('a').removeClass('current');
-				jQuery(this).addClass('current');
-				return false;
-			});
+	/* ---- Cursor ring ------------------------------------------------ */
+
+	if (!calm && matchMedia("(hover: hover) and (pointer: fine)").matches) (function () {
+		var ring = $(".cursor");
+		var x = 0, y = 0, rx = 0, ry = 0, raf = 0;
+		function follow() {
+			rx += (x - rx) * .25; ry += (y - ry) * .25;
+			ring.style.transform = "translate(" + rx.toFixed(1) + "px," + ry.toFixed(1) + "px)";
+			raf = Math.abs(x - rx) + Math.abs(y - ry) > .2 ? requestAnimationFrame(follow) : 0;
 		}
-	}
-}
-
-// -------------------------------------------------
-// -------------  PROGRESS BAR  --------------------
-// -------------------------------------------------
-
-function tokyo_tm_my_progress() {
-	"use strict";
-
-	var list = jQuery('.tokyo_progress .progress_inner');
-	list.each(function () {
-		var element = jQuery(this);
-		var bar = element.find('.bar_in');
-		var number = element.data('value');
-		bar.css({ width: number + '%' });
-	});
-
-}
-
-// -----------------------------------------------------
-// ---------------   PRELOADER   -----------------------
-// -----------------------------------------------------
-
-function tokyo_tm_preloader() {
-
-	"use strict";
-
-	var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry/i.test(navigator.userAgent) ? true : false;
-	var preloader = $('#preloader');
-
-	if (!isMobile) {
-		setTimeout(function () {
-			preloader.addClass('preloaded');
-		}, 800);
-		setTimeout(function () {
-			preloader.remove();
-		}, 2000);
-
-	} else {
-		preloader.remove();
-	}
-}
-
-// -----------------------------------------------------
-// -----------------   MY LOAD    ----------------------
-// -----------------------------------------------------
-
-function tokyo_tm_my_load() {
-
-	"use strict";
-
-	var speed = 500;
-	setTimeout(function () { tokyo_tm_preloader(); }, speed);
-}
-
-// -----------------------------------------------------
-// ------------------   CURSOR    ----------------------
-// -----------------------------------------------------
-
-function tokyo_tm_cursor() {
-	"use strict";
-
-	var myCursor = jQuery('.mouse-cursor');
-
-	if (myCursor.length) {
-		if ($("body")) {
-			const e = document.querySelector(".cursor-inner"),
-				t = document.querySelector(".cursor-outer");
-			let n, i = 0,
-				o = !1;
-			window.onmousemove = function (s) {
-				o || (t.style.transform = "translate(" + s.clientX + "px, " + s.clientY + "px)"), e.style.transform = "translate(" + s.clientX + "px, " + s.clientY + "px)", n = s.clientY, i = s.clientX
-			}, $("body").on("mouseenter", "a, .cursor-pointer", function () {
-				e.classList.add("cursor-hover"), t.classList.add("cursor-hover")
-			}), $("body").on("mouseleave", "a, .cursor-pointer", function () {
-				$(this).is("a") && $(this).closest(".cursor-pointer").length || (e.classList.remove("cursor-hover"), t.classList.remove("cursor-hover"))
-			}), e.style.visibility = "visible", t.style.visibility = "visible"
-		}
-	}
-};
-
-// -----------------------------------------------------
-// ---------------    IMAGE TO SVG    ------------------
-// -----------------------------------------------------
-
-function tokyo_tm_imgtosvg() {
-
-	"use strict";
-
-	jQuery('img.html').each(function () {
-
-		var jQueryimg = jQuery(this);
-		var imgClass = jQueryimg.attr('class');
-		var imgURL = jQueryimg.attr('src');
-
-		jQuery.get(imgURL, function (data) {
-			// Get the SVG tag, ignore the rest
-			var jQuerysvg = jQuery(data).find('svg');
-
-			// Add replaced image's classes to the new SVG
-			if (typeof imgClass !== 'undefined') {
-				jQuerysvg = jQuerysvg.attr('class', imgClass + ' replaced-svg');
-			}
-
-			// Remove any invalid XML tags as per http://validator.w3.org
-			jQuerysvg = jQuerysvg.removeAttr('xmlns:a');
-
-			// Replace image with new SVG
-			jQueryimg.replaceWith(jQuerysvg);
-
-		}, 'xml');
-
-	});
-}
-
-// -----------------------------------------------------
-// --------------------   POPUP    ---------------------
-// -----------------------------------------------------
-
-function tokyo_tm_popup() {
-
-	"use strict";
-
-	jQuery('.gallery_zoom').each(function () { // the containers for all your galleries
-		jQuery(this).magnificPopup({
-			delegate: 'a.zoom', // the selector for gallery item
-			type: 'image',
-			gallery: {
-				enabled: true
-			},
-			removalDelay: 300,
-			mainClass: 'mfp-fade'
+		document.addEventListener("pointermove", function (e) {
+			x = e.clientX; y = e.clientY;
+			if (!ring.classList.contains("is-on")) { rx = x; ry = y; ring.classList.add("is-on"); }
+			if (!raf) raf = requestAnimationFrame(follow);
+		}, { passive: true });
+		document.addEventListener("pointerover", function (e) {
+			ring.classList.toggle("on-link", !!e.target.closest("a, button, input, textarea, .card"));
 		});
+		root.addEventListener("pointerleave", function () { ring.classList.remove("is-on"); });
+	})();
 
-	});
-	jQuery('.popup-youtube, .popup-vimeo').each(function () { // the containers for all your galleries
-		jQuery(this).magnificPopup({
-			disableOn: 700,
-			type: 'iframe',
-			mainClass: 'mfp-fade',
-			removalDelay: 160,
-			preloader: false,
-			fixedContentPos: false
-		});
-	});
+	/* ---- Start ------------------------------------------------------ */
 
-	jQuery('.soundcloude_link').magnificPopup({
-		type: 'image',
-		gallery: {
-			enabled: true,
-		},
-	});
-}
-
-// -----------------------------------------------------
-// ---------------   DATA IMAGES    --------------------
-// -----------------------------------------------------
-
-function tokyo_tm_data_images() {
-
-	"use strict";
-
-	var data = jQuery('*[data-img-url]');
-
-	data.each(function () {
-		var element = jQuery(this);
-		var url = element.data('img-url');
-		element.css({ backgroundImage: 'url(' + url + ')' });
-	});
-}
-
-// -----------------------------------------------------
-// ----------------    CONTACT FORM    -----------------
-// -----------------------------------------------------
-
-function tokyo_tm_contact_form() {
-	// Contact form is handled by assets/js/email.js (EmailJS)
-}
-
-// -----------------------------------------------------
-// ----------------    OWL CAROUSEL    -----------------
-// -----------------------------------------------------
-
-function tokyo_tm_owl_carousel() {
-
-	"use strict";
-
-	var carousel = jQuery('.tokyo_tm_testimonials .owl-carousel');
-
-	carousel.owlCarousel({
-		loop: true,
-		items: 2,
-		lazyLoad: false,
-		margin: 30,
-		autoplay: true,
-		autoplayTimeout: 7000,
-		dots: false,
-		nav: false,
-		navSpeed: false,
-		responsive: {
-			0: {
-				items: 1
-			},
-			768: {
-				items: 2
-			}
-		}
-	});
-}
+	$$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+	if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+	window.addEventListener("hashchange", route);
+	route(true);
+})();

@@ -1,12 +1,14 @@
 <!DOCTYPE html>
-<html lang="en"> <!--<![endif]-->
+<html lang="en">
 
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tahasin Islam — Senior Software Engineer</title>
     <meta name="description"
         content="Tahasin Islam — Senior Software Engineer building ERPs, real-time platforms, and computer vision systems. 14 public apps, shipped end to end.">
     <meta name="author" content="Tahasin Islam">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="theme-color" content="#005c9e">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Tahasin Islam — Senior Software Engineer">
@@ -20,1225 +22,646 @@
         content="Senior Software Engineer building ERPs, real-time platforms, and computer vision systems. 14 public apps, shipped end to end.">
     <meta name="twitter:image" content="https://tahasinx.github.io/assets/img/slider/me.jpg">
     <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com 'unsafe-inline'; frame-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self' https://api.emailjs.com https://challenges.cloudflare.com https://cdnjs.cloudflare.com;">
-    <link rel="icon" href="assets/img/slider/me.png" type="image/x-icon" />
+        content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://cdn.jsdelivr.net 'unsafe-inline'; frame-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.emailjs.com https://challenges.cloudflare.com;">
 
-    <title>Tahasin Islam — Senior Software Engineer</title>
+    <link rel="icon" href="assets/img/slider/me.png" type="image/png">
+    <link rel="preload" href="assets/fonts/saira-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/style.css?v=6.3.0">
 
-    <link rel="stylesheet" type="text/css" href="assets/css/plugins.css" />
-    <link rel="stylesheet" type="text/css" href="assets/css/dark.css" />
-    <link rel="stylesheet" type="text/css" href="assets/css/style.css?v=1.0.3" />
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const body = document.body;
-            const logos = document.querySelectorAll('.logo-img');
-
-            // Get saved mode from localStorage
-            let currentMode = localStorage.getItem('mode');
-
-            // Apply initial mode
-            if (currentMode === 'dark') {
-                body.classList.add('dark');
-                updateLogos('dark');
-            } else if (currentMode === 'light') {
-                body.classList.remove('dark');
-                updateLogos('light');
-            } else {
-                // If no saved mode, use system preference
-                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                currentMode = prefersDark ? 'dark' : 'light';
-                body.classList.toggle('dark', prefersDark);
-                updateLogos(currentMode);
-                localStorage.setItem('mode', currentMode);
+        // Runs before first paint: theme without a flash, and the first section without a jump.
+        (function (root) {
+            var mode = null;
+            try { mode = localStorage.getItem('mode'); } catch (e) { }
+            if (mode !== 'dark' && mode !== 'light') {
+                mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
             }
-
-            // Function to toggle mode
-            window.change_mode = function () {
-                const newMode = body.classList.contains('dark') ? 'light' : 'dark';
-                body.classList.toggle('dark');
-                currentMode = newMode;
-                localStorage.setItem('mode', newMode);
-                updateLogos(newMode);
-                console.log(`Switched to ${newMode} mode logos`);
-            };
-
-            // Update all logos based on mode
-            function updateLogos(mode) {
-                logos.forEach(logo => {
-                    logo.src = mode === 'dark' ? 'assets/img/logo/dark.png' : 'assets/img/logo/logo.png';
-                });
-            }
-        });
+            root.classList.toggle('dark', mode === 'dark');
+            root.classList.add('js');
+        })(document.documentElement);
     </script>
-
 </head>
 
 <body>
 
-    <!-- PRELOADER -->
-    <div id="preloader">
-        <div class="loader_line"></div>
+    <!-- Icons: paths from Bootstrap Icons (MIT) -->
+    <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+        <symbol id="i-pdf" viewBox="0 0 16 16"><path d="M14 14V4.5L9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2M9.5 3A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h5.5z"/> <path d="M4.603 14.087a.8.8 0 0 1-.438-.42c-.195-.388-.13-.776.08-1.102.198-.307.526-.568.897-.787a7.7 7.7 0 0 1 1.482-.645 20 20 0 0 0 1.062-2.227 7.3 7.3 0 0 1-.43-1.295c-.086-.4-.119-.796-.046-1.136.075-.354.274-.672.65-.823.192-.077.4-.12.602-.077a.7.7 0 0 1 .477.365c.088.164.12.356.127.538.007.188-.012.396-.047.614-.084.51-.27 1.134-.52 1.794a11 11 0 0 0 .98 1.686 5.8 5.8 0 0 1 1.334.05c.364.066.734.195.96.465.12.144.193.32.2.518.007.192-.047.382-.138.563a1.04 1.04 0 0 1-.354.416.86.86 0 0 1-.51.138c-.331-.014-.654-.196-.933-.417a5.7 5.7 0 0 1-.911-.95 11.7 11.7 0 0 0-1.997.406 11.3 11.3 0 0 1-1.02 1.51c-.292.35-.609.656-.927.787a.8.8 0 0 1-.58.029m1.379-1.901q-.25.115-.459.238c-.328.194-.541.383-.647.547-.094.145-.096.25-.04.361q.016.032.026.044l.035-.012c.137-.056.355-.235.635-.572a8 8 0 0 0 .45-.606m1.64-1.33a13 13 0 0 1 1.01-.193 12 12 0 0 1-.51-.858 21 21 0 0 1-.5 1.05zm2.446.45q.226.245.435.41c.24.19.407.253.498.256a.1.1 0 0 0 .07-.015.3.3 0 0 0 .094-.125.44.44 0 0 0 .059-.2.1.1 0 0 0-.026-.063c-.052-.062-.2-.152-.518-.209a4 4 0 0 0-.612-.053zM8.078 7.8a7 7 0 0 0 .2-.828q.046-.282.038-.465a.6.6 0 0 0-.032-.198.5.5 0 0 0-.145.04c-.087.035-.158.106-.196.283-.04.192-.03.469.046.822q.036.167.09.346z"/></symbol>
+        <symbol id="i-right" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"/></symbol>
+        <symbol id="i-left" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"/></symbol>
+        <symbol id="i-x" viewBox="0 0 16 16"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></symbol>
+        <symbol id="i-so" viewBox="0 0 16 16"><path d="M12.412 14.572V10.29h1.428V16H1v-5.71h1.428v4.282z"/> <path d="M3.857 13.145h7.137v-1.428H3.857zM10.254 0 9.108.852l4.26 5.727 1.146-.852zm-3.54 3.377 5.484 4.567.913-1.097L7.627 2.28l-.914 1.097zM4.922 6.55l6.47 3.013.603-1.294-6.47-3.013zm-.925 3.344 6.985 1.469.294-1.398-6.985-1.468z"/></symbol>
+        <symbol id="i-gh" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></symbol>
+        <symbol id="i-in" viewBox="0 0 16 16"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></symbol>
+        <symbol id="i-wa" viewBox="0 0 16 16"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 16 16"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/></symbol>
+    </svg>
+
+    <a class="skip" href="#content">Skip to content</a>
+
+    <!-- TOP BAR + MENU (small screens) -->
+    <header class="topbar">
+        <a class="signature" href="#home" aria-label="Tahasin Islam, home"></a>
+        <button type="button" class="menu_btn" aria-expanded="false" aria-controls="menu">Menu</button>
+    </header>
+    <div class="menu" id="menu">
+        <nav aria-label="Main, small screens">
+            <ul class="nav">
+                <li><a href="#home" aria-current="page"><span>01</span> Home</a></li>
+                <li><a href="#about"><span>02</span> About</a></li>
+                <li><a href="#service"><span>03</span> Services</a></li>
+                <li><a href="#work"><span>04</span> Work</a></li>
+                <li><a href="#contact"><span>05</span> Contact</a></li>
+            </ul>
+        </nav>
+        <p class="copyright">&copy; <span data-year>2027</span> <a href="https://github.com/tahasinx" target="_blank" rel="noopener">Tahasinx</a></p>
     </div>
-    <!-- /PRELOADER -->
 
-    <!-- WRAPPER ALL -->
-    <div class="tokyo_tm_all_wrap" data-magic-cursor="show" data-enter="fadeInLeft" data-exit="">
+    <!-- RAIL -->
+    <header class="rail">
+        <div class="rail_in">
+        <a class="signature" href="#home" aria-label="Tahasin Islam, home"></a>
+        <nav aria-label="Main">
+            <ul class="nav">
+                <li><a href="#home" aria-current="page"><span>01</span> Home</a></li>
+                <li><a href="#about"><span>02</span> About</a></li>
+                <li><a href="#service"><span>03</span> Services</a></li>
+                <li><a href="#work"><span>04</span> Work</a></li>
+                <li><a href="#contact"><span>05</span> Contact</a></li>
+            </ul>
+        </nav>
+        <p class="copyright">&copy; <span data-year>2027</span> <a href="https://github.com/tahasinx" target="_blank" rel="noopener">Tahasinx</a></p>
+        </div>
+    </header>
 
-        <div class="mouse-cursor cursor-outer"></div>
-        <div class="mouse-cursor cursor-inner"></div>
+    <main class="stage" id="content" tabindex="-1">
 
-        <!-- MOBILE MENU -->
-        <div class="tokyo_tm_topbar">
-            <div class="topbar_inner">
-                <div class="logo" data-type="image">
-                    <img src="assets/img/logo/dark.png" alt="" class="logo-img" />
-                    <h3>PORTFOLIO</h3>
-                </div>
-                <div class="trigger">
-                    <div class="hamburger hamburger--slider">
-                        <div class="hamburger-box">
-                            <div class="hamburger-inner"></div>
-                        </div>
+        <!-- HOME -->
+        <section id="home" class="section home is-current" aria-label="Home">
+            <div class="home_in">
+                <div class="who">
+                    <button type="button" class="face" data-parts="assets/img/home/hacker-parts.webp" aria-label="Cartoon of Tahasin: curly blue hair, arms crossed, thinking about something tangled">
+                        <img src="assets/img/home/hacker.webp?v=3" width="244" height="244" fetchpriority="high" alt="">
+                        <canvas aria-hidden="true"></canvas>
+                    </button>
+                    <div>
+                        <h1>Tahasin Islam</h1>
+                        <p>Senior Software Engineer</p>
                     </div>
                 </div>
-            </div>
-        </div>
-        <div class="tokyo_tm_mobile_menu">
-            <div class="mobile_menu_header">
-                <span class="mobile_menu_name">Tahasin Islam</span>
-                <span class="mobile_menu_role">Senior Software Engineer</span>
-            </div>
-            <nav class="menu_list mobile_nav">
-                <ul class="transition_link">
-                    <li class="active"><a href="#home"><span class="mobile_nav_num">01</span> Home</a></li>
-                    <li><a href="#about"><span class="mobile_nav_num">02</span> About</a></li>
-                    <li><a href="#service"><span class="mobile_nav_num">03</span> Services</a></li>
-                    <li><a href="#work"><span class="mobile_nav_num">04</span> Work</a></li>
-                    <li><a href="#contact"><span class="mobile_nav_num">05</span> Contact</a></li>
+                <p class="pitch"><b>Hi! I am Tahasin — a passionate <span class="typing" data-roles="Software Engineer|Full-Stack Developer|Problem Solver|UI/UX Enthusiast">Software Engineer</span></b> who loves turning ideas into <strong>scalable</strong>, <strong>modern</strong>, and <strong>high-performance</strong> digital experiences.</p>
+                <p class="lead">Right now I'm a Senior Software Engineer in the <b>SaaS and ERP</b> sector, where I own the delivery of HRM, POS and accounting products. I work across <b>Laravel <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.642 5.43a.364.364 0 01.014.1v5.149c0 .135-.073.26-.189.326l-4.323 2.49v4.934a.378.378 0 01-.188.326L9.93 23.949a.316.316 0 01-.066.027c-.008.002-.016.008-.024.01a.348.348 0 01-.192 0c-.011-.002-.02-.008-.03-.012-.02-.008-.042-.014-.062-.025L.533 18.755a.376.376 0 01-.189-.326V2.974c0-.033.005-.066.014-.098.003-.012.01-.02.014-.032a.369.369 0 01.023-.058c.004-.013.015-.022.023-.033l.033-.045c.012-.01.025-.018.037-.027.014-.012.027-.024.041-.034H.53L5.043.05a.375.375 0 01.375 0L9.93 2.647h.002c.015.01.027.021.04.033l.038.027c.013.014.02.03.033.045.008.011.02.021.025.033.01.02.017.038.024.058.003.011.01.021.013.032.01.031.014.064.014.098v9.652l3.76-2.164V5.527c0-.033.004-.066.013-.098.003-.01.01-.02.013-.032a.487.487 0 01.024-.059c.007-.012.018-.02.025-.033.012-.015.021-.03.033-.043.012-.012.025-.02.037-.028.014-.01.026-.023.041-.032h.001l4.513-2.598a.375.375 0 01.375 0l4.513 2.598c.016.01.027.021.042.031.012.01.025.018.036.028.013.014.022.03.034.044.008.012.019.021.024.033.011.02.018.04.024.06.006.01.012.021.015.032zm-.74 5.032V6.179l-1.578.908-2.182 1.256v4.283zm-4.51 7.75v-4.287l-2.147 1.225-6.126 3.498v4.325zM1.093 3.624v14.588l8.273 4.761v-4.325l-4.322-2.445-.002-.003H5.04c-.014-.01-.025-.021-.04-.031-.011-.01-.024-.018-.035-.027l-.001-.002c-.013-.012-.021-.025-.031-.04-.01-.011-.021-.022-.028-.036h-.002c-.008-.014-.013-.031-.02-.047-.006-.016-.014-.027-.018-.043a.49.49 0 01-.008-.057c-.002-.014-.006-.027-.006-.041V5.789l-2.18-1.257zM5.23.81L1.47 2.974l3.76 2.164 3.758-2.164zm1.956 13.505l2.182-1.256V3.624l-1.58.91-2.182 1.255v9.435zm11.581-10.95l-3.76 2.163 3.76 2.163 3.759-2.164zm-.376 4.978L16.21 7.087 14.63 6.18v4.283l2.182 1.256 1.58.908zm-8.65 9.654l5.514-3.148 2.756-1.572-3.757-2.163-4.323 2.489-3.941 2.27z"/></svg></b>, <b>.NET <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4"/><g class="cut" transform="translate(2.4 2.4) scale(.8)"><path d="M24 8.77h-2.468v7.565h-1.425V8.77h-2.462V7.53H24zm-6.852 7.565h-4.821V7.53h4.63v1.24h-3.205v2.494h2.953v1.234h-2.953v2.604h3.396zm-6.708 0H8.882L4.78 9.863a2.896 2.896 0 0 1-.258-.51h-.036c.032.189.048.592.048 1.21v5.772H3.157V7.53h1.659l3.965 6.32c.167.261.275.442.323.54h.024c-.04-.233-.06-.629-.06-1.185V7.529h1.372zm-8.703-.693a.868.829 0 0 1-.869.829.868.829 0 0 1-.868-.83.868.829 0 0 1 .868-.828.868.829 0 0 1 .869.829Z"/></g></svg></b> and <b>Next.js <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z"/></svg></b>.</p>
+                <p class="based">Based in Dhaka, Bangladesh<span class="clock" hidden></span></p>
+                <ul class="social">
+                    <li><a href="mailto:tahasinx.me@gmail.com" aria-label="Email" title="Email"><svg class="i"><use href="#i-mail"/></svg></a></li>
+                    <li><button type="button" data-open-cv aria-label="Preview CV" title="Preview CV"><svg class="i"><use href="#i-pdf"/></svg></button></li>
+                    <li><a href="https://github.com/tahasinx" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="i"><use href="#i-gh"/></svg></a></li>
+                    <li><a href="https://linkedin.com/in/tahasinx" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="i"><use href="#i-in"/></svg></a></li>
+                    <li><a href="https://stackoverflow.com/users/8702157/tahasin" target="_blank" rel="noopener" aria-label="Stack Overflow" title="Stack Overflow"><svg class="i"><use href="#i-so"/></svg></a></li>
+                    <li><a href="https://codepen.io/tahasinx" target="_blank" rel="noopener" aria-label="CodePen" title="CodePen"><svg class="i i_line" viewBox="0 0 16 16"><path d="M8 1.2 14.8 5.7v4.6L8 14.8 1.2 10.3V5.7zM8 1.2v4.5m0 4.6v4.5M1.2 5.7 8 10.3l6.8-4.6M1.2 10.3 8 5.7l6.8 4.6"/></svg></a></li>
                 </ul>
-            </nav>
-            <div class="mobile_menu_footer">
-                <p>&copy; <span id="year_mobile"></span> <a href="https://github.com/tahasinx"
-                        target="_blank">Tahasinx</a></p>
-                <script>document.getElementById("year_mobile").textContent = new Date().getFullYear();</script>
             </div>
-        </div>
-        <!-- /MOBILE MENU -->
+        </section>
 
-        <!-- LEFTPART -->
-        <div class="leftpart">
-            <div class="leftpart_inner">
-                <div class="logo" data-type="image">
-                    <img src="assets/img/logo/dark.png" alt="" class="logo-img" />
-                    <h3>PORTFOLIO</h3>
+        <!-- ABOUT -->
+        <section id="about" class="section about" aria-labelledby="about_title">
+            <header class="head">
+                <p class="label">About</p>
+                <h2 id="about_title">Tahasin Islam</h2>
+                <p>Senior Software Engineer</p>
+            </header>
+            <div class="tabs" role="tablist" aria-label="About sections">
+                <button type="button" class="tab" role="tab" id="tabbtn-intro" aria-selected="true" aria-controls="tab-intro" data-tab="intro">About</button>
+                <button type="button" class="tab" role="tab" id="tabbtn-education" aria-selected="false" tabindex="-1" aria-controls="tab-education" data-tab="education">Education</button>
+                <button type="button" class="tab" role="tab" id="tabbtn-experience" aria-selected="false" tabindex="-1" aria-controls="tab-experience" data-tab="experience">Experience</button>
+                <button type="button" class="tab" role="tab" id="tabbtn-skills" aria-selected="false" tabindex="-1" aria-controls="tab-skills" data-tab="skills">Skills</button>
+                <button type="button" class="tab" role="tab" id="tabbtn-awards" aria-selected="false" tabindex="-1" aria-controls="tab-awards" data-tab="awards">Awards</button>
+            </div>
+
+            <div class="panel intro" id="tab-intro" role="tabpanel" aria-labelledby="tabbtn-intro">
+                <p>Senior Full-Stack Software Engineer with 9+ years of experience architecting and delivering enterprise-grade ERP, CRM and SaaS platforms. Specialized in scalable architecture, end-to-end product engineering, technical leadership and production infrastructure.</p>
+                <p>Experienced in leading technical decisions, optimizing performance, and building production-ready systems in international, remote-first environments. Strong in bilingual communication and collaboration with local and international stakeholders.</p>
+                <div class="world" data-pencil="assets/img/home/pencil.webp?v=3">
+                    <div class="world_in">
+                        <img src="assets/img/home/paint.webp?v=3" width="1932" height="563" loading="lazy" alt="Drawing: Tahasin, a software engineer in Dhaka, at his desk. Around him are a calendar reading 9+ years, a board of 100+ clients and boxes marked 30+ products. Cables run from his laptop to what he builds: ERPs for factories and shops, apps that talk live, and cameras that spot damage.">
+                        <canvas aria-hidden="true"></canvas>
+                    </div>
                 </div>
-                <div class="sidebar_profile">
-                    <!-- <span class="sidebar_name">Tahasin Islam</span>
-                    <span class="sidebar_role text-muted">Software Engineer</span> -->
+                <dl class="facts">
+                    <div><dt>Email</dt><dd><a href="mailto:tahasinx.me@gmail.com">tahasinx.me@gmail.com</a></dd></div>
+                    <div><dt>Location</dt><dd>Uttara, Dhaka, Bangladesh</dd></div>
+                    <div><dt>Phone</dt><dd><a href="tel:+8801780602502">(+880) 01780602502</a></dd></div>
+                    <div><dt>Degree</dt><dd>BSc CSE, National University</dd></div>
+                    <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/tahasinx/" target="_blank" rel="noopener">linkedin.com/in/tahasinx</a></dd></div>
+                    <div><dt>GitHub</dt><dd><a href="https://github.com/tahasinx" target="_blank" rel="noopener">github.com/tahasinx</a></dd></div>
+                </dl>
+                <button type="button" class="btn" data-open-cv><svg class="i"><use href="#i-pdf"/></svg> Preview CV</button>
+            </div>
+
+            <div class="panel education" id="tab-education" role="tabpanel" aria-labelledby="tabbtn-education" hidden>
+                <article class="job">
+                    <div class="job_when"><p>Jun 2015 – Oct 2019</p><p>Dhaka, Bangladesh</p></div>
+                    <div class="job_what">
+                        <h3>BSc in Computer Science &amp; Engineering [CSE]</h3>
+                        <p class="job_org">National University, Bangladesh</p>
+                        <p>Programming, data structures and algorithms, database management (SQL), web application development, software design and development, operating systems, computer networks, debugging, and problem-solving skills.</p>
+                        <span class="spot" style="--r:420/190"><img src="assets/img/spots/education.webp" width="798" height="722" loading="lazy" alt=""></span>
+                    </div>
+                </article>
+            </div>
+
+            <div class="panel experience" id="tab-experience" role="tabpanel" aria-labelledby="tabbtn-experience" hidden>
+                <article class="job">
+                    <div class="job_when"><p>Jul 2026 – Present</p><p>Dhaka, Bangladesh</p></div>
+                    <div class="job_what">
+                        <h3>Senior Software Engineer</h3>
+                        <p class="job_org">TECFIQ</p>
+                        <ul class="bullets">
+                            <li>Own end-to-end SaaS/ERP delivery for HRM, POS &amp; accounting.</li>
+                            <li>Architect scalable systems, secure APIs and integrations.</li>
+                            <li>Engineer AI-assisted automation and document workflows.</li>
+                            <li>Drive code quality, technical decisions, testing &amp; releases.</li>
+                            <li>Optimize performance, database efficiency and reliability.</li>
+                            <li>Manage production infrastructure and troubleshooting.</li>
+                        </ul>
+                    </div>
+                    <span class="spot" style="--r:220/160"><img src="assets/img/spots/job-tecfiq.webp" width="440" height="640" loading="lazy" alt=""></span>
+                </article>
+                <article class="job">
+                    <div class="job_when"><p>Oct 2020 – Jun 2026</p><p>Dhaka, Bangladesh</p></div>
+                    <div class="job_what">
+                        <h3>Team Lead &amp; Senior Software Engineer</h3>
+                        <p class="job_org"><a href="https://trysolutions.us" target="_blank" rel="noopener">TRY SOLUTIONS LLC</a> <span>support@trysolutions.us · trysolutions.us</span></p>
+                        <ul class="bullets">
+                            <li>Led teams delivering ERP, CRM and POS to 100+ businesses.</li>
+                            <li>Directed full-stack architecture and product development.</li>
+                            <li>Designed secure architectures with JWT, OAuth2 and RBAC.</li>
+                            <li>Engineered real-time systems with WebSocket and WebRTC.</li>
+                            <li>Managed AWS, Docker, Linux and production deployments.</li>
+                            <li>Integrated payment gateways, Twilio and external APIs.</li>
+                            <li>Optimized databases, app performance and workflows.</li>
+                            <li>Oversaw code reviews, QA, CI/CD and technical delivery.</li>
+                        </ul>
+                    </div>
+                    <span class="spot" style="--r:220/160"><img src="assets/img/spots/job-try.webp?v=2" width="440" height="640" loading="lazy" alt=""></span>
+                </article>
+                <article class="job">
+                    <div class="job_when"><p>Jun 2017 – Sep 2020</p><p>Dhaka, Bangladesh</p></div>
+                    <div class="job_what">
+                        <h3>Lead Developer</h3>
+                        <p class="job_org">WAZ-IT</p>
+                        <ul class="bullets">
+                            <li>Led ISP billing, network and customer automation platforms.</li>
+                            <li>Built billing and bandwidth systems for 1,500+ customers.</li>
+                            <li>Architected customer, payment and workflow modules.</li>
+                            <li>Managed priorities, implementation and maintenance.</li>
+                            <li>Improved performance, reliability and service automation.</li>
+                        </ul>
+                    </div>
+                    <span class="spot" style="--r:220/160"><img src="assets/img/spots/job-wazit.webp" width="440" height="640" loading="lazy" alt=""></span>
+                </article>
+                <article class="job">
+                    <div class="job_when"><p>Feb 2016 – May 2017</p><p>Dhaka, Bangladesh</p></div>
+                    <div class="job_what">
+                        <h3>Software Developer</h3>
+                        <p class="job_org">NEWZENTECH</p>
+                        <ul class="bullets">
+                            <li>Developed web applications using MVC architecture.</li>
+                            <li>Built reusable components and backend functionality.</li>
+                            <li>Implemented responsive interfaces and integrated features.</li>
+                            <li>Performed debugging, testing and deployment support.</li>
+                        </ul>
+                    </div>
+                    <span class="spot" style="--r:220/160"><img src="assets/img/spots/job-newzentech.webp" width="440" height="640" loading="lazy" alt=""></span>
+                </article>
+            </div>
+
+            <div class="panel skills" id="tab-skills" role="tabpanel" aria-labelledby="tabbtn-skills" hidden>
+                <div class="skill skill_core">
+                    <span class="spot" style="--r:300/150"><img src="assets/img/spots/skills.webp" width="600" height="600" loading="lazy" alt=""></span>
+                    <h3>Core Engineering Stack</h3>
+                    <ul><li>PHP (OOP, PDO)</li><li>Python</li><li>C# (.NET)</li><li>Node.js</li><li>JavaScript (ES6+)</li><li>TypeScript</li><li>SQL</li></ul>
                 </div>
-                <nav class="menu cv_nav">
-                    <ul class="transition_link">
-                        <li class="active"><a href="#home"><span class="nav_num">01</span> Home</a></li>
-                        <li><a href="#about"><span class="nav_num">02</span> About</a></li>
-                        <li><a href="#service"><span class="nav_num">03</span> Services</a></li>
-                        <li><a href="#work"><span class="nav_num">04</span> Work</a></li>
-                        <li><a href="#contact"><span class="nav_num">05</span> Contact</a></li>
-                    </ul>
-                </nav>
-                <div class="copyright">
-                    <p>&copy; <span id="year"></span> <a href="https://github.com/tahasinx" target="_blank">Tahasinx</a>
-                    </p>
-                    <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+                <div class="skill">
+                    <h3>Backend Architecture</h3>
+                    <ul><li>Laravel</li><li>CodeIgniter</li><li>Django</li><li>FastAPI</li><li>ASP.NET Core</li><li>Express JS</li><li>WordPress</li><li>Shopify</li><li>RESTful API design</li><li>GraphQL</li><li>WebSocket systems</li><li>Server-Sent Events (SSE)</li><li>MVC</li><li>Repository Pattern</li><li>Service Pattern</li><li>Modular &amp; scalable architecture</li></ul>
+                </div>
+                <div class="skill">
+                    <h3>Frontend Engineering</h3>
+                    <ul><li>Vue.js</li><li>Next.js</li><li>React.js</li><li>Modern CSS (SASS/SCSS)</li><li>Tailwind CSS</li><li>Component-Based UI Architecture</li></ul>
+                </div>
+                <div class="skill">
+                    <h3>Data &amp; Persistence</h3>
+                    <ul><li>MySQL</li><li>PostgreSQL</li><li>MongoDB</li><li>Redis</li><li>Schema design &amp; data modeling</li><li>Query optimization</li><li>Indexing strategies</li><li>Concurrency handling</li><li>Database Optimization</li></ul>
+                </div>
+                <div class="skill">
+                    <h3>Cloud &amp; Infrastructure</h3>
+                    <ul><li>Docker</li><li>AWS S3</li><li>Cloudflare R2</li><li>Cloud VMs</li><li>cPanel</li><li>Linux server administration</li><li>Production deployment</li><li>CI/CD workflow implementation</li><li>Git &amp; GitHub</li></ul>
+                </div>
+                <div class="skill">
+                    <h3>Security &amp; Reliability</h3>
+                    <ul><li>JWT</li><li>OAuth2</li><li>RBAC</li><li>Secure API Design</li><li>CSRF/XSS Mitigation</li><li>Rate Limiting &amp; Access Control</li></ul>
+                </div>
+                <div class="skill">
+                    <h3>Real-Time &amp; Distributed Systems</h3>
+                    <ul><li>WebRTC</li><li>WebSockets (Socket.io)</li><li>Event-Driven Architecture</li><li>Real-Time Communication Platforms</li></ul>
+                </div>
+                <div class="skill">
+                    <h3>Systems Integration</h3>
+                    <ul><li>Payment Gateways</li><li>Google APIs</li><li>Third-Party Service Integration</li><li>Webhook &amp; API-Oriented Systems</li></ul>
+                </div>
+                <div class="skill">
+                    <h3>System Design &amp; Scalability</h3>
+                    <ul><li>High-performance system design</li><li>Scalability &amp; load handling</li><li>Caching strategies</li><li>Distributed system patterns</li></ul>
+                </div>
+                <div class="skill">
+                    <h3>Cross-Platform Development</h3>
+                    <ul><li>Electron.js (Desktop)</li><li>Flutter (Mobile)</li><li>Ionic (Mobile)</li></ul>
+                </div>
+                <div class="skill">
+                    <h3>Effective Bilingual Communication</h3>
+                    <ul><li>Communication With Clients</li><li>Proficient in English</li></ul>
                 </div>
             </div>
-        </div>
-        <!-- /LEFTPART -->
 
-        <!-- RIGHTPART -->
-        <div class="rightpart">
-            <div class="rightpart_in">
-
-                <!-- HOME -->
-                <div id="home" class="tokyo_tm_section animated">
-                    <div class="container">
-                        <div class="tokyo_tm_home">
-                            <div class="home_content">
-                                <div class="avatar" data-type="wave" id="profile-avatar">
-                                    <!-- data-type values are: "wave", "circle", "square"-->
-                                    <div class="image" data-img-url="assets/img/slider/me.png"
-                                        data-default="assets/img/slider/me.png" data-hover="assets/img/slider/me.jpg">
-                                    </div>
-                                </div>
-                                <div class="details">
-                                    <h4 class="name">Hi! <span></span></h4>
-                                    <p class="job">
-                                        I am Tahasin — a <span class="typing"></span>
-                                        <br>
-                                        <span class="job-text">
-                                            who builds the systems behind the scenes:
-                                            <b>ERPs</b> that run a factory floor, <b>real-time</b> platforms, and
-                                            <b>computer vision</b> that ships without the cloud.
-                                        </span>
-                                    </p>
-                                    <div class="social">
-                                        <ul>
-                                            <li><a href="https://stackoverflow.com/users/8702157/tahasin"
-                                                    target="_blank"><i class="bi bi-stack-overflow"></i></a></li>
-                                            <li><a href="https://github.com/tahasinx" target="_blank"><i
-                                                        class="bi bi-github"></i></a></li>
-                                            <li><a href="https://linkedin.com/in/tahasinx" target="_blank"><i
-                                                        class="bi bi-linkedin"></i></a></li>
-                                            <li><a href="https://codepen.io/tahasinx" target="_blank"><i
-                                                        class="icon-codepen"></i></a></li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+            <div class="panel award" id="tab-awards" role="tabpanel" aria-labelledby="tabbtn-awards" hidden>
+                <article class="job">
+                    <div class="job_when"><p>TRY SOLUTIONS LLC</p><span class="spot" style="--r:180/190"><img src="assets/img/spots/award.webp" width="360" height="760" loading="lazy" alt=""></span></div>
+                    <div class="job_what">
+                        <h3>Task Master</h3>
+                        <p>Recognized for consistently achieving 100% task success and demonstrating exceptional dedication in fulfilling responsibilities. Outstanding performance in delivering results with precision and commitment.</p>
                     </div>
-                </div>
-                <!-- /HOME -->
-
-                <!-- ABOUT (same structure as Service: section > container > section_wrapper > content) -->
-                <div id="about" class="tokyo_tm_section">
-                    <div class="container">
-                        <div class="tokyo_tm_about_section">
-                            <header class="cv_section_header">
-                                <span class="cv_section_label">About</span>
-                                <h2 class="cv_section_title">Tahasin Islam</h2>
-                                <p class="cv_section_subtitle">Senior Software Engineer</p>
-                            </header>
-                            <nav class="about_tabs_nav" role="tablist" aria-label="About sections">
-                                <button type="button" class="about_tab_btn active" role="tab" aria-selected="true"
-                                    aria-controls="tab-intro" data-tab="intro">About</button>
-                                <button type="button" class="about_tab_btn" role="tab" aria-selected="false"
-                                    aria-controls="tab-education" data-tab="education">Education</button>
-                                <button type="button" class="about_tab_btn" role="tab" aria-selected="false"
-                                    aria-controls="tab-experience" data-tab="experience">Experience</button>
-                                <button type="button" class="about_tab_btn" role="tab" aria-selected="false"
-                                    aria-controls="tab-skills" data-tab="skills">Skills</button>
-                                <button type="button" class="about_tab_btn" role="tab" aria-selected="false"
-                                    aria-controls="tab-awards" data-tab="awards">Awards</button>
-                            </nav>
-                            <div class="about_tabs_content">
-                                <div class="about_tab_panel active" id="tab-intro" role="tabpanel"
-                                    aria-labelledby="tab-intro">
-                                    <div class="tokyo_tm_about">
-                                        <div class="about_text text-justify">
-                                            <p>Senior Full-Stack Software Engineer with 8+ years of experience designing
-                                                and delivering scalable web applications, ERP/CRM platforms, and
-                                                real-time systems. Strong expertise in backend architecture, modern
-                                                frontend engineering, and cloud deployment.</p>
-                                            <p>Experienced in leading technical decisions, optimizing performance, and
-                                                building production-ready systems in international, remote-first
-                                                environments. Strong in bilingual communication and collaboration with
-                                                local and international stakeholders.</p>
-                                        </div>
-                                        <div class="tokyo_tm_short_info cv_short_info">
-                                            <div class="left">
-                                                <div class="tokyo_tm_info">
-                                                    <ul>
-                                                        <li><span>Email</span><span><a
-                                                                    href="mailto:tahasinx.islam@gmail.com">tahasinx.islam@gmail.com</a></span>
-                                                        </li>
-                                                        <li><span>Phone</span><span><a href="tel:+8801780602502">(+880)
-                                                                    01780602502</a></span></li>
-                                                        <li><span>LinkedIn</span><span><a
-                                                                    href="https://www.linkedin.com/in/tahasinx/"
-                                                                    target="_blank"
-                                                                    rel="noopener">linkedin.com/in/tahasinx</a></span>
-                                                        </li>
-                                                    </ul>
-                                                </div>
-                                            </div>
-                                            <div class="right">
-                                                <div class="tokyo_tm_info">
-                                                    <ul>
-                                                        <li><span>Location</span><span>Uttara, Dhaka, Bangladesh</span></li>
-                                                        <li><span>Degree</span><span>BSc CSE, National University</span>
-                                                        </li>
-                                                        <li><span>GitHub</span><span><a
-                                                                    href="https://github.com/tahasinx"
-                                                                    target="_blank"
-                                                                    rel="noopener">github.com/tahasinx</a></span></li>
-                                                    </ul>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="tokyo_tm_button" data-position="left">
-                                            <a href="javascript:void(0);" id="open_cv_modal" class="cv_download_btn"
-                                                data-cv-url="assets/cv/CV%20%5B%20Tahasin%20Islam%20%5D.pdf"><span><i
-                                                        class="bi bi-file-earmark-pdf"></i> PREVIEW CV</span></a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="about_tab_panel" id="tab-education" role="tabpanel" hidden>
-                                    <div class="tokyo_tm_resumebox cv_block cv_block_tab">
-                                        <div class="container">
-                                            <h3 class="cv_block_title">Education &amp; Training</h3>
-                                            <div class="cv_timeline">
-                                                <article class="cv_timeline_item">
-                                                    <div class="cv_timeline_head">
-                                                        <span class="cv_timeline_date">Jun 2015 – Oct 2019</span>
-                                                        <span class="cv_timeline_location">Dhaka, Bangladesh</span>
-                                                    </div>
-                                                    <h4 class="cv_timeline_heading">BSc in Computer Science &amp;
-                                                        Engineering [CSE]</h4>
-                                                    <p class="cv_timeline_org">National University, Bangladesh</p>
-                                                    <p class="cv_timeline_desc">Programming, data structures and
-                                                        algorithms, database management (SQL), web application
-                                                        development, software design and development, operating systems,
-                                                        computer networks, debugging, and problem-solving skills.</p>
-                                                </article>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="about_tab_panel" id="tab-experience" role="tabpanel" hidden>
-                                    <div class="tokyo_tm_resumebox cv_block cv_experience cv_block_tab">
-                                        <div class="container">
-                                            <h3 class="cv_block_title">Work Experience</h3>
-                                            <div class="cv_timeline">
-                                                <article class="cv_timeline_item cv_experience_item">
-                                                    <div class="cv_timeline_head">
-                                                        <span class="cv_timeline_date">Jul 2026 – Present</span>
-                                                        <span class="cv_timeline_location">Dhaka, Bangladesh</span>
-                                                    </div>
-                                                    <h4 class="cv_timeline_heading">Senior Software Engineer</h4>
-                                                    <p class="cv_timeline_org">TECFIQ</p>
-                                                    <ul class="cv_bullets">
-                                                        <li>Design and build full-stack features and services across
-                                                            the PHP/Laravel, .NET, and Next.js stacks.</li>
-                                                        <li>Own system architecture and technical decisions for new
-                                                            and existing products.</li>
-                                                        <li>Work directly with international, remote-first teams and
-                                                            stakeholders.</li>
-                                                        <li>Carry forward the production engineering practices — CI/CD,
-                                                            secure API design, cloud deployment — built up over 8+
-                                                            years.</li>
-                                                    </ul>
-                                                </article>
-                                                <article class="cv_timeline_item cv_experience_item">
-                                                    <div class="cv_timeline_head">
-                                                        <span class="cv_timeline_date">Oct 2020 – Jun 2026</span>
-                                                        <span class="cv_timeline_location">Dhaka, Bangladesh</span>
-                                                    </div>
-                                                    <h4 class="cv_timeline_heading">Team Lead &amp; Senior Software
-                                                        Engineer</h4>
-                                                    <p class="cv_timeline_org">
-                                                        <a href="https://trysolutions.us" target="_blank"
-                                                            rel="noopener">TRY SOLUTIONS LLC</a>
-                                                        <span class="cv_org_meta">support@trysolutions.us ·
-                                                            trysolutions.us</span>
-                                                    </p>
-                                                    <ul class="cv_bullets">
-                                                        <li>Led full-stack development of ERP, CRM, POS, and automation
-                                                            platforms serving 200–300 business clients.</li>
-                                                        <li>Managed a team of 5–8 developers, overseeing frontend,
-                                                            backend, Graphics, QA, and DevOps workflows.</li>
-                                                        <li>Designed and deployed cloud infrastructure using AWS S3,
-                                                            Cloud VMs, Docker, and Linux servers.</li>
-                                                        <li>Designed secure authentication and RBAC (JWT, OAuth2, API
-                                                            tokens), reducing incidents by 90%.</li>
-                                                        <li>Optimized MySQL/PostgreSQL databases for high concurrency,
-                                                            improving query performance by 30%.</li>
-                                                        <li>Built real-time systems using WebSocket and WebRTC for
-                                                            instant communication platforms.</li>
-                                                        <li>Integrated payment gateways, Twilio API, Google APIs, and
-                                                            third-party enterprise services.</li>
-                                                        <li>Implemented automation modules and queue workers, reducing
-                                                            manual workload by 40%.</li>
-                                                        <li>Established Git workflows, CI/CD pipelines, and structured
-                                                            development standards for distributed teams.</li>
-                                                        <li>Collaborated with international stakeholders to deliver
-                                                            scalable, production-ready solutions.</li>
-                                                    </ul>
-                                                </article>
-                                                <article class="cv_timeline_item cv_experience_item">
-                                                    <div class="cv_timeline_head">
-                                                        <span class="cv_timeline_date">Mar 2017 – Aug 2020</span>
-                                                        <span class="cv_timeline_location">Dhaka, Bangladesh</span>
-                                                    </div>
-                                                    <h4 class="cv_timeline_heading">Software Developer</h4>
-                                                    <p class="cv_timeline_org">
-                                                        <a href="https://skynetbd.net" target="_blank"
-                                                            rel="noopener">SKYNET BD</a>
-                                                        <span class="cv_org_meta">admin@skynetbd.net ·
-                                                            skynetbd.net</span>
-                                                    </p>
-                                                    <ul class="cv_bullets">
-                                                        <li>Developed and maintained ISP billing and network management
-                                                            systems serving 1500–2000 customers.</li>
-                                                        <li>Collaborated with a team of 3–5 developers and operations
-                                                            staff to ensure stable deployments.</li>
-                                                        <li>Automated operational workflows, reducing manual processes
-                                                            by 35%.</li>
-                                                        <li>Built RESTful APIs, dashboards, and real-time monitoring
-                                                            tools for operational decision-making.</li>
-                                                        <li>Optimized server performance and database queries, improving
-                                                            application stability and response times.</li>
-                                                        <li>Strengthened system security through input validation,
-                                                            authentication controls, and role-based access policies.
-                                                        </li>
-                                                    </ul>
-                                                </article>
-                                                <article class="cv_timeline_item cv_experience_item">
-                                                    <div class="cv_timeline_head">
-                                                        <span class="cv_timeline_date">Jan 2016 – Feb 2017</span>
-                                                        <span class="cv_timeline_location">Dhaka, Bangladesh</span>
-                                                    </div>
-                                                    <h4 class="cv_timeline_heading">Software Developer [Fresher]</h4>
-                                                    <p class="cv_timeline_org">NEWZENTECH</p>
-                                                    <ul class="cv_bullets">
-                                                        <li>Contributed to full-stack web application development using
-                                                            PHP, SQL, HTML, CSS, and JavaScript.</li>
-                                                        <li>Assisted in implementing MVC architecture for modular and
-                                                            maintainable applications.</li>
-                                                        <li>Participated in debugging, testing, and deployment cycles
-                                                            with zero downtime.</li>
-                                                        <li>Developed responsive UI components and reusable frontend
-                                                            elements.</li>
-                                                        <li>Gained hands-on experience with Git version control and
-                                                            collaborative development workflows.</li>
-                                                    </ul>
-                                                </article>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="about_tab_panel" id="tab-skills" role="tabpanel" hidden>
-                                    <div class="tokyo_tm_skillbox cv_block cv_skills_block cv_block_tab">
-                                        <div class="container">
-                                            <h3 class="cv_block_title">Skills</h3>
-                                            <div class="cv_skills_grid">
-                                                <div class="cv_skill_group">
-                                                    <h4>Core Engineering Stack</h4>
-                                                    <div class="cv_skill_tags"><span>PHP (OOP, PDO)</span><span>Python</span><span>C# (.NET)</span><span>Node.js</span><span>JavaScript (ES6+)</span><span>TypeScript</span><span>SQL</span></div>
-                                                </div>
-                                                <div class="cv_skill_group">
-                                                    <h4>Backend Architecture</h4>
-                                                    <div class="cv_skill_tags"><span>Laravel</span><span>CodeIgniter</span><span>Django</span><span>FastAPI</span><span>ASP.NET Core</span><span>Express JS</span><span>WordPress</span><span>RESTful API design</span><span>GraphQL</span><span>WebSocket systems</span><span>MVC</span><span>Repository Pattern</span><span>Service Pattern</span><span>Modular &amp; scalable architecture</span></div>
-                                                </div>
-                                                <div class="cv_skill_group">
-                                                    <h4>Frontend Engineering</h4>
-                                                    <div class="cv_skill_tags"><span>Vue.js</span><span>Next.js</span><span>React.js</span><span>Modern CSS (SASS/SCSS)</span><span>Tailwind CSS</span><span>Component-Based UI Architecture</span></div>
-                                                </div>
-                                                <div class="cv_skill_group">
-                                                    <h4>Data &amp; Persistence</h4>
-                                                    <div class="cv_skill_tags"><span>MySQL</span><span>PostgreSQL</span><span>MongoDB</span><span>Redis</span><span>Schema design &amp; data modeling</span><span>Query optimization</span><span>Indexing strategies</span><span>Concurrency handling</span><span>Database Optimization</span></div>
-                                                </div>
-                                                <div class="cv_skill_group">
-                                                    <h4>Cloud &amp; Infrastructure</h4>
-                                                    <div class="cv_skill_tags"><span>Docker</span><span>AWS S3</span><span>Cloud VMs</span><span>cPanel</span><span>Linux server administration</span><span>Production deployment</span><span>CI/CD workflow implementation</span></div>
-                                                </div>
-                                                <div class="cv_skill_group">
-                                                    <h4>Security &amp; Reliability</h4>
-                                                    <div class="cv_skill_tags"><span>JWT</span><span>OAuth2</span><span>RBAC</span><span>Secure API Design</span><span>CSRF/XSS Mitigation</span><span>Rate Limiting &amp; Access Control</span></div>
-                                                </div>
-                                                <div class="cv_skill_group">
-                                                    <h4>Real-Time &amp; Distributed Systems</h4>
-                                                    <div class="cv_skill_tags"><span>WebRTC</span><span>WebSockets (Socket.io)</span><span>Event-Driven Architecture</span><span>Real-Time Communication Platforms</span></div>
-                                                </div>
-                                                <div class="cv_skill_group">
-                                                    <h4>Systems Integration</h4>
-                                                    <div class="cv_skill_tags"><span>Payment Gateways</span><span>Google APIs</span><span>Third-Party Service Integration</span><span>Webhook &amp; API-Oriented Systems</span></div>
-                                                </div>
-                                                <div class="cv_skill_group">
-                                                    <h4>System Design &amp; Scalability</h4>
-                                                    <div class="cv_skill_tags"><span>High-performance system design</span><span>Scalability &amp; load handling</span><span>Caching strategies</span><span>Distributed system patterns</span></div>
-                                                </div>
-                                                <div class="cv_skill_group">
-                                                    <h4>Cross-Platform Development</h4>
-                                                    <div class="cv_skill_tags"><span>Electron.js (Desktop)</span><span>Ionic (Mobile)</span></div>
-                                                </div>
-                                                <div class="cv_skill_group">
-                                                    <h4>Effective Bilingual Communication</h4>
-                                                    <div class="cv_skill_tags"><span>Communication With Clients</span><span>Proficient in English</span></div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="about_tab_panel" id="tab-awards" role="tabpanel" hidden>
-                                    <div class="tokyo_tm_testimonials cv_block cv_awards cv_block_tab">
-                                        <div class="container">
-                                            <h3 class="cv_block_title">Awards &amp; Recognition</h3>
-                                            <div class="cv_award_list">
-                                                <article class="cv_award_item">
-                                                    <div class="cv_award_badge">Task Master</div>
-                                                    <p class="cv_award_org">TRY SOLUTIONS LLC</p>
-                                                    <p class="cv_award_text">Recognized for consistently achieving 100%
-                                                        task success and demonstrating exceptional dedication in
-                                                        fulfilling responsibilities. Outstanding performance in
-                                                        delivering results with precision and commitment.</p>
-                                                </article>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- /ABOUT -->
-
-                <!-- SERVICE -->
-                <div id="service" class="tokyo_tm_section">
-                    <div class="container">
-                        <div class="tokyo_tm_services">
-                            <div class="tokyo_tm_title">
-                                <div class="title_flex">
-                                    <div class="left">
-                                        <span>Services</span>
-                                        <h3>What I Do</h3>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="service_highlights">
-                                <ul>
-                                    <li>
-                                        <div class="highlight_item">
-                                            <h3>50+</h3>
-                                            <span>Projects Completed</span>
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <div class="highlight_item">
-                                            <h3>8+</h3>
-                                            <span>Years Experience</span>
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <div class="highlight_item">
-                                            <h3>100%</h3>
-                                            <span>Task Success Rate</span>
-                                        </div>
-                                    </li>
-                                </ul>
-                            </div>
-                            <div class="list">
-                                <ul>
-                                    <li>
-                                        <div class="list_inner">
-                                            <span class="number">01</span>
-                                            <h3 class="title">Full Stack Development</h3>
-                                            <p class="text">Expert in building scalable, high-performance web
-                                                applications across the Laravel, .NET, and Next.js stacks.</p>
-                                            <div class="tokyo_tm_read_more"><a href="#"><span>Read More</span></a></div>
-                                            <a class="tokyo_tm_full_link" href="#"></a>
-
-                                            <!-- Service Popup Start -->
-
-                                            <div class="service_hidden_details">
-                                                <div class="service_popup_informations">
-                                                    <div class="descriptions">
-                                                        <p>I have mastered full-stack development using both raw code
-                                                            and modern frameworks, delivering high-traffic, secure, and
-                                                            optimized web solutions. My expertise covers everything from
-                                                            front-end interfaces to complex back-end logic, APIs,
-                                                            authentication, caching, and real-time communication
-                                                            systems.</p>
-                                                        <p>With hands-on experience in Laravel, .NET, Next.js, Python,
-                                                            Node.js, Vue.js, and React, I ensure that projects are
-                                                            scalable, maintainable, and future-proof — fourteen of them
-                                                            are shipped and public, under <strong>Work</strong>.</p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- /Service Popup End -->
-                                        </div>
-                                    </li>
-
-                                    <li>
-                                        <div class="list_inner">
-                                            <span class="number">02</span>
-                                            <h3 class="title">Technical Leadership</h3>
-                                            <p class="text">Lead cross-functional teams as Team Lead, driving technology
-                                                strategy and innovation.</p>
-                                            <div class="tokyo_tm_read_more"><a href="#"><span>Read More</span></a></div>
-                                            <a class="tokyo_tm_full_link" href="#"></a>
-
-                                            <!-- Service Popup Start -->
-
-                                            <div class="service_hidden_details">
-                                                <div class="service_popup_informations">
-                                                    <div class="descriptions">
-                                                        <p>As Team Lead &amp; Senior Software Engineer, I guide web,
-                                                            mobile, and graphics teams to execute projects from
-                                                            conception to deployment, aligning technology strategy with
-                                                            business goals.</p>
-                                                        <p>My leadership ensures effective collaboration, efficient
-                                                            resource management, and the integration of innovative
-                                                            solutions that meet client needs while staying ahead of
-                                                            industry trends.</p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- /Service Popup End -->
-                                        </div>
-                                    </li>
-
-                                    <li>
-                                        <div class="list_inner">
-                                            <span class="number">03</span>
-                                            <h3 class="title">Project Management</h3>
-                                            <p class="text">End-to-end management of software projects with a focus on
-                                                quality and timely delivery.</p>
-                                            <div class="tokyo_tm_read_more"><a href="#"><span>Read More</span></a></div>
-                                            <a class="tokyo_tm_full_link" href="#"></a>
-
-                                            <!-- Service Popup Start -->
-
-                                            <div class="service_hidden_details">
-                                                <div class="service_popup_informations">
-                                                    <div class="descriptions">
-                                                        <p>I oversee projects from the initial concept through to
-                                                            launch, coordinating teams and ensuring milestones are met
-                                                            without compromising quality.</p>
-                                                        <p>From CRM/ERP systems to live communication tools, I ensure
-                                                            deliverables align with business objectives and provide
-                                                            long-term value.</p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- /Service Popup End -->
-                                        </div>
-                                    </li>
-
-                                    <li>
-                                        <div class="list_inner">
-                                            <span class="number">04</span>
-                                            <h3 class="title">System Architecture</h3>
-                                            <p class="text">Design and implement robust, scalable, and secure system
-                                                architectures.</p>
-                                            <div class="tokyo_tm_read_more"><a href="#"><span>Read More</span></a></div>
-                                            <a class="tokyo_tm_full_link" href="#"></a>
-
-                                            <!-- Service Popup Start -->
-
-                                            <div class="service_hidden_details">
-                                                <div class="service_popup_informations">
-                                                    <div class="descriptions">
-                                                        <p>I create architectures that handle high user loads, ensure
-                                                            data security, and allow for seamless scalability. My
-                                                            designs incorporate best practices in caching, database
-                                                            optimization, and secure API development.</p>
-                                                        <p>It's the same backbone behind the manufacturing ERP and
-                                                            factory-floor systems in my <strong>Work</strong> section —
-                                                            reliable, secure, and built to run unattended.</p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- /Service Popup End -->
-                                        </div>
-                                    </li>
-
-                                    <li>
-                                        <div class="list_inner">
-                                            <span class="number">05</span>
-                                            <h3 class="title">Mobile Development</h3>
-                                            <p class="text">Build cross-platform mobile and desktop applications using
-                                                Ionic and Electron.js.</p>
-                                            <div class="tokyo_tm_read_more"><a href="#"><span>Read More</span></a></div>
-                                            <a class="tokyo_tm_full_link" href="#"></a>
-
-                                            <!-- Service Popup Start -->
-
-                                            <div class="service_hidden_details">
-                                                <div class="service_popup_informations">
-                                                    <div class="descriptions">
-                                                        <p>I develop high-performance mobile and desktop apps with a
-                                                            native feel, integrating features like real-time chat, media
-                                                            sharing, GPS tracking, and secure authentication.</p>
-                                                        <p>My focus is on delivering smooth user experiences and
-                                                            efficient back-end integrations for seamless functionality.
-                                                        </p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- /Service Popup End -->
-                                        </div>
-                                    </li>
-
-                                    <li>
-                                        <div class="list_inner">
-                                            <span class="number">06</span>
-                                            <h3 class="title">Problem Solving</h3>
-                                            <p class="text">Creative and efficient solutions to complex technical
-                                                challenges.</p>
-                                            <div class="tokyo_tm_read_more"><a href="#"><span>Read More</span></a></div>
-                                            <a class="tokyo_tm_full_link" href="#"></a>
-
-                                            <!-- Service Popup Start -->
-
-                                            <div class="service_hidden_details">
-                                                <div class="service_popup_informations">
-                                                    <div class="descriptions">
-                                                        <p>I excel at identifying, troubleshooting, and resolving
-                                                            complex issues in software systems, from performance
-                                                            bottlenecks to security vulnerabilities.</p>
-                                                        <p>My approach combines logical analysis with innovative
-                                                            thinking to ensure long-term, maintainable solutions that
-                                                            enhance system performance and user satisfaction.</p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- /Service Popup End -->
-                                        </div>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- /SERVICE -->
-
-                <!-- WORK -->
-                <div id="work" class="tokyo_tm_section">
-                    <div class="container">
-                        <div class="tokyo_tm_portfolio">
-                            <div class="tokyo_tm_title">
-                                <div class="title_flex">
-                                    <div class="left">
-                                        <span>Work</span>
-                                        <h3>Selected Projects</h3>
-                                    </div>
-                                    <div class="portfolio_filter">
-                                        <ul>
-                                            <li><a class="current" data-filter="*">All</a></li>
-                                            <li><a data-filter=".stack-dotnet">.NET</a></li>
-                                            <li><a data-filter=".stack-nextjs">Next.js</a></li>
-                                            <li><a data-filter=".stack-js">JavaScript</a></li>
-                                            <li><a data-filter=".stack-laravel">Laravel</a></li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="work_intro">Fourteen apps, built end to end and shipped to GitHub: ERPs that run a real factory floor, computer vision that needs no cloud, and tools people actually open in a browser. Click any one to read what it does, or filter by stack.</p>
-                            <div class="list_wrapper">
-                                <ul class="portfolio_list">
-                                <li class="tokyo_tm_portfolio_animation_wrap stack-nextjs" data-title="Karkhana" data-category="ERP &middot; Next.js">
-                                    <div class="inner">
-                                        <a href="#" class="popup_info">
-                                                <img src="assets/img/work/karkhana-erp.png" alt="Karkhana">
-                                                <div class="abs_image" data-img-url="assets/img/work/karkhana-erp.png"></div>
-                                            </a>
-                                    </div>
-                                    <div class="entry" data-title="Karkhana" data-category="ERP &middot; Next.js"></div>
-                                    <div class="details_all_wrap" style="display:none;">
-                                        <div class="popup_details">
-                                                <p>An ERP for a manufacturing business. One order is followed from the customer, through production planning, purchasing, the shop floor and stock, to the invoice and the general ledger.</p>
-                                                <p><em>Karkhana</em> (কারখানা) is Bangla for factory. Built in English and Bangla.</p>
-                                            <div class="cv_skill_tags work_stack"><span>Next.js</span><span>TypeScript</span><span>PostgreSQL</span></div>
-                                            <div class="work_links">
-                                                <div class="tokyo_tm_button" data-position="left"><a href="https://github.com/tahasinx/karkhana-erp" target="_blank" rel="noopener"><span><i class="bi bi-github"></i> View on GitHub</span></a></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="tokyo_tm_portfolio_animation_wrap stack-dotnet" data-title="Garments Floor" data-category="Shop Floor &middot; .NET">
-                                    <div class="inner">
-                                        <a href="#" class="popup_info">
-                                                <img src="assets/img/work/garments-floor.png" alt="Garments Floor">
-                                                <div class="abs_image" data-img-url="assets/img/work/garments-floor.png"></div>
-                                            </a>
-                                    </div>
-                                    <div class="entry" data-title="Garments Floor" data-category="Shop Floor &middot; .NET"></div>
-                                    <div class="details_all_wrap" style="display:none;">
-                                        <div class="popup_details">
-                                                <p>Runs the production floor of a garments factory: cutting, sewing lines, quality, planning, machines and piece-rate pay.</p>
-                                                <p>One scan of a bundle ticket feeds all of it. In English and Bangla.</p>
-                                            <div class="cv_skill_tags work_stack"><span>.NET 10</span><span>ASP.NET Core</span><span>EF Core</span></div>
-                                            <div class="work_links">
-                                                <div class="tokyo_tm_button" data-position="left"><a href="https://github.com/tahasinx/garments-floor" target="_blank" rel="noopener"><span><i class="bi bi-github"></i> View on GitHub</span></a></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="tokyo_tm_portfolio_animation_wrap stack-nextjs" data-title="Carbon Ledger" data-category="Sustainability &middot; Next.js">
-                                    <div class="inner">
-                                        <a href="#" class="popup_info">
-                                                <img src="assets/img/work/carbon-ledger.webp" alt="Carbon Ledger">
-                                                <div class="abs_image" data-img-url="assets/img/work/carbon-ledger.webp"></div>
-                                            </a>
-                                    </div>
-                                    <div class="entry" data-title="Carbon Ledger" data-category="Sustainability &middot; Next.js"></div>
-                                    <div class="details_all_wrap" style="display:none;">
-                                        <div class="popup_details">
-                                                <p>Turns the meter readings and invoices of a factory into a greenhouse gas statement in which every tonne leads back to a dial or a paper.</p>
-                                                <p>Built for the energy and emissions reporting buyers in Europe now ask their suppliers for. In English and Bangla.</p>
-                                            <div class="cv_skill_tags work_stack"><span>Next.js</span><span>TypeScript</span></div>
-                                            <div class="work_links">
-                                                <div class="tokyo_tm_button" data-position="left"><a href="https://github.com/tahasinx/carbon-ledger" target="_blank" rel="noopener"><span><i class="bi bi-github"></i> View on GitHub</span></a></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="tokyo_tm_portfolio_animation_wrap stack-nextjs" data-title="Loading Bay" data-category="Logistics &middot; Next.js">
-                                    <div class="inner">
-                                        <a href="#" class="popup_info">
-                                                <img src="assets/img/work/loading-bay.webp" alt="Loading Bay">
-                                                <div class="abs_image" data-img-url="assets/img/work/loading-bay.webp"></div>
-                                            </a>
-                                    </div>
-                                    <div class="entry" data-title="Loading Bay" data-category="Logistics &middot; Next.js"></div>
-                                    <div class="details_all_wrap" style="display:none;">
-                                        <div class="popup_details">
-                                                <p>Runs a warehouse from the order to the signature: stock by place and batch, picking by phone, packing by scale, loading by scan, delivery with proof.</p>
-                                                <p>The walk through the warehouse is solved exactly, aisle by aisle, using an approach from an operations-research paper. In English and Bangla.</p>
-                                            <div class="cv_skill_tags work_stack"><span>Next.js</span><span>TypeScript</span></div>
-                                            <div class="work_links">
-                                                <div class="tokyo_tm_button" data-position="left"><a href="https://github.com/tahasinx/loading-bay" target="_blank" rel="noopener"><span><i class="bi bi-github"></i> View on GitHub</span></a></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="tokyo_tm_portfolio_animation_wrap stack-dotnet" data-title="Sharp Eye" data-category="Computer Vision &middot; .NET">
-                                    <div class="inner">
-                                        <a href="#" class="popup_info">
-                                                <img src="assets/img/work/sharp-eye.webp" alt="Sharp Eye">
-                                                <div class="abs_image" data-img-url="assets/img/work/sharp-eye.webp"></div>
-                                            </a>
-                                    </div>
-                                    <div class="entry" data-title="Sharp Eye" data-category="Computer Vision &middot; .NET"></div>
-                                    <div class="details_all_wrap" style="display:none;">
-                                        <div class="popup_details">
-                                                <p>Turns any camera into a quality inspector. Show it ten photos of good products, and it finds the damaged ones, marks where the damage is, and says when it cannot tell.</p>
-                                                <p>No graphics card, no cloud. In English and Bangla.</p>
-                                            <div class="cv_skill_tags work_stack"><span>.NET 10</span><span>Machine Learning</span></div>
-                                            <div class="work_links">
-                                                <div class="tokyo_tm_button" data-position="left"><a href="https://github.com/tahasinx/sharp-eye" target="_blank" rel="noopener"><span><i class="bi bi-github"></i> View on GitHub</span></a></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="tokyo_tm_portfolio_animation_wrap stack-dotnet" data-title="Paper Tray" data-category="Document AI &middot; .NET">
-                                    <div class="inner">
-                                        <a href="#" class="popup_info">
-                                                <img src="assets/img/work/paper-tray.webp" alt="Paper Tray">
-                                                <div class="abs_image" data-img-url="assets/img/work/paper-tray.webp"></div>
-                                            </a>
-                                    </div>
-                                    <div class="entry" data-title="Paper Tray" data-category="Document AI &middot; .NET"></div>
-                                    <div class="details_all_wrap" style="display:none;">
-                                        <div class="popup_details">
-                                                <p>Reads supplier invoices and delivery notes from a photo, a scan or a PDF. It shows where on the page it found each figure, says when it is not sure, and learns from corrections.</p>
-                                                <p>In English and Bangla.</p>
-                                            <div class="cv_skill_tags work_stack"><span>.NET 10</span><span>OCR</span></div>
-                                            <div class="work_links">
-                                                <div class="tokyo_tm_button" data-position="left"><a href="https://github.com/tahasinx/paper-tray" target="_blank" rel="noopener"><span><i class="bi bi-github"></i> View on GitHub</span></a></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="tokyo_tm_portfolio_animation_wrap stack-dotnet" data-title="Quality Desk" data-category="Quality Mgmt &middot; .NET">
-                                    <div class="inner">
-                                        <a href="#" class="popup_info">
-                                                <img src="assets/img/work/quality-desk.webp" alt="Quality Desk">
-                                                <div class="abs_image" data-img-url="assets/img/work/quality-desk.webp"></div>
-                                            </a>
-                                    </div>
-                                    <div class="entry" data-title="Quality Desk" data-category="Quality Mgmt &middot; .NET"></div>
-                                    <div class="details_all_wrap" style="display:none;">
-                                        <div class="popup_details">
-                                                <p>The quality management of a company on one desk: controlled documents with signatures, issues from the first photo to the proof that the fix held, audits, calibration and certificates.</p>
-                                                <p>One installation serves many companies, each seeing only its own data. In English and Bangla.</p>
-                                            <div class="cv_skill_tags work_stack"><span>.NET 10</span><span>Multi-tenant</span></div>
-                                            <div class="work_links">
-                                                <div class="tokyo_tm_button" data-position="left"><a href="https://github.com/tahasinx/quality-desk" target="_blank" rel="noopener"><span><i class="bi bi-github"></i> View on GitHub</span></a></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="tokyo_tm_portfolio_animation_wrap stack-dotnet" data-title="Bearing Watch" data-category="Predictive Maintenance &middot; .NET">
-                                    <div class="inner">
-                                        <a href="#" class="popup_info">
-                                                <img src="assets/img/work/bearing-watch.webp" alt="Bearing Watch">
-                                                <div class="abs_image" data-img-url="assets/img/work/bearing-watch.webp"></div>
-                                            </a>
-                                    </div>
-                                    <div class="entry" data-title="Bearing Watch" data-category="Predictive Maintenance &middot; .NET"></div>
-                                    <div class="details_all_wrap" style="display:none;">
-                                        <div class="popup_details">
-                                                <p>Listens to the vibration of a machine, finds a failing bearing, names the damaged part, and says how many days are left, as a range and not as a promise.</p>
-                                                <p>In English and Bangla.</p>
-                                            <div class="cv_skill_tags work_stack"><span>.NET 10</span><span>Signal Processing</span></div>
-                                            <div class="work_links">
-                                                <div class="tokyo_tm_button" data-position="left"><a href="https://github.com/tahasinx/bearing-watch" target="_blank" rel="noopener"><span><i class="bi bi-github"></i> View on GitHub</span></a></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="tokyo_tm_portfolio_animation_wrap stack-dotnet" data-title="Asset Care" data-category="Maintenance &middot; .NET">
-                                    <div class="inner">
-                                        <a href="#" class="popup_info">
-                                                <img src="assets/img/work/asset-care.webp" alt="Asset Care">
-                                                <div class="abs_image" data-img-url="assets/img/work/asset-care.webp"></div>
-                                            </a>
-                                    </div>
-                                    <div class="entry" data-title="Asset Care" data-category="Maintenance &middot; .NET"></div>
-                                    <div class="details_all_wrap" style="display:none;">
-                                        <div class="popup_details">
-                                                <p>Keeps the machines of a plant running: fault reports by QR code, work orders, planned service, spare parts and downtime.</p>
-                                                <p>One installation serves many companies, each seeing only its own data. In English and Bangla.</p>
-                                            <div class="cv_skill_tags work_stack"><span>.NET 10</span><span>Multi-tenant</span></div>
-                                            <div class="work_links">
-                                                <div class="tokyo_tm_button" data-position="left"><a href="https://github.com/tahasinx/asset-care" target="_blank" rel="noopener"><span><i class="bi bi-github"></i> View on GitHub</span></a></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="tokyo_tm_portfolio_animation_wrap stack-laravel" data-title="Almirah" data-category="Cloud Storage &middot; Laravel">
-                                    <div class="inner">
-                                        <a href="#" class="popup_info">
-                                                <img src="assets/img/work/almirah.webp" alt="Almirah">
-                                                <div class="abs_image" data-img-url="assets/img/work/almirah.webp"></div>
-                                            </a>
-                                    </div>
-                                    <div class="entry" data-title="Almirah" data-category="Cloud Storage &middot; Laravel"></div>
-                                    <div class="details_all_wrap" style="display:none;">
-                                        <div class="popup_details">
-                                                <p>A drive for a team, on your own server. It works the way Google Drive does, and programs written for the Google Drive API can use it: they just need a new address and a key.</p>
-                                                <p><em>Almirah</em> (আলমারি) is the steel cupboard in nearly every home and office in Bangladesh. In English and Bangla.</p>
-                                            <div class="cv_skill_tags work_stack"><span>Laravel</span><span>React</span><span>PostgreSQL</span></div>
-                                            <div class="work_links">
-                                                <div class="tokyo_tm_button" data-position="left"><a href="https://github.com/tahasinx/almirah" target="_blank" rel="noopener"><span><i class="bi bi-github"></i> View on GitHub</span></a></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="tokyo_tm_portfolio_animation_wrap stack-js" data-title="QRShare" data-category="P2P File Transfer &middot; JS">
-                                    <div class="inner no-shot">
-                                        <a href="#" class="popup_info">
-                                                <span class="work_initial">Q</span>
-                                            </a>
-                                    </div>
-                                    <div class="entry" data-title="QRShare" data-category="P2P File Transfer &middot; JS"></div>
-                                    <div class="details_all_wrap" style="display:none;">
-                                        <div class="popup_details">
-                                                <p>Send files and messages straight from one browser to another. Scan a QR code to connect.</p>
-                                                <p>No accounts, no uploads to a server &mdash; everything moves peer to peer.</p>
-                                            <div class="cv_skill_tags work_stack"><span>WebRTC</span><span>Vanilla JS</span></div>
-                                            <div class="work_links">
-                                                <div class="tokyo_tm_button" data-position="left"><a href="https://github.com/tahasinx/qr-share" target="_blank" rel="noopener"><span><i class="bi bi-github"></i> View on GitHub</span></a></div>
-                                                <div class="tokyo_tm_button" data-position="left"><a href="https://tahasinx.github.io/qr-share" target="_blank" rel="noopener"><span><i class="bi bi-box-arrow-up-right"></i> Live demo</span></a></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="tokyo_tm_portfolio_animation_wrap stack-js" data-title="Live Connect" data-category="WebRTC &middot; JS">
-                                    <div class="inner no-shot">
-                                        <a href="#" class="popup_info">
-                                                <span class="work_initial">LC</span>
-                                            </a>
-                                    </div>
-                                    <div class="entry" data-title="Live Connect" data-category="WebRTC &middot; JS"></div>
-                                    <div class="details_all_wrap" style="display:none;">
-                                        <div class="popup_details">
-                                                <p>Private video and voice calls, chat, screen sharing and file transfer between two people, straight from the browser.</p>
-                                                <p>Static files only: no backend, no build step, no account.</p>
-                                            <div class="cv_skill_tags work_stack"><span>WebRTC</span><span>Vanilla JS</span></div>
-                                            <div class="work_links">
-                                                <div class="tokyo_tm_button" data-position="left"><a href="https://github.com/tahasinx/live-connect" target="_blank" rel="noopener"><span><i class="bi bi-github"></i> View on GitHub</span></a></div>
-                                                <div class="tokyo_tm_button" data-position="left"><a href="https://tahasinx.github.io/live-connect/" target="_blank" rel="noopener"><span><i class="bi bi-box-arrow-up-right"></i> Live demo</span></a></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="tokyo_tm_portfolio_animation_wrap stack-js" data-title="Framecatcher" data-category="Browser Tool &middot; JS">
-                                    <div class="inner no-shot">
-                                        <a href="#" class="popup_info">
-                                                <span class="work_initial">F</span>
-                                            </a>
-                                    </div>
-                                    <div class="entry" data-title="Framecatcher" data-category="Browser Tool &middot; JS"></div>
-                                    <div class="details_all_wrap" style="display:none;">
-                                        <div class="popup_details">
-                                                <p>Catches great photos from any video, right in the browser.</p>
-                                                <p>Its Content Security Policy blocks the page from sending anything out, so a video can never be uploaded.</p>
-                                            <div class="cv_skill_tags work_stack"><span>Vanilla JS</span></div>
-                                            <div class="work_links">
-                                                <div class="tokyo_tm_button" data-position="left"><a href="https://github.com/tahasinx/video-frame-extractor" target="_blank" rel="noopener"><span><i class="bi bi-github"></i> View on GitHub</span></a></div>
-                                                <div class="tokyo_tm_button" data-position="left"><a href="https://framecatcher.vercel.app" target="_blank" rel="noopener"><span><i class="bi bi-box-arrow-up-right"></i> Live demo</span></a></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="tokyo_tm_portfolio_animation_wrap stack-js" data-title="Vanilla SPA Framework" data-category="Framework &middot; JS">
-                                    <div class="inner no-shot">
-                                        <a href="#" class="popup_info">
-                                                <span class="work_initial">VS</span>
-                                            </a>
-                                    </div>
-                                    <div class="entry" data-title="Vanilla SPA Framework" data-category="Framework &middot; JS"></div>
-                                    <div class="details_all_wrap" style="display:none;">
-                                        <div class="popup_details">
-                                                <p>A Laravel-inspired frontend framework built with pure JavaScript &mdash; no Node.js required.</p>
-                                                <p>Unified routing, route groups and named routes, for anyone who already knows Laravel's <code>web.php</code>.</p>
-                                            <div class="cv_skill_tags work_stack"><span>Vanilla JS</span></div>
-                                            <div class="work_links">
-                                                <div class="tokyo_tm_button" data-position="left"><a href="https://github.com/tahasinx/vanilla-spa-framework" target="_blank" rel="noopener"><span><i class="bi bi-github"></i> View on GitHub</span></a></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- /WORK -->
-
-
-                <div class="tokyo_tm_portfolio_titles"></div>
-
-                <!-- CONTACT -->
-                <div id="contact" class="tokyo_tm_section">
-                    <div class="container">
-                        <div class="tokyo_tm_contact">
-                            <div class="tokyo_tm_title">
-                                <div class="title_flex">
-                                    <div class="left">
-                                        <span>Contact</span>
-                                        <h3>Get in Touch</h3>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="contact_info_block">
-                                <a href="mailto:tahasinx.islam@gmail.com" class="contact_info_item">
-                                    <span class="contact_info_icon"><i class="bi bi-envelope"></i></span>
-                                    <span class="contact_info_text">
-                                        <span class="contact_info_label">Email</span>
-                                        <span class="contact_info_value">tahasinx.islam@gmail.com</span>
-                                    </span>
-                                </a>
-                                <a href="https://www.linkedin.com/in/tahasinx/" target="_blank" rel="noopener"
-                                    class="contact_info_item">
-                                    <span class="contact_info_icon"><i class="bi bi-linkedin"></i></span>
-                                    <span class="contact_info_text">
-                                        <span class="contact_info_label">LinkedIn</span>
-                                        <span class="contact_info_value">linkedin.com/in/tahasinx</span>
-                                    </span>
-                                </a>
-                                <a href="https://wa.me/tahasinx" target="_blank" rel="noopener"
-                                    class="contact_info_item">
-                                    <span class="contact_info_icon"><i class="bi bi-whatsapp"></i></span>
-                                    <span class="contact_info_text">
-                                        <span class="contact_info_label">WhatsApp</span>
-                                        <span class="contact_info_value">@tahasinx</span>
-                                    </span>
-                                </a>
-                            </div>
-                            <div class="fields">
-                                <form method="post" class="contact_form" id="contact_form" autocomplete="off">
-                                    <div class="returnmessage"
-                                        data-success="Your message has been received, We will contact you soon."></div>
-                                    <div class="empty_notice"><span>Please Fill Required Fields</span></div>
-                                    <div class="first">
-                                        <ul>
-                                            <li>
-                                                <input id="name" type="text" placeholder="Name *">
-                                            </li>
-                                            <li>
-                                                <input id="email" type="email" placeholder="Email *"
-                                                    autocomplete="email">
-                                            </li>
-                                        </ul>
-                                    </div>
-                                    <div class="last">
-                                        <textarea id="message" placeholder="Message *"></textarea>
-                                    </div>
-                                    <div class="contact_turnstile_wrap">
-                                        <div class="cf-turnstile" id="contact_turnstile"
-                                            data-sitekey="0x4AAAAAACb55OXSVNiiCv2I" data-size="invisible"
-                                            data-theme="auto" data-callback="onTurnstileSuccess"
-                                            data-error-callback="contactTurnstileError"></div>
-                                    </div>
-                                    <div class="tokyo_tm_button" data-position="left">
-                                        <a id="send_message" href="#">
-                                            <span>Send Message</span>
-                                        </a>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- /CONTACT -->
-
+                </article>
             </div>
-        </div>
-        <!-- /RIGHTPART -->
+        </section>
 
-        <!-- CURSOR -->
-        <div class="mouse-cursor cursor-outer"></div>
-        <div class="mouse-cursor cursor-inner"></div>
-        <!-- /CURSOR -->
+        <!-- SERVICES -->
+        <section id="service" class="section service" aria-labelledby="service_title">
+            <header class="head">
+                <p class="label">Services</p>
+                <h2 id="service_title">What I Do</h2>
+            </header>
+                <dl class="stats">
+                    <div><dd>9+</dd><dt>Years in tech</dt></div>
+                    <div><dd>100+</dd><dt>Business clients</dt></div>
+                    <div><dd>100+</dd><dt>Projects</dt></div>
+                    <div><dd>30+</dd><dt>Products built</dt></div>
+                </dl>
+            <div class="cards">
+                <article class="card">
+                    <span class="spot" style="--r:300/150"><img src="assets/img/spots/full-stack.webp" width="600" height="600" loading="lazy" alt=""></span>
+                    <span class="num">01</span>
+                    <h3>Full Stack Development</h3>
+                    <p>Expert in building scalable, high-performance web applications across the Laravel, .NET, and Next.js stacks.</p>
+                    <button type="button" class="more" aria-label="Read more about Full Stack Development">Read more</button>
+                    <div class="card_more" hidden>
+                        <p>I have mastered full-stack development using both raw code and modern frameworks, delivering high-traffic, secure, and optimized web solutions. My expertise covers everything from front-end interfaces to complex back-end logic, APIs, authentication, caching, and real-time communication systems.</p>
+                        <p>With hands-on experience in Laravel, .NET, Next.js, Python, Node.js, Vue.js, and React, I ensure that projects are scalable, maintainable, and future-proof — fourteen of them are shipped and public, under <a href="#work">Work</a>.</p>
+                    </div>
+                </article>
+                <article class="card">
+                    <span class="spot" style="--r:300/150"><img src="assets/img/spots/leadership.webp?v=2" width="600" height="600" loading="lazy" alt=""></span>
+                    <span class="num">02</span>
+                    <h3>Technical Leadership</h3>
+                    <p>Lead cross-functional teams as Team Lead, driving technology strategy and innovation.</p>
+                    <button type="button" class="more" aria-label="Read more about Technical Leadership">Read more</button>
+                    <div class="card_more" hidden>
+                        <p>As Team Lead &amp; Senior Software Engineer, I guide web, mobile, and graphics teams to execute projects from conception to deployment, aligning technology strategy with business goals.</p>
+                        <p>My leadership ensures effective collaboration, efficient resource management, and the integration of innovative solutions that meet client needs while staying ahead of industry trends.</p>
+                    </div>
+                </article>
+                <article class="card">
+                    <span class="spot" style="--r:300/150"><img src="assets/img/spots/project-management.webp" width="600" height="600" loading="lazy" alt=""></span>
+                    <span class="num">03</span>
+                    <h3>Project Management</h3>
+                    <p>End-to-end management of software projects with a focus on quality and timely delivery.</p>
+                    <button type="button" class="more" aria-label="Read more about Project Management">Read more</button>
+                    <div class="card_more" hidden>
+                        <p>I oversee projects from the initial concept through to launch, coordinating teams and ensuring milestones are met without compromising quality.</p>
+                        <p>From CRM/ERP systems to live communication tools, I ensure deliverables align with business objectives and provide long-term value.</p>
+                    </div>
+                </article>
+                <article class="card">
+                    <span class="spot" style="--r:300/150"><img src="assets/img/spots/architecture.webp" width="600" height="600" loading="lazy" alt=""></span>
+                    <span class="num">04</span>
+                    <h3>System Architecture</h3>
+                    <p>Design and implement robust, scalable, and secure system architectures.</p>
+                    <button type="button" class="more" aria-label="Read more about System Architecture">Read more</button>
+                    <div class="card_more" hidden>
+                        <p>I create architectures that handle high user loads, ensure data security, and allow for seamless scalability. My designs incorporate best practices in caching, database optimization, and secure API development.</p>
+                        <p>It's the same backbone behind the manufacturing ERP and factory-floor systems in my <a href="#work">Work</a> section — reliable, secure, and built to run unattended.</p>
+                    </div>
+                </article>
+                <article class="card">
+                    <span class="spot" style="--r:300/150"><img src="assets/img/spots/mobile.webp" width="600" height="600" loading="lazy" alt=""></span>
+                    <span class="num">05</span>
+                    <h3>Mobile Development</h3>
+                    <p>Build cross-platform mobile and desktop applications using Ionic and Electron.js.</p>
+                    <button type="button" class="more" aria-label="Read more about Mobile Development">Read more</button>
+                    <div class="card_more" hidden>
+                        <p>I develop high-performance mobile and desktop apps with a native feel, integrating features like real-time chat, media sharing, GPS tracking, and secure authentication.</p>
+                        <p>My focus is on delivering smooth user experiences and efficient back-end integrations for seamless functionality.</p>
+                    </div>
+                </article>
+                <article class="card">
+                    <span class="spot" style="--r:300/150"><img src="assets/img/spots/problem-solving.webp" width="600" height="600" loading="lazy" alt=""></span>
+                    <span class="num">06</span>
+                    <h3>Problem Solving</h3>
+                    <p>Creative and efficient solutions to complex technical challenges.</p>
+                    <button type="button" class="more" aria-label="Read more about Problem Solving">Read more</button>
+                    <div class="card_more" hidden>
+                        <p>I excel at identifying, troubleshooting, and resolving complex issues in software systems, from performance bottlenecks to security vulnerabilities.</p>
+                        <p>My approach combines logical analysis with innovative thinking to ensure long-term, maintainable solutions that enhance system performance and user satisfaction.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
 
-        <!-- FLOATING THEME TOGGLE -->
-        <button type="button" class="theme_float_btn" onclick="change_mode()" aria-label="Toggle dark/light mode">
-            <span class="theme_float_icon sun"><i class="bi bi-sun-fill"></i></span>
-            <span class="theme_float_icon moon"><i class="bi bi-moon-fill"></i></span>
-        </button>
-        <!-- /FLOATING THEME TOGGLE -->
-
-        <!-- CV PREVIEW MODAL (full-width) -->
-        <div id="cv_preview_modal" class="cv_preview_modal" aria-hidden="true">
-            <div class="cv_modal_overlay"></div>
-            <div class="cv_modal_box">
-                <header class="cv_modal_header">
-                    <span class="cv_modal_title">Resume</span>
-                    <button type="button" class="cv_modal_btn cv_modal_btn_close" id="cv_modal_close"
-                        aria-label="Close"><i class="bi bi-x-lg"></i></button>
+        <!-- WORK -->
+        <section id="work" class="section work" aria-labelledby="work_title">
+            <div class="work_head">
+                <header class="head">
+                    <p class="label">Work</p>
+                    <h2 id="work_title">Selected Projects</h2>
                 </header>
-                <div class="cv_modal_body">
-                    <iframe id="cv_preview_frame" title="CV Preview" src="about:blank"></iframe>
-                    <div id="cv_modal_fallback" class="cv_modal_fallback" style="display: none;">
-                        <p class="cv_modal_fallback_title">CV file not found</p>
-                        <p class="cv_modal_fallback_text">Add your PDF to <strong>assets/cv/CV [ Tahasin Islam
-                                ].pdf</strong> to see the preview here.</p>
-                        <p class="cv_modal_fallback_hint">Place your resume PDF in the <code>assets/cv</code> folder,
-                            then refresh the page.</p>
-                    </div>
+                <div class="filters" role="group" aria-label="Filter projects by stack">
+                    <button type="button" data-filter="*" aria-pressed="true">All</button>
+                    <button type="button" data-filter="stack-dotnet" aria-pressed="false">.NET</button>
+                    <button type="button" data-filter="stack-nextjs" aria-pressed="false">Next.js</button>
+                    <button type="button" data-filter="stack-js" aria-pressed="false">JavaScript</button>
+                    <button type="button" data-filter="stack-laravel" aria-pressed="false">Laravel</button>
                 </div>
             </div>
-        </div>
-        <!-- /CV PREVIEW MODAL -->
+            <p class="work_intro">Fourteen apps, built end to end and shipped to GitHub: ERPs that run a real factory floor, computer vision that needs no cloud, and tools people actually open in a browser. Click any one to read what it does, or filter by stack.</p>
+            <p class="sr" id="filter_status" role="status"></p>
+            <ul class="projects" id="projects">
+                <li class="project stack-nextjs" id="p-karkhana" data-slug="karkhana">
+                    <a class="project_link" href="#work/karkhana">
+                        <span class="shot"><img src="assets/img/work/sm/karkhana-erp.webp" srcset="assets/img/work/sm/karkhana-erp.webp 960w, assets/img/work/karkhana-erp.webp 2040w" sizes="(max-width: 720px) 92vw, (max-width: 1040px) 46vw, 330px" width="2040" height="1290" loading="lazy" decoding="async" alt="Karkhana dashboard: sales, cash, stock and open orders above a weekly sales chart"></span>
+                        <span class="project_text"><strong>Karkhana</strong> <span class="project_blurb">An ERP for a manufacturing business, from the customer’s order to the general ledger.</span> <span class="meta">ERP, Next.js</span></span>
+                    </a>
+                    <div class="project_more" hidden>
+                        <p>An ERP for a manufacturing business. One order is followed from the customer, through production planning, purchasing, the shop floor and stock, to the invoice and the general ledger.</p>
+                        <p><em>Karkhana</em> (কারখানা) is Bangla for factory. Built in English and Bangla.</p>
+                        <ul class="stack"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li></ul>
+                        <p class="actions"><a class="btn" href="https://github.com/tahasinx/karkhana-erp" target="_blank" rel="noopener">View on GitHub</a></p>
+                    </div>
+                </li>
+                <li class="project stack-dotnet" id="p-garments-floor" data-slug="garments-floor">
+                    <a class="project_link" href="#work/garments-floor">
+                        <span class="shot"><img src="assets/img/work/sm/garments-floor.webp" srcset="assets/img/work/sm/garments-floor.webp 960w, assets/img/work/garments-floor.webp 1360w" sizes="(max-width: 720px) 92vw, (max-width: 1040px) 46vw, 330px" width="1360" height="850" loading="lazy" decoding="async" alt="Garments Floor: three live sewing lines with piece counts against target"></span>
+                        <span class="project_text"><strong>Garments Floor</strong> <span class="project_blurb">Runs the production floor of a garments factory from one scan of a bundle ticket.</span> <span class="meta">Shop Floor, .NET</span></span>
+                    </a>
+                    <div class="project_more" hidden>
+                        <p>Runs the production floor of a garments factory: cutting, sewing lines, quality, planning, machines and piece-rate pay.</p>
+                        <p>One scan of a bundle ticket feeds all of it. In English and Bangla.</p>
+                        <ul class="stack"><li>.NET 10</li><li>ASP.NET Core</li><li>EF Core</li></ul>
+                        <p class="actions"><a class="btn" href="https://github.com/tahasinx/garments-floor" target="_blank" rel="noopener">View on GitHub</a></p>
+                    </div>
+                </li>
+                <li class="project stack-nextjs" id="p-carbon-ledger" data-slug="carbon-ledger">
+                    <a class="project_link" href="#work/carbon-ledger">
+                        <span class="shot"><img src="assets/img/work/sm/carbon-ledger.webp" srcset="assets/img/work/sm/carbon-ledger.webp 960w, assets/img/work/carbon-ledger.webp 2040w" sizes="(max-width: 720px) 92vw, (max-width: 1040px) 46vw, 330px" width="2040" height="1275" loading="lazy" decoding="async" alt="Carbon Ledger: an odometer reading 33,652 tonnes of CO2e above a monthly chart"></span>
+                        <span class="project_text"><strong>Carbon Ledger</strong> <span class="project_blurb">A greenhouse gas statement in which every tonne leads back to a dial or a paper.</span> <span class="meta">Sustainability, Next.js</span></span>
+                    </a>
+                    <div class="project_more" hidden>
+                        <p>Turns the meter readings and invoices of a factory into a greenhouse gas statement in which every tonne leads back to a dial or a paper.</p>
+                        <p>Built for the energy and emissions reporting buyers in Europe now ask their suppliers for. In English and Bangla.</p>
+                        <ul class="stack"><li>Next.js</li><li>TypeScript</li></ul>
+                        <p class="actions"><a class="btn" href="https://github.com/tahasinx/carbon-ledger" target="_blank" rel="noopener">View on GitHub</a></p>
+                    </div>
+                </li>
+                <li class="project stack-nextjs" id="p-loading-bay" data-slug="loading-bay">
+                    <a class="project_link" href="#work/loading-bay">
+                        <span class="shot"><img src="assets/img/work/sm/loading-bay.webp" srcset="assets/img/work/sm/loading-bay.webp 960w, assets/img/work/loading-bay.webp 2040w" sizes="(max-width: 720px) 92vw, (max-width: 1040px) 46vw, 330px" width="2040" height="1275" loading="lazy" decoding="async" alt="Loading Bay: trucks by departure time with picking, packing and loading progress"></span>
+                        <span class="project_text"><strong>Loading Bay</strong> <span class="project_blurb">Runs a warehouse from the order to the signature.</span> <span class="meta">Logistics, Next.js</span></span>
+                    </a>
+                    <div class="project_more" hidden>
+                        <p>Runs a warehouse from the order to the signature: stock by place and batch, picking by phone, packing by scale, loading by scan, delivery with proof.</p>
+                        <p>The walk through the warehouse is solved exactly, aisle by aisle, using an approach from an operations-research paper. In English and Bangla.</p>
+                        <ul class="stack"><li>Next.js</li><li>TypeScript</li></ul>
+                        <p class="actions"><a class="btn" href="https://github.com/tahasinx/loading-bay" target="_blank" rel="noopener">View on GitHub</a></p>
+                    </div>
+                </li>
+                <li class="project stack-dotnet" id="p-sharp-eye" data-slug="sharp-eye">
+                    <a class="project_link" href="#work/sharp-eye">
+                        <span class="shot"><img src="assets/img/work/sm/sharp-eye.webp" srcset="assets/img/work/sm/sharp-eye.webp 960w, assets/img/work/sharp-eye.webp 2040w" sizes="(max-width: 720px) 92vw, (max-width: 1040px) 46vw, 330px" width="2040" height="1275" loading="lazy" decoding="async" alt="Sharp Eye: a bottle cap marked as damaged, with the scratch highlighted in red"></span>
+                        <span class="project_text"><strong>Sharp Eye</strong> <span class="project_blurb">Turns any camera into a quality inspector. Ten good photos are enough to start.</span> <span class="meta">Computer Vision, .NET</span></span>
+                    </a>
+                    <div class="project_more" hidden>
+                        <p>Turns any camera into a quality inspector. Show it ten photos of good products, and it finds the damaged ones, marks where the damage is, and says when it cannot tell.</p>
+                        <p>No graphics card, no cloud. In English and Bangla.</p>
+                        <ul class="stack"><li>.NET 10</li><li>Machine Learning</li></ul>
+                        <p class="actions"><a class="btn" href="https://github.com/tahasinx/sharp-eye" target="_blank" rel="noopener">View on GitHub</a></p>
+                    </div>
+                </li>
+                <li class="project stack-dotnet" id="p-paper-tray" data-slug="paper-tray">
+                    <a class="project_link" href="#work/paper-tray">
+                        <span class="shot"><img src="assets/img/work/sm/paper-tray.webp" srcset="assets/img/work/sm/paper-tray.webp 960w, assets/img/work/paper-tray.webp 2040w" sizes="(max-width: 720px) 92vw, (max-width: 1040px) 46vw, 330px" width="2040" height="1275" loading="lazy" decoding="async" alt="Paper Tray: a photographed invoice beside the fields read from it"></span>
+                        <span class="project_text"><strong>Paper Tray</strong> <span class="project_blurb">Reads supplier invoices and delivery notes, and says when it is not sure.</span> <span class="meta">Document AI, .NET</span></span>
+                    </a>
+                    <div class="project_more" hidden>
+                        <p>Reads supplier invoices and delivery notes from a photo, a scan or a PDF. It shows where on the page it found each figure, says when it is not sure, and learns from corrections.</p>
+                        <p>In English and Bangla.</p>
+                        <ul class="stack"><li>.NET 10</li><li>OCR</li></ul>
+                        <p class="actions"><a class="btn" href="https://github.com/tahasinx/paper-tray" target="_blank" rel="noopener">View on GitHub</a></p>
+                    </div>
+                </li>
+                <li class="project stack-dotnet" id="p-quality-desk" data-slug="quality-desk">
+                    <a class="project_link" href="#work/quality-desk">
+                        <span class="shot"><img src="assets/img/work/sm/quality-desk.webp" srcset="assets/img/work/sm/quality-desk.webp 960w, assets/img/work/quality-desk.webp 2040w" sizes="(max-width: 720px) 92vw, (max-width: 1040px) 46vw, 330px" width="2040" height="1275" loading="lazy" decoding="async" alt="Quality Desk: a list of documents, audits and issues waiting for one person"></span>
+                        <span class="project_text"><strong>Quality Desk</strong> <span class="project_blurb">The quality management of a company on one desk.</span> <span class="meta">Quality Mgmt, .NET</span></span>
+                    </a>
+                    <div class="project_more" hidden>
+                        <p>The quality management of a company on one desk: controlled documents with signatures, issues from the first photo to the proof that the fix held, audits, calibration and certificates.</p>
+                        <p>One installation serves many companies, each seeing only its own data. In English and Bangla.</p>
+                        <ul class="stack"><li>.NET 10</li><li>Multi-tenant</li></ul>
+                        <p class="actions"><a class="btn" href="https://github.com/tahasinx/quality-desk" target="_blank" rel="noopener">View on GitHub</a></p>
+                    </div>
+                </li>
+                <li class="project stack-dotnet" id="p-bearing-watch" data-slug="bearing-watch">
+                    <a class="project_link" href="#work/bearing-watch">
+                        <span class="shot"><img src="assets/img/work/sm/bearing-watch.webp" srcset="assets/img/work/sm/bearing-watch.webp 960w, assets/img/work/bearing-watch.webp 2040w" sizes="(max-width: 720px) 92vw, (max-width: 1040px) 46vw, 330px" width="2040" height="1275" loading="lazy" decoding="async" alt="Bearing Watch: an exhaust fan with 2 to 11 days left and a rising knocking curve"></span>
+                        <span class="project_text"><strong>Bearing Watch</strong> <span class="project_blurb">Listens to a machine, finds the failing bearing, and says how many days are left.</span> <span class="meta">Predictive Maintenance, .NET</span></span>
+                    </a>
+                    <div class="project_more" hidden>
+                        <p>Listens to the vibration of a machine, finds a failing bearing, names the damaged part, and says how many days are left, as a range and not as a promise.</p>
+                        <p>In English and Bangla.</p>
+                        <ul class="stack"><li>.NET 10</li><li>Signal Processing</li></ul>
+                        <p class="actions"><a class="btn" href="https://github.com/tahasinx/bearing-watch" target="_blank" rel="noopener">View on GitHub</a></p>
+                    </div>
+                </li>
+                <li class="project stack-dotnet" id="p-asset-care" data-slug="asset-care">
+                    <a class="project_link" href="#work/asset-care">
+                        <span class="shot"><img src="assets/img/work/sm/asset-care.webp" srcset="assets/img/work/sm/asset-care.webp 960w, assets/img/work/asset-care.webp 2040w" sizes="(max-width: 720px) 92vw, (max-width: 1040px) 46vw, 330px" width="2040" height="1275" loading="lazy" decoding="async" alt="Asset Care: stopped machines and the next maintenance jobs"></span>
+                        <span class="project_text"><strong>Asset Care</strong> <span class="project_blurb">Keeps the machines of a plant running, from QR fault report to spare part.</span> <span class="meta">Maintenance, .NET</span></span>
+                    </a>
+                    <div class="project_more" hidden>
+                        <p>Keeps the machines of a plant running: fault reports by QR code, work orders, planned service, spare parts and downtime.</p>
+                        <p>One installation serves many companies, each seeing only its own data. In English and Bangla.</p>
+                        <ul class="stack"><li>.NET 10</li><li>Multi-tenant</li></ul>
+                        <p class="actions"><a class="btn" href="https://github.com/tahasinx/asset-care" target="_blank" rel="noopener">View on GitHub</a></p>
+                    </div>
+                </li>
+                <li class="project stack-laravel" id="p-almirah" data-slug="almirah">
+                    <a class="project_link" href="#work/almirah">
+                        <span class="shot"><img src="assets/img/work/sm/almirah.webp" srcset="assets/img/work/sm/almirah.webp 960w, assets/img/work/almirah.webp 1360w" sizes="(max-width: 720px) 92vw, (max-width: 1040px) 46vw, 330px" width="1360" height="850" loading="lazy" decoding="async" alt="Almirah: a team drive with folders and files"></span>
+                        <span class="project_text"><strong>Almirah</strong> <span class="project_blurb">A drive for a team, on your own server.</span> <span class="meta">Cloud Storage, Laravel</span></span>
+                    </a>
+                    <div class="project_more" hidden>
+                        <p>A drive for a team, on your own server. It works the way Google Drive does, and programs written for the Google Drive API can use it: they just need a new address and a key.</p>
+                        <p><em>Almirah</em> (আলমারি) is the steel cupboard in nearly every home and office in Bangladesh. In English and Bangla.</p>
+                        <ul class="stack"><li>Laravel</li><li>React</li><li>PostgreSQL</li></ul>
+                        <p class="actions"><a class="btn" href="https://github.com/tahasinx/almirah" target="_blank" rel="noopener">View on GitHub</a></p>
+                    </div>
+                </li>
+                <li class="project stack-js" id="p-qrshare" data-slug="qrshare">
+                    <a class="project_link" href="#work/qrshare">
+                        <span class="shot shot_icon"><span class="spot" style="--r:320/200"><img src="assets/img/spots/qrshare.webp" width="640" height="800" loading="lazy" alt=""></span></span>
+                        <span class="project_text"><strong>QRShare</strong> <span class="project_blurb">Send files and messages straight from one browser to another.</span> <span class="meta">P2P File Transfer, JS</span></span>
+                    </a>
+                    <div class="project_more" hidden>
+                        <p>Send files and messages straight from one browser to another. Scan a QR code to connect.</p>
+                        <p>No accounts, no uploads to a server &mdash; everything moves peer to peer.</p>
+                        <ul class="stack"><li>WebRTC</li><li>Vanilla JS</li></ul>
+                        <p class="actions"><a class="btn btn_line" href="https://github.com/tahasinx/qr-share" target="_blank" rel="noopener">View on GitHub</a> <a class="btn" href="https://tahasinx.github.io/qr-share" target="_blank" rel="noopener">Live demo</a></p>
+                    </div>
+                </li>
+                <li class="project stack-js" id="p-live-connect" data-slug="live-connect">
+                    <a class="project_link" href="#work/live-connect">
+                        <span class="shot shot_icon"><span class="spot" style="--r:320/200"><img src="assets/img/spots/live-connect.webp?v=2" width="640" height="800" loading="lazy" alt=""></span></span>
+                        <span class="project_text"><strong>Live Connect</strong> <span class="project_blurb">Private video and voice calls, chat, screen sharing and file transfer between two people.</span> <span class="meta">WebRTC, JS</span></span>
+                    </a>
+                    <div class="project_more" hidden>
+                        <p>Private video and voice calls, chat, screen sharing and file transfer between two people, straight from the browser.</p>
+                        <p>Static files only: no backend, no build step, no account.</p>
+                        <ul class="stack"><li>WebRTC</li><li>Vanilla JS</li></ul>
+                        <p class="actions"><a class="btn btn_line" href="https://github.com/tahasinx/live-connect" target="_blank" rel="noopener">View on GitHub</a> <a class="btn" href="https://tahasinx.github.io/live-connect/" target="_blank" rel="noopener">Live demo</a></p>
+                    </div>
+                </li>
+                <li class="project stack-js" id="p-framecatcher" data-slug="framecatcher">
+                    <a class="project_link" href="#work/framecatcher">
+                        <span class="shot shot_icon"><span class="spot" style="--r:320/200"><img src="assets/img/spots/framecatcher.webp" width="640" height="800" loading="lazy" alt=""></span></span>
+                        <span class="project_text"><strong>Framecatcher</strong> <span class="project_blurb">Catches great photos from any video, right in the browser.</span> <span class="meta">Browser Tool, JS</span></span>
+                    </a>
+                    <div class="project_more" hidden>
+                        <p>Catches great photos from any video, right in the browser.</p>
+                        <p>Its Content Security Policy blocks the page from sending anything out, so a video can never be uploaded.</p>
+                        <ul class="stack"><li>Vanilla JS</li></ul>
+                        <p class="actions"><a class="btn btn_line" href="https://github.com/tahasinx/video-frame-extractor" target="_blank" rel="noopener">View on GitHub</a> <a class="btn" href="https://framecatcher.vercel.app" target="_blank" rel="noopener">Live demo</a></p>
+                    </div>
+                </li>
+                <li class="project stack-js" id="p-vanilla-spa-framework" data-slug="vanilla-spa-framework">
+                    <a class="project_link" href="#work/vanilla-spa-framework">
+                        <span class="shot shot_icon"><span class="spot" style="--r:320/200"><img src="assets/img/spots/vanilla-spa.webp" width="640" height="800" loading="lazy" alt=""></span></span>
+                        <span class="project_text"><strong>Vanilla SPA Framework</strong> <span class="project_blurb">A Laravel-inspired frontend framework built with pure JavaScript.</span> <span class="meta">Framework, JS</span></span>
+                    </a>
+                    <div class="project_more" hidden>
+                        <p>A Laravel-inspired frontend framework built with pure JavaScript &mdash; no Node.js required.</p>
+                        <p>Unified routing, route groups and named routes, for anyone who already knows Laravel's <code>web.php</code>.</p>
+                        <ul class="stack"><li>Vanilla JS</li></ul>
+                        <p class="actions"><a class="btn" href="https://github.com/tahasinx/vanilla-spa-framework" target="_blank" rel="noopener">View on GitHub</a></p>
+                    </div>
+                </li>
+            </ul>
+        </section>
 
+        <!-- CONTACT -->
+        <section id="contact" class="section contact" aria-labelledby="contact_title">
+            <header class="head">
+                <p class="label">Contact</p>
+                <h2 id="contact_title">Get in Touch</h2>
+                <span class="spot" style="--r:470/150"><img src="assets/img/spots/contact.webp" width="893" height="570" loading="lazy" alt=""></span>
+            </header>
+            <ul class="ways">
+                <li><a href="mailto:tahasinx.me@gmail.com"><svg class="i"><use href="#i-mail"/></svg><span><small>Email</small>tahasinx.me@gmail.com</span></a></li>
+                <li><a href="https://www.linkedin.com/in/tahasinx/" target="_blank" rel="noopener"><svg class="i"><use href="#i-in"/></svg><span><small>LinkedIn</small>linkedin.com/in/tahasinx</span></a></li>
+                <li><a href="https://wa.me/tahasinx" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg><span><small>WhatsApp</small>@tahasinx</span></a></li>
+            </ul>
+
+            <form method="post" class="contact_form" id="contact_form" autocomplete="off" novalidate onsubmit="return false">
+                <div class="field">
+                    <label for="name">Name</label>
+                    <input id="name" type="text" autocomplete="name" required>
+                </div>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input id="email" type="email" autocomplete="email" required>
+                </div>
+                <div class="field field_wide">
+                    <label for="message">Message</label>
+                    <textarea id="message" rows="5" required></textarea>
+                </div>
+                <div class="contact_turnstile_wrap">
+                    <div class="cf-turnstile" id="contact_turnstile" data-sitekey="0x4AAAAAACb55OXSVNiiCv2I"
+                        data-size="invisible" data-theme="auto" data-callback="onTurnstileSuccess"
+                        data-error-callback="contactTurnstileError"></div>
+                </div>
+                <div class="contact_send">
+                    <button type="submit" class="btn" id="send_message"><span>Send Message</span></button>
+                    <div class="contact_status" role="status">
+                        <div class="returnmessage" data-success="Your message has been received, We will contact you soon."></div>
+                        <div class="empty_notice"><span>Please fill in your name, email and message.</span></div>
+                    </div>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <!-- PROJECT SHEET (filled from the matching list item) -->
+    <dialog class="sheet" id="project_sheet" aria-labelledby="sheet_title">
+        <div class="sheet_bar">
+            <button type="button" data-step="-1"><svg class="i"><use href="#i-left"/></svg> Previous</button>
+            <button type="button" data-step="1">Next <svg class="i"><use href="#i-right"/></svg></button>
+            <button type="button" class="sheet_close" data-close><svg class="i"><use href="#i-x"/></svg> Close</button>
+        </div>
+        <div class="sheet_in">
+            <figure class="sheet_shot"><img alt="" width="2040" height="1275"></figure>
+            <div class="sheet_head"><h2 id="sheet_title" tabindex="-1"></h2><p class="meta"></p></div>
+            <div class="sheet_body"></div>
+        </div>
+    </dialog>
+
+    <!-- SERVICE SHEET (filled from the matching card) -->
+    <dialog class="sheet sheet_small" id="service_sheet" aria-labelledby="service_sheet_title">
+        <div class="sheet_bar">
+            <button type="button" class="sheet_close" data-close><svg class="i"><use href="#i-x"/></svg> Close</button>
+        </div>
+        <div class="sheet_in">
+            <div class="sheet_head"><h2 id="service_sheet_title" tabindex="-1"></h2></div>
+            <div class="sheet_body"></div>
+        </div>
+    </dialog>
+
+    <!-- CV PREVIEW -->
+    <dialog class="cv" id="cv_preview_modal" aria-label="CV preview" data-cv-url="assets/cv/CV%20%5B%20Tahasin%20Islam%20%5D.pdf">
+        <div class="sheet_bar">
+            <a id="cv_modal_download" href="assets/cv/CV%20%5B%20Tahasin%20Islam%20%5D.pdf" download="Tahasin_Islam_CV.pdf"><svg class="i"><use href="#i-pdf"/></svg> Download</a>
+            <button type="button" class="sheet_close" data-close><svg class="i"><use href="#i-x"/></svg> Close</button>
+        </div>
+        <iframe id="cv_preview_frame" title="CV preview" src="about:blank"></iframe>
+        <p id="cv_modal_fallback" hidden>The CV could not be loaded. Email <a href="mailto:tahasinx.me@gmail.com">tahasinx.me@gmail.com</a> and I will send it.</p>
+    </dialog>
+
+    <div class="cord">
+        <svg width="1" height="1" aria-hidden="true"><path/></svg>
+        <span class="cord_hint" aria-hidden="true"><svg viewBox="0 0 24 30"><path d="M5 28C2 18 5 10 13 3M5 5l9-3 2 9"/></svg>pull me</span>
+        <button type="button" aria-label="Toggle dark/light mode"><i></i></button>
     </div>
-    <!-- / WRAPPER ALL -->
+
+    <div class="shutter" aria-hidden="true" hidden><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="cursor" aria-hidden="true"></div>
 
     <!-- SCRIPTS -->
-    <script src="assets/js/jquery.js"></script>
-    <script src='https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.1.0/typed.umd.js'></script>
-    <script src="assets/js/plugins.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="assets/js/init.js?v=6.3.0" defer></script>
+    <script src="assets/js/ink.js?v=6.3.0" defer></script>
+    <script src="assets/js/face.js?v=6.3.0" defer></script>
+    <script src="assets/js/cord.js?v=6.3.0" defer></script>
+    <script src="assets/js/jquery.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+    <script src="assets/js/email.js" defer></script>
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-    <script src="assets/js/init.js?v=1.0.3"></script>
-    <script src="assets/js/motion.js?v=1.0.0"></script>
-    <script src="assets/js/email.js"></script>
-    <script src="assets/js/block-context.js"></script>
-    <!-- /SCRIPTS -->
-    <script>
-        var typed = new Typed(".typing", {
-            strings: [
-                "Senior Software Engineer",
-                "ERP Architect",
-                "Full-Stack Engineer",
-                "Systems Builder"
-            ],
-            typeSpeed: 100,
-            backSpeed: 60,
-            loop: true
-        });
-
-        (function initProfileAvatar() {
-            const avatar = document.getElementById('profile-avatar');
-            const img = document.querySelector('#profile-avatar .image');
-            if (!avatar || !img) return;
-
-            // Show curtain image (data-default) from the start
-            img.style.backgroundImage = `url(${img.dataset.default})`;
-
-            // After 3 seconds: swap to the real photo with a modern "creation" animation
-            setTimeout(function () {
-                img.style.backgroundImage = `url(${img.dataset.hover})`;
-                avatar.classList.add('avatar-revealed');
-            }, 3000);
-        })();
-
-        (function initCvModal() {
-            var modal = document.getElementById('cv_preview_modal');
-            var openBtn = document.getElementById('open_cv_modal');
-            var closeBtn = document.getElementById('cv_modal_close');
-            var overlay = modal && modal.querySelector('.cv_modal_overlay');
-            var frame = document.getElementById('cv_preview_frame');
-            var fallback = document.getElementById('cv_modal_fallback');
-            var downloadBtn = document.getElementById('cv_modal_download');
-
-            if (!modal || !openBtn || !frame) return;
-
-            var cvUrl = openBtn.getAttribute('data-cv-url') || 'assets/cv/CV%20%5B%20Tahasin%20Islam%20%5D.pdf';
-            var fullCvUrl = cvUrl.indexOf('http') === 0 ? cvUrl : (function () {
-                try { return new URL(cvUrl, window.location.href).href; } catch (e) { return cvUrl; }
-            })();
-
-            function showPreview() {
-                if (fallback) fallback.style.display = 'none';
-                frame.style.display = 'block';
-                frame.setAttribute('src', cvUrl);
-            }
-
-            function showFallback() {
-                frame.style.display = 'none';
-                frame.setAttribute('src', 'about:blank');
-                if (fallback) fallback.style.display = 'flex';
-            }
-
-            function openModal() {
-                if (downloadBtn) {
-                    downloadBtn.setAttribute('href', cvUrl);
-                    downloadBtn.setAttribute('download', 'Tahasin_Islam_CV.pdf');
-                }
-                modal.classList.add('opened');
-                modal.setAttribute('aria-hidden', 'false');
-                document.body.style.overflow = 'hidden';
-                showFallback();
-                fetch(fullCvUrl, { method: 'HEAD' })
-                    .then(function (r) {
-                        if (r.ok) showPreview();
-                        else showFallback();
-                    })
-                    .catch(function () { showFallback(); });
-            }
-
-            function closeModal() {
-                modal.classList.remove('opened');
-                modal.setAttribute('aria-hidden', 'true');
-                frame.setAttribute('src', 'about:blank');
-                if (fallback) fallback.style.display = 'none';
-                frame.style.display = 'block';
-                document.body.style.overflow = '';
-            }
-
-            openBtn.addEventListener('click', function (e) {
-                e.preventDefault();
-                openModal();
-            });
-            if (closeBtn) closeBtn.addEventListener('click', function (e) { e.preventDefault(); closeModal(); });
-            if (overlay) overlay.addEventListener('click', closeModal);
-            modal.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape') closeModal();
-            });
-        })();
-
-        (function initAboutTabs() {
-            var nav = document.querySelector('.about_tabs_nav');
-            if (!nav) return;
-            var buttons = nav.querySelectorAll('.about_tab_btn');
-            var panels = document.querySelectorAll('.about_tab_panel');
-            buttons.forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    var tab = this.getAttribute('data-tab');
-                    var panel = document.getElementById('tab-' + tab);
-                    if (!panel) return;
-                    buttons.forEach(function (b) {
-                        b.classList.remove('active');
-                        b.setAttribute('aria-selected', 'false');
-                    });
-                    panels.forEach(function (p) {
-                        p.classList.remove('active');
-                        p.setAttribute('hidden', '');
-                    });
-                    this.classList.add('active');
-                    this.setAttribute('aria-selected', 'true');
-                    panel.classList.add('active');
-                    panel.removeAttribute('hidden');
-                });
-            });
-        })();
-
-    </script>
+    <script src="assets/js/block-context.js" defer></script>
     <script src="assets/js/ping.js" defer></script>
     <script src="assets/js/thedev.js" defer></script>
 </body>
