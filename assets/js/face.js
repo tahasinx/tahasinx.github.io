@@ -1,13 +1,12 @@
 /*
- * The hacker on the home page: one picture whose head, face and eyes follow the mouse or
+ * The hacker, in the side panel (wide screens) or the top bar (small ones): one picture whose head, face and eyes follow the mouse or
  * a finger. hacker-parts.webp is a strip of square cells: 0 the whole picture, 1 his body,
  * 2 his head with no face on it, 3 the face with empty eyes, 4 the thought bubble.
  */
-(function () {
+document.querySelectorAll(".face").forEach(function (box) {
 	"use strict";
 
-	var box = document.querySelector(".face"), view = box && box.querySelector("canvas");
-	if (!view) return;
+	var view = box.querySelector("canvas");
 	var N = 244, PAD = N * .15, out = view.getContext("2d"), root = document.documentElement, strip = new Image();
 	var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 	var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
@@ -45,7 +44,7 @@
 		c.restore();
 	}
 
-	var W = 0, age = calm || !window.inkWash ? 9 : 0, lines, sketch, layer, mask, wash;
+	var W = 0, age = calm || !window.inkWash ? 9 : -Math.max(0, 1500 - performance.now()) / 1000, lines, sketch, layer, mask, wash;
 	function ready(c) { c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, c.canvas.width, c.canvas.height); var k = W / (N + PAD * 2); c.setTransform(k, 0, 0, k, PAD * k, PAD * k); }
 	function tint() { // his black lines, in the ink of the page
 		var x = lines.getContext("2d"), d;
@@ -125,4 +124,4 @@
 		if (!calm) { follow(); wake(); }
 	};
 	strip.src = box.dataset.parts;
-})();
+});

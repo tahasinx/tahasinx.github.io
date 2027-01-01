@@ -77,7 +77,6 @@
 	function setMenu(open) {
 		menu.classList.toggle("is-open", open);
 		menuBtn.setAttribute("aria-expanded", String(open));
-		menuBtn.textContent = open ? "Close" : "Menu";
 		document.body.classList.toggle("is-locked", open);
 		$("#content").inert = open;
 	}
@@ -311,7 +310,7 @@
 			else { show(shown.slice(0, -1)); wait = 60; }
 			setTimeout(step, wait);
 		}
-		show(""); setTimeout(step, 700);
+		show(""); setTimeout(step, 500 + Math.max(0, 1500 - performance.now())); // once the curtain is open
 	})();
 
 	/* ---- The time in Dhaka; digits that change slide in ---------------- */

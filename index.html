@@ -26,7 +26,7 @@
 
     <link rel="icon" href="assets/img/slider/me.png" type="image/png">
     <link rel="preload" href="assets/fonts/saira-var.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/style.css?v=6.3.0">
+    <link rel="stylesheet" href="assets/css/style.css?v=7.0.0">
 
     <script>
         // Runs before first paint: theme without a flash, and the first section without a jump.
@@ -57,12 +57,24 @@
         <symbol id="i-mail" viewBox="0 0 16 16"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/></symbol>
     </svg>
 
+    <!-- The opening: a line grows, then the page parts along it -->
+    <div class="opening" aria-hidden="true"><i></i></div>
+
     <a class="skip" href="#content">Skip to content</a>
 
     <!-- TOP BAR + MENU (small screens) -->
     <header class="topbar">
-        <a class="signature" href="#home" aria-label="Tahasin Islam, home"></a>
-        <button type="button" class="menu_btn" aria-expanded="false" aria-controls="menu">Menu</button>
+        <div class="who">
+            <button type="button" class="face" data-parts="assets/img/home/hacker-parts.webp" aria-label="Cartoon of Tahasin: curly blue hair, arms crossed, thinking about something tangled">
+                <img src="assets/img/home/hacker.webp?v=3" width="244" height="244" fetchpriority="high" alt="">
+                <canvas aria-hidden="true"></canvas>
+            </button>
+            <div>
+                <h1><a href="#home">Tahasin Islam</a></h1>
+                <p>Senior Software Engineer</p>
+            </div>
+        </div>
+        <button type="button" class="menu_btn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i></button>
     </header>
     <div class="menu" id="menu">
         <nav aria-label="Main, small screens">
@@ -80,7 +92,16 @@
     <!-- RAIL -->
     <header class="rail">
         <div class="rail_in">
-        <a class="signature" href="#home" aria-label="Tahasin Islam, home"></a>
+        <div class="who">
+            <button type="button" class="face" data-parts="assets/img/home/hacker-parts.webp" aria-label="Cartoon of Tahasin: curly blue hair, arms crossed, thinking about something tangled">
+                <img src="assets/img/home/hacker.webp?v=3" width="244" height="244" fetchpriority="high" alt="">
+                <canvas aria-hidden="true"></canvas>
+            </button>
+            <div>
+                <h1><a href="#home">Tahasin Islam</a></h1>
+                <p>Senior Software Engineer</p>
+            </div>
+        </div>
         <nav aria-label="Main">
             <ul class="nav">
                 <li><a href="#home" aria-current="page"><span>01</span> Home</a></li>
@@ -99,16 +120,6 @@
         <!-- HOME -->
         <section id="home" class="section home is-current" aria-label="Home">
             <div class="home_in">
-                <div class="who">
-                    <button type="button" class="face" data-parts="assets/img/home/hacker-parts.webp" aria-label="Cartoon of Tahasin: curly blue hair, arms crossed, thinking about something tangled">
-                        <img src="assets/img/home/hacker.webp?v=3" width="244" height="244" fetchpriority="high" alt="">
-                        <canvas aria-hidden="true"></canvas>
-                    </button>
-                    <div>
-                        <h1>Tahasin Islam</h1>
-                        <p>Senior Software Engineer</p>
-                    </div>
-                </div>
                 <p class="pitch"><b>Hi! I am Tahasin — a passionate <span class="typing" data-roles="Software Engineer|Full-Stack Developer|Problem Solver|UI/UX Enthusiast">Software Engineer</span></b> who loves turning ideas into <strong>scalable</strong>, <strong>modern</strong>, and <strong>high-performance</strong> digital experiences.</p>
                 <p class="lead">Right now I'm a Senior Software Engineer in the <b>SaaS and ERP</b> sector, where I own the delivery of HRM, POS and accounting products. I work across <b>Laravel <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.642 5.43a.364.364 0 01.014.1v5.149c0 .135-.073.26-.189.326l-4.323 2.49v4.934a.378.378 0 01-.188.326L9.93 23.949a.316.316 0 01-.066.027c-.008.002-.016.008-.024.01a.348.348 0 01-.192 0c-.011-.002-.02-.008-.03-.012-.02-.008-.042-.014-.062-.025L.533 18.755a.376.376 0 01-.189-.326V2.974c0-.033.005-.066.014-.098.003-.012.01-.02.014-.032a.369.369 0 01.023-.058c.004-.013.015-.022.023-.033l.033-.045c.012-.01.025-.018.037-.027.014-.012.027-.024.041-.034H.53L5.043.05a.375.375 0 01.375 0L9.93 2.647h.002c.015.01.027.021.04.033l.038.027c.013.014.02.03.033.045.008.011.02.021.025.033.01.02.017.038.024.058.003.011.01.021.013.032.01.031.014.064.014.098v9.652l3.76-2.164V5.527c0-.033.004-.066.013-.098.003-.01.01-.02.013-.032a.487.487 0 01.024-.059c.007-.012.018-.02.025-.033.012-.015.021-.03.033-.043.012-.012.025-.02.037-.028.014-.01.026-.023.041-.032h.001l4.513-2.598a.375.375 0 01.375 0l4.513 2.598c.016.01.027.021.042.031.012.01.025.018.036.028.013.014.022.03.034.044.008.012.019.021.024.033.011.02.018.04.024.06.006.01.012.021.015.032zm-.74 5.032V6.179l-1.578.908-2.182 1.256v4.283zm-4.51 7.75v-4.287l-2.147 1.225-6.126 3.498v4.325zM1.093 3.624v14.588l8.273 4.761v-4.325l-4.322-2.445-.002-.003H5.04c-.014-.01-.025-.021-.04-.031-.011-.01-.024-.018-.035-.027l-.001-.002c-.013-.012-.021-.025-.031-.04-.01-.011-.021-.022-.028-.036h-.002c-.008-.014-.013-.031-.02-.047-.006-.016-.014-.027-.018-.043a.49.49 0 01-.008-.057c-.002-.014-.006-.027-.006-.041V5.789l-2.18-1.257zM5.23.81L1.47 2.974l3.76 2.164 3.758-2.164zm1.956 13.505l2.182-1.256V3.624l-1.58.91-2.182 1.255v9.435zm11.581-10.95l-3.76 2.163 3.76 2.163 3.759-2.164zm-.376 4.978L16.21 7.087 14.63 6.18v4.283l2.182 1.256 1.58.908zm-8.65 9.654l5.514-3.148 2.756-1.572-3.757-2.163-4.323 2.489-3.941 2.27z"/></svg></b>, <b>.NET <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4"/><g class="cut" transform="translate(2.4 2.4) scale(.8)"><path d="M24 8.77h-2.468v7.565h-1.425V8.77h-2.462V7.53H24zm-6.852 7.565h-4.821V7.53h4.63v1.24h-3.205v2.494h2.953v1.234h-2.953v2.604h3.396zm-6.708 0H8.882L4.78 9.863a2.896 2.896 0 0 1-.258-.51h-.036c.032.189.048.592.048 1.21v5.772H3.157V7.53h1.659l3.965 6.32c.167.261.275.442.323.54h.024c-.04-.233-.06-.629-.06-1.185V7.529h1.372zm-8.703-.693a.868.829 0 0 1-.869.829.868.829 0 0 1-.868-.83.868.829 0 0 1 .868-.828.868.829 0 0 1 .869.829Z"/></g></svg></b> and <b>Next.js <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z"/></svg></b>.</p>
                 <p class="based">Based in Dhaka, Bangladesh<span class="clock" hidden></span></p>
@@ -127,8 +138,7 @@
         <section id="about" class="section about" aria-labelledby="about_title">
             <header class="head">
                 <p class="label">About</p>
-                <h2 id="about_title">Tahasin Islam</h2>
-                <p>Senior Software Engineer</p>
+                <h2 id="about_title">Who I Am</h2>
             </header>
             <div class="tabs" role="tablist" aria-label="About sections">
                 <button type="button" class="tab" role="tab" id="tabbtn-intro" aria-selected="true" aria-controls="tab-intro" data-tab="intro">About</button>
@@ -139,23 +149,13 @@
             </div>
 
             <div class="panel intro" id="tab-intro" role="tabpanel" aria-labelledby="tabbtn-intro">
-                <p>Senior Full-Stack Software Engineer with 9+ years of experience architecting and delivering enterprise-grade ERP, CRM and SaaS platforms. Specialized in scalable architecture, end-to-end product engineering, technical leadership and production infrastructure.</p>
-                <p>Experienced in leading technical decisions, optimizing performance, and building production-ready systems in international, remote-first environments. Strong in bilingual communication and collaboration with local and international stakeholders.</p>
-                <div class="world" data-pencil="assets/img/home/pencil.webp?v=3">
-                    <div class="world_in">
-                        <img src="assets/img/home/paint.webp?v=3" width="1932" height="563" loading="lazy" alt="Drawing: Tahasin, a software engineer in Dhaka, at his desk. Around him are a calendar reading 9+ years, a board of 100+ clients and boxes marked 30+ products. Cables run from his laptop to what he builds: ERPs for factories and shops, apps that talk live, and cameras that spot damage.">
-                        <canvas aria-hidden="true"></canvas>
-                    </div>
-                </div>
-                <dl class="facts">
-                    <div><dt>Email</dt><dd><a href="mailto:tahasinx.me@gmail.com">tahasinx.me@gmail.com</a></dd></div>
-                    <div><dt>Location</dt><dd>Uttara, Dhaka, Bangladesh</dd></div>
-                    <div><dt>Phone</dt><dd><a href="tel:+8801780602502">(+880) 01780602502</a></dd></div>
-                    <div><dt>Degree</dt><dd>BSc CSE, National University</dd></div>
-                    <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/tahasinx/" target="_blank" rel="noopener">linkedin.com/in/tahasinx</a></dd></div>
-                    <div><dt>GitHub</dt><dd><a href="https://github.com/tahasinx" target="_blank" rel="noopener">github.com/tahasinx</a></dd></div>
-                </dl>
-                <button type="button" class="btn" data-open-cv><svg class="i"><use href="#i-pdf"/></svg> Preview CV</button>
+                <p class="intro_lead">Senior full-stack software engineer with <b>9+ years</b> of experience architecting and delivering enterprise-grade <b>ERP, CRM and SaaS</b> platforms.</p>
+                <p>I specialize in scalable architecture, end-to-end product engineering, technical leadership and production infrastructure. I lead technical decisions and ship production-ready systems in international, remote-first teams, communicating bilingually with local and international stakeholders.</p>
+                <button type="button" class="offer" data-open-cv data-parts="assets/img/about/cv-parts.webp" aria-label="Open my CV">
+                    <img src="assets/img/about/cv.webp" width="480" height="480" loading="lazy" alt="">
+                    <canvas aria-hidden="true"></canvas>
+                    <span class="offer_hint" aria-hidden="true">open my CV<svg viewBox="0 0 30 24"><path d="M3 2C3 12 11 18 25 18M17 11l9 7-9 5"/></svg></span>
+                </button>
             </div>
 
             <div class="panel education" id="tab-education" role="tabpanel" aria-labelledby="tabbtn-education" hidden>
@@ -165,8 +165,8 @@
                         <h3>BSc in Computer Science &amp; Engineering [CSE]</h3>
                         <p class="job_org">National University, Bangladesh</p>
                         <p>Programming, data structures and algorithms, database management (SQL), web application development, software design and development, operating systems, computer networks, debugging, and problem-solving skills.</p>
-                        <span class="spot" style="--r:420/190"><img src="assets/img/spots/education.webp" width="798" height="722" loading="lazy" alt=""></span>
                     </div>
+                    <span class="spot" style="--r:420/190"><img src="assets/img/spots/education.webp" width="798" height="722" loading="lazy" alt=""></span>
                 </article>
             </div>
 
@@ -653,10 +653,11 @@
     <div class="cursor" aria-hidden="true"></div>
 
     <!-- SCRIPTS -->
-    <script src="assets/js/init.js?v=6.3.0" defer></script>
-    <script src="assets/js/ink.js?v=6.3.0" defer></script>
-    <script src="assets/js/face.js?v=6.3.0" defer></script>
-    <script src="assets/js/cord.js?v=6.3.0" defer></script>
+    <script src="assets/js/init.js?v=7.0.0" defer></script>
+    <script src="assets/js/ink.js?v=7.0.0" defer></script>
+    <script src="assets/js/face.js?v=7.0.0" defer></script>
+    <script src="assets/js/cv.js?v=7.0.0" defer></script>
+    <script src="assets/js/cord.js?v=7.0.0" defer></script>
     <script src="assets/js/jquery.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
     <script src="assets/js/email.js" defer></script>

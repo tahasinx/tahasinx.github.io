@@ -2,8 +2,8 @@
  * Watercolour reveals. A picture starts as pencil (or grey), and colour soaks in
  * from one point as a few dozen ragged blots that grow until they meet.
  *
- * Used for: the character on the home page (face.js); the drawing on the About page, scene by
- * scene; the small drawings in every other section; and the project screenshots.
+ * Used for: the character beside the menu (face.js) and on the About page (cv.js), the
+ * small drawings in every section but home, and the project screenshots.
  */
 (function () {
 	"use strict";
@@ -55,116 +55,7 @@
 		};
 	}
 
-	window.inkWash = Wash; // face.js colours the home page with it
-
-	/* ---- The drawing on the About page ------------------------------------------- */
-
-	(function () {
-		var box = $(".world"), img = $("img", box), view = $("canvas", box), out = view.getContext("2d");
-		// Left to right edges of each scene, and where its colour starts. First the
-		// engineer, then along his cables to the things he builds.
-		var scenes = {
-			me: { a: .2808, b: .5384, ox: .48, oy: .26 },
-			erp: { a: 0, b: .2808, ox: .95, oy: .6 },
-			rt: { a: .5384, b: .726, ox: .05, oy: .7 },
-			cv: { a: .726, b: 1, ox: .1, oy: .6 }
-		};
-		var keys = Object.keys(scenes);
-		keys.forEach(function (k) { scenes[k].p = scenes[k].to = calm ? 1 : 0; });
-		var W, H, lines, tinted, mask, wet, raf = 0, last = 0, clock = 0, solo = null, ready = false, intro = !calm, inView = false;
-
-		function tint() {
-			tinted = tinted || canvas(W, H);
-			var x = tinted.getContext("2d");
-			x.globalCompositeOperation = "copy"; x.drawImage(lines, 0, 0);
-			x.globalCompositeOperation = "source-in"; x.fillStyle = getComputedStyle(root).getPropertyValue("--ink"); x.fillRect(0, 0, W, H);
-		}
-		function draw() {
-			var m = mask.getContext("2d"), w = wet.getContext("2d");
-			m.clearRect(0, 0, mask.width, mask.height);
-			keys.forEach(function (k) {
-				var s = scenes[k], x = s.a * mask.width;
-				m.save(); m.beginPath(); m.rect(x, 0, (s.b - s.a) * mask.width, mask.height); m.clip();
-				s.wash(m, s.p, x); m.restore();
-			});
-			w.globalCompositeOperation = "copy"; w.drawImage(mask, 0, 0, W, H);
-			w.globalCompositeOperation = "source-in"; w.drawImage(img, 0, 0, W, H);
-			out.clearRect(0, 0, W, H);
-			out.globalAlpha = .88; out.drawImage(tinted, 0, 0); out.globalAlpha = 1;
-			out.drawImage(wet, 0, 0);
-		}
-		function aim() { // who should be in colour now?
-			keys.forEach(function (k, i) {
-				scenes[k].to = solo ? +(solo === k) : +(!intro || clock > .35 + i * 1.1);
-			});
-		}
-		function frame(now) {
-			raf = 0;
-			if (!box.offsetWidth || (intro && !inView)) { last = 0; return; } // wait until someone is looking
-			var dt = last ? Math.min(.05, (now - last) / 1000) : 0, moving = intro; last = now;
-			clock += dt;
-			if (intro && clock > 5) { intro = false; follow("me"); } // and back to who this is about
-			aim();
-			if (intro) follow(keys[Math.max(0, Math.min(3, Math.floor((clock - .25) / 1.1)))]);
-			keys.forEach(function (k) {
-				var s = scenes[k], d = s.to - s.p;
-				if (!d) return;
-				s.p += d > 0 ? Math.min(d, dt / 1.35) : Math.max(d, -dt / .6);
-				moving = true;
-			});
-			draw();
-			if (moving) raf = requestAnimationFrame(frame); else last = 0;
-		}
-		function wake() { if (ready && !raf) { last = 0; raf = requestAnimationFrame(frame); } }
-
-		// Small screens show one scene at a time and slide along with the colour
-		var shown = null;
-		function follow(k) {
-			if (shown === k || box.scrollWidth <= box.clientWidth) return;
-			shown = k;
-			box.scrollTo({ left: (scenes[k].a + scenes[k].b) / 2 * box.scrollWidth - box.clientWidth / 2, behavior: calm ? "auto" : "smooth" });
-		}
-		function only(k) {
-			if (solo === k || calm) return;
-			solo = k; if (k) intro = false;
-			wake();
-		}
-
-		// Nothing is fetched until the drawing is about to be seen
-		new IntersectionObserver(function (e, me) {
-			if (!e[e.length - 1].isIntersecting) return;
-			me.disconnect();
-			var pencil = new Image(); pencil.src = box.dataset.pencil;
-			Promise.all([loaded(pencil), loaded(img)]).then(function () { start(pencil); })
-				.catch(function () { box.classList.add("is-plain"); }); // show the finished picture as it is
-		}, { rootMargin: "300px" }).observe(box);
-		function start(pencil) {
-			W = img.naturalWidth; H = img.naturalHeight;
-			lines = canvas(W, H);
-			var x = lines.getContext("2d", { willReadFrequently: true });
-			x.drawImage(pencil, 0, 0, W, H);
-			var d = x.getImageData(0, 0, W, H); // black on white becomes see-through
-			for (var i = 0; i < d.data.length; i += 4) d.data[i + 3] = 255 - d.data[i];
-			x.putImageData(d, 0, 0);
-			view.width = W; view.height = H;
-			mask = canvas(W / 3, H / 3); wet = canvas(W, H);
-			keys.forEach(function (k) { var s = scenes[k]; s.wash = Wash((s.b - s.a) * mask.width, mask.height, s.ox, s.oy); });
-			tint(); ready = true; aim(); draw();
-			box.classList.add("is-drawn");
-			wake();
-			new MutationObserver(function () { tint(); draw(); }).observe(root, { attributes: true, attributeFilter: ["class"] });
-			new ResizeObserver(wake).observe(box);
-			new IntersectionObserver(function (e) { inView = e[e.length - 1].isIntersecting; wake(); }, { threshold: .4 }).observe(box);
-		}
-
-		box.addEventListener("pointermove", function (e) {
-			if (e.pointerType !== "mouse") return;
-			var r = view.getBoundingClientRect(), u = (e.clientX - r.left) / r.width;
-			only(u < 0 || u > 1 ? null : keys.filter(function (k) { return u >= scenes[k].a && u <= scenes[k].b; })[0]);
-		});
-		box.addEventListener("pointerleave", function () { only(null); });
-		["pointerdown", "wheel"].forEach(function (n) { box.addEventListener(n, function () { shown = "theirs"; if (intro) { clock = 9; wake(); } }, { passive: true }); });
-	})();
+	window.inkWash = Wash; // face.js colours the character with it
 
 	/* ---- The small drawings ------------------------------------------ */
 
@@ -231,7 +122,7 @@
 			var n = 0;
 			list.forEach(function (e) {
 				var s = all.filter(function (s) { return s.box === e.target; })[0];
-				if (e.isIntersecting && !s.seen) { s.seen = true; s.to = 1; s.wait = .5 + n++ * .3; wake(); }
+				if (e.isIntersecting && !s.seen) { s.seen = true; s.to = 1; s.wait = .5 + n++ * .3 + Math.max(0, 1500 - performance.now()) / 1000; wake(); }
 				else if (!s.box.offsetWidth && s.seen) { s.seen = false; s.again = null; s.p = s.to = 0; if (s.out) draw(s); } // the section was closed: fresh paper next time
 			});
 		}, { threshold: .35 });

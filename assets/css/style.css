@@ -1,8 +1,8 @@
 /*
  * Tahasin Islam — portfolio
  *
- * A quiet page: one typeface (Saira, set condensed), one accent (the ink of the
- * signature), hairlines instead of boxes wherever a hairline will do.
+ * A quiet page: one typeface (Saira, set condensed), one accent (an ink
+ * blue), hairlines instead of boxes wherever a hairline will do.
  *
  * 01 Tokens    02 Base      03 Shared parts   04 Side panel   05 Home
  * 06 About     07 Services  08 Work           09 Contact      10 Sheets
@@ -18,7 +18,7 @@
 	font-stretch: 50% 125%;
 	font-display: swap;
 }
-@font-face { font-family: "Caveat Hint"; src: url("../fonts/caveat-hint.ttf") format("truetype"); font-weight: 600; font-display: block; } /* only the letters of "pull me" */
+@font-face { font-family: "Caveat Hint"; src: url("../fonts/caveat-hint.ttf?v=2") format("truetype"); font-weight: 600; font-display: block; } /* only the letters of "pull me" and "open my CV" */
 
 :root {
 	color-scheme: light;
@@ -96,13 +96,6 @@ main:focus, h2:focus { outline: none; }
 .btn_line:hover { background: transparent; border-color: var(--accent); color: var(--accent); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-.signature {
-	display: block; width: 150px; aspect-ratio: 1400 / 538; background: var(--accent);
-	-webkit-mask: url("../img/logo/signature.webp") center / contain no-repeat;
-	mask: url("../img/logo/signature.webp") center / contain no-repeat;
-}
-.dark .signature { background: #fff; }
-
 /* The light switch */
 .cord { position: fixed; z-index: 21; top: 0; right: 0; width: 72px; height: 240px; pointer-events: none; view-transition-name: cord; }
 .cord > svg { position: absolute; left: 50%; overflow: visible; }
@@ -130,7 +123,13 @@ html:not(.js) .cord, .is-known .cord_hint { display: none !important; }
 }
 .dark .rail { border-right-color: transparent; }
 .rail_in { width: 100%; margin: auto 0; }
-.rail .signature { margin-left: -8px; }
+.who h1 { font-weight: 600; }
+.who h1 a { transition: color .2s; }
+.who h1 a:hover { color: var(--accent); }
+.rail .who { --size: 104px; }
+.rail .who div { margin-top: 18px; }
+.rail .who h1 { font-size: 27px; line-height: 1.15; }
+.rail .who p { margin-top: 4px; font-size: 15px; line-height: 1.4; }
 .rail nav { margin: 32px 0 36px; padding: 32px 0; border: solid var(--line); border-width: 1px 0; }
 
 .nav a { display: flex; align-items: baseline; gap: 14px; padding: 6px 0; font-size: 14px; line-height: 1.5; transition: color .2s; }
@@ -151,11 +150,6 @@ html:not(.js) .cord, .is-known .cord_hint { display: none !important; }
 
 .home { display: flex; flex-direction: column; justify-content: center; max-width: none; padding-block: 48px; }
 .home_in { width: min(100%, 700px); margin: 0 auto; }
-.who { --size: 60px; display: flex; gap: 18px; } /* the picture and the two lines beside it are equally tall */
-.who div { display: flex; flex-direction: column; justify-content: space-between; height: var(--size); }
-.who h1 { margin-top: -.01em; font-size: 34px; font-weight: 600; line-height: .86; }
-.who p { font-size: 21px; line-height: 1; margin-bottom: .03em; }
-
 /* The character: face.js draws him on the canvas, which is larger than the button so that
    he has room to react; the image is for when there is no script */
 .face { position: relative; display: block; flex: none; width: var(--size); height: var(--size); cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
@@ -163,7 +157,7 @@ html:not(.js) .cord, .is-known .cord_hint { display: none !important; }
 .face canvas { position: absolute; left: -15%; top: -15%; width: 130%; height: 130%; max-width: none; pointer-events: none; }
 .face.is-live img { opacity: 0; }
 
-.pitch { margin-top: 26px; color: color-mix(in srgb, var(--soft) 76%, var(--ground)); font-size: 36px; font-weight: 500; line-height: 1.12; letter-spacing: -.01em; text-wrap: pretty; }
+.pitch { color: color-mix(in srgb, var(--soft) 76%, var(--ground)); font-size: 36px; font-weight: 500; line-height: 1.12; letter-spacing: -.01em; text-wrap: pretty; }
 .pitch b { display: block; font-weight: 500; }
 .pitch strong { color: var(--ink); font-weight: 500; white-space: nowrap; }
 .typing { white-space: nowrap; }
@@ -192,22 +186,24 @@ html:not(.js) .cord, .is-known .cord_hint { display: none !important; }
 .tab[aria-selected="true"]::after { transform: none; }
 
 .panel { padding-top: 40px; }
-.intro > p { font-size: 18px; max-width: 46em; }
-.intro > p + p { margin-top: 16px; }
-/* The drawing: one picture in four scenes, replayed by the canvas */
-.world { margin-top: 36px; }
-.world_in { position: relative; }
-.world img { width: 100%; }
-.world canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.js .world:not(.is-plain) img { opacity: 0; }
-
-.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; margin: 36px 0; padding: 20px 0; border: solid var(--line); border-width: 1px 0; }
-.facts { font-size: 18px; }
-.facts div { display: grid; grid-template-columns: 92px minmax(0, 1fr); padding: 7px 0; }
-.facts dt { color: var(--ink); font-weight: 600; }
-.facts dd { margin: 0; overflow-wrap: anywhere; }
-.facts a, .job_org a { transition: color .2s; }
-.facts a:hover, .job_org a:hover { color: var(--accent); }
+.intro:not([hidden]) { display: grid; grid-template: "lead him" auto "text him" 1fr / minmax(0, 1fr) 240px; column-gap: 64px; }
+.intro .intro_lead { grid-area: lead; }
+.intro .intro_lead + p { grid-area: text; }
+.intro .offer { grid-area: him; }
+/* He holds out the CV; the whole of him is the button (cv.js) */
+.offer { position: relative; display: block; align-self: start; width: 100%; aspect-ratio: 1; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.offer img { width: 100%; }
+.offer canvas { position: absolute; left: -5%; top: -5%; width: 110%; height: 110%; max-width: none; pointer-events: none; }
+.offer.is-live img { opacity: 0; }
+.offer_hint { position: absolute; left: -13%; top: -3%; color: var(--accent); font: 600 23px/1 "Caveat Hint", cursive; white-space: nowrap; transform: rotate(-6deg); transition: opacity .4s, transform .4s var(--ease); }
+.offer_hint svg { position: absolute; left: 34%; top: 100%; width: 26px; height: 21px; margin-top: 3px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.offer.is-live:not(.is-offering) .offer_hint { opacity: 0; transform: translateY(8px) rotate(-6deg); }
+.offer:hover .offer_hint { transform: translateY(-3px) rotate(-6deg); }
+.intro > p { max-width: 44em; font-size: 17px; }
+.intro > .intro_lead { max-width: 30em; margin-bottom: 18px; font-size: 24px; line-height: 1.4; text-wrap: pretty; }
+.intro_lead b { white-space: nowrap; color: var(--ink); font-weight: 500; }
+.job_org a { transition: color .2s; }
+.job_org a:hover { color: var(--accent); }
 
 /* Education, Experience, Awards share one row */
 .job { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 8px 40px; padding: 36px 0; border-top: 1px solid var(--line); }
@@ -340,7 +336,7 @@ dialog::backdrop { background: rgb(15 17 21 / .6); }
 .card .spot { margin-bottom: 18px; }
 .shot .spot { transition: transform .7s var(--ease); }
 .project_link:hover .shot .spot { transform: scale(1.04); }
-.education .spot { max-width: 420px; margin-top: 28px; }
+.education .job { grid-template-columns: 180px minmax(0, 1fr) 200px; }
 .award .spot { max-width: 150px; margin-top: 20px; }
 .skill_core { display: grid; grid-template-columns: minmax(0, 1fr) 240px; column-gap: 40px; align-content: center; }
 .skill_core .spot { grid-area: 1 / 2 / 3; }
@@ -387,6 +383,7 @@ dialog::backdrop { background: rgb(15 17 21 / .6); }
 .shutter i { flex: 1; background: var(--surface); border-bottom: 3px solid var(--accent); }
 
 .cursor { display: none; }
+.opening { display: none; }
 
 /* 12 Motion ---------------------------------------------------------- */
 
@@ -399,9 +396,17 @@ dialog::backdrop { background: rgb(15 17 21 / .6); }
 	@keyframes arrive { from { opacity: 0; transform: translateY(12px); } }
 	@keyframes fade { from { opacity: 0; } }
 
-	/* The logo is signed, not shown */
-	.signature { animation: sign 1.5s .2s cubic-bezier(.5, 0, .3, 1) both; }
-	@keyframes sign { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+	/* The opening: a line grows from the middle, then the two halves of the curtain slide away */
+	.js .opening { position: fixed; z-index: 99; inset: 0; display: grid; place-items: center; overflow: hidden; animation: opened 0s 1.75s forwards; }
+	.opening { --curtain: #000; --thread: #fff; }
+	.dark .opening { --curtain: #fff; --thread: #000; }
+	.opening::before, .opening::after { content: ""; position: absolute; top: 0; bottom: 0; width: 50.1%; background: var(--curtain); animation: part .45s 1.25s ease-in-out forwards; }
+	.opening::before { left: 0; } .opening::after { right: 0; --to: 100%; }
+	.opening i { z-index: 1; width: 1px; height: 250px; background: var(--thread); animation: thread 1s ease-in-out both, stretch .35s 1s ease-in forwards; }
+	@keyframes thread { from { transform: scaleY(0); } }
+	@keyframes stretch { to { height: 100%; opacity: 0; } }
+	@keyframes part { to { transform: translateX(var(--to, -100%)); } }
+	@keyframes opened { to { visibility: hidden; } }
 
 	/* Sections open like a shop-floor shutter */
 	.shutter i { animation: lift .6s cubic-bezier(.7, 0, .2, 1) both; }
@@ -440,9 +445,18 @@ dialog::backdrop { background: rgb(15 17 21 / .6); }
 		display: flex; align-items: center; justify-content: space-between;
 		background: var(--surface); border-bottom: 1px solid var(--line);
 	}
-	.topbar .signature { width: 112px; }
+	.topbar .who { --size: 42px; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+	.topbar .who h1 { font-size: 18px; line-height: 1.2; }
+	.topbar .who p { font-size: 13px; line-height: 1.3; }
 	.cord { right: 80px; }
-	.menu_btn { min-width: 48px; min-height: 44px; color: var(--ink); font-size: 19px; font-weight: 500; text-align: right; }
+	/* Three lines that fold into a cross */
+	.menu_btn { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; color: var(--ink); }
+	.menu_btn i, .menu_btn::before, .menu_btn::after { content: ""; grid-area: 1 / 1; width: 24px; height: 2px; border-radius: 1px; background: currentColor; transition: transform .3s var(--ease), opacity .15s; }
+	.menu_btn::before { transform: translateY(-7px); }
+	.menu_btn::after { transform: translateY(7px); }
+	.menu_btn[aria-expanded="true"] i { opacity: 0; }
+	.menu_btn[aria-expanded="true"]::before { transform: rotate(45deg); }
+	.menu_btn[aria-expanded="true"]::after { transform: rotate(-45deg); }
 	.menu {
 		position: fixed; z-index: 19; inset: 60px 0 0 auto; width: min(300px, 84vw); padding: 24px 32px;
 		display: flex; flex-direction: column; justify-content: space-between; gap: 24px; overflow: auto;
@@ -457,11 +471,11 @@ dialog::backdrop { background: rgb(15 17 21 / .6); }
 
 @media (max-width: 860px) {
 	.contact .spot { position: relative; bottom: 0; width: 100%; max-width: 440px; margin-top: 20px; }
-	.experience .job { grid-template-columns: 156px minmax(0, 1fr) 150px; column-gap: 32px; }
+	.education .job, .experience .job { grid-template-columns: 156px minmax(0, 1fr) 150px; column-gap: 32px; }
 	.route_line { left: 172px; }
 	.cards, .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.ways { grid-template-columns: 1fr; gap: 10px; }
-	.skills, .facts { grid-template-columns: 1fr; }
+	.skills { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 800px), (min-width: 1041px) and (max-width: 1099px) {
@@ -473,11 +487,12 @@ dialog::backdrop { background: rgb(15 17 21 / .6); }
 	.home { padding: 32px 20px 56px; }
 	.pitch { font-size: min(30px, 7.6vw); }
 	.social { margin-top: 34px; }
-	.world { margin: 28px -20px 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
-	.world::-webkit-scrollbar { display: none; }
-	.world_in { width: 1060px; }
 	.tabs { gap: 22px; margin-inline: -20px; padding-inline: 20px; }
-	.job, .experience .job { grid-template-columns: 1fr; gap: 10px; }
+	.job, .education .job, .experience .job { grid-template-columns: 1fr; gap: 10px; }
+	.education .spot { max-width: 200px; margin-top: 8px; }
+	.intro > .intro_lead { font-size: 21px; }
+	.intro:not([hidden]) { grid-template: "lead" auto "text" auto "him" auto / minmax(0, 1fr); }
+	.intro .offer { width: 210px; margin: 44px auto 0; }
 	.experience .job { padding-left: 30px; }
 	.experience .spot { grid-row: 2; max-width: 200px; margin: 4px 0; }
 	.skill_core { display: block; }
@@ -497,6 +512,13 @@ dialog::backdrop { background: rgb(15 17 21 / .6); }
 	.sheet_small { height: auto; max-height: 90dvh; margin-bottom: 0; }
 	.sheet_bar { padding-inline: 20px; }
 	.sheet_in { padding: 20px 20px 32px; }
+}
+
+@media (max-width: 359px) {
+	.topbar { padding: 0 16px; }
+	.cord { right: 70px; }
+	.topbar .who { --size: 38px; gap: 8px; }
+	.topbar .who p { font-size: 12px; }
 }
 
 @media print {
