@@ -1,5 +1,6 @@
-Place your CV PDF file here.
+The CV of the site: "CV [ Tahasin Islam ].pdf".
 
-Required filename: Tahasin_Islam_CV.pdf
+The preview on the site shows pictures of its pages (page-1.webp, page-2.webp ...), because
+phones cannot show a PDF inside a page. After replacing the PDF, run this from the main folder:
 
-The "Download CV" button on the site will open this file in a full-width preview modal, with an option to download.
+    python tools/cv-pages.py

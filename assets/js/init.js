@@ -210,25 +210,40 @@
 		}
 	});
 
-	/* ---- CV preview ------------------------------------------------- */
+	/* ---- CV preview: a drawer with pictures of the pages ---------------- */
 
-	var cv = $("#cv_preview_modal");
-	var frame = $("#cv_preview_frame");
+	var cv = $("#cv_preview_modal"), pages = $(".cv_pages", cv), zoomBtn = $(".cv_zoom", cv);
 
-	function showCv(ok) {
-		frame.hidden = !ok;
-		$("#cv_modal_fallback").hidden = ok;
-		if (ok && cv.open) frame.src = cv.dataset.cvUrl;
+	// Zooms in and out around a point of the screen
+	function zoomCv(on, x, y) {
+		var page = document.elementFromPoint(x, y), r, u, v;
+		page = page && page.closest(".cv_page") || $(".cv_page", cv);
+		r = page.getBoundingClientRect(); u = (x - r.left) / r.width; v = (y - r.top) / r.height;
+		cv.classList.toggle("is-zoomed", on); pages.classList.toggle("is-zoomed", on);
+		pages.style.setProperty("--zoom", on ? (pages.clientWidth < 600 ? 2.3 : 1.6) : 1);
+		zoomBtn.setAttribute("aria-pressed", String(on));
+		if (on) $$("img", pages).forEach(function (img) { img.sizes = "1600px"; }); // the sharper pictures
+		r = page.getBoundingClientRect();
+		pages.scrollLeft += r.left + u * r.width - x; pages.scrollTop += r.top + v * r.height - y;
 	}
 	$$("[data-open-cv]").forEach(function (btn) {
 		btn.addEventListener("click", function () {
 			openDialog(cv);
-			fetch(cv.dataset.cvUrl, { method: "HEAD" })
-				.then(function (r) { showCv(r.ok); }, function () { showCv(false); });
+			pages.focus({ preventScroll: true });
 		});
 	});
+	pages.addEventListener("click", function (e) {
+		if (e.target.closest(".cv_page") && !e.target.closest("a")) zoomCv(!pages.classList.contains("is-zoomed"), e.clientX, e.clientY);
+	});
+	zoomBtn.addEventListener("click", function () {
+		var r = pages.getBoundingClientRect();
+		zoomCv(!pages.classList.contains("is-zoomed"), r.left + r.width * .3, r.top + r.height * .3);
+	});
 	cv.addEventListener("click", function (e) { if (wantsClose(cv, e)) cv.close(); });
-	cv.addEventListener("close", function () { frame.src = "about:blank"; });
+	cv.addEventListener("close", function () {
+		if (pages.classList.contains("is-zoomed")) zoomCv(false, 0, 0);
+		pages.scrollTop = pages.scrollLeft = 0;
+	});
 
 	/* ---- Motion graphics that need a hand --------------------------- */
 

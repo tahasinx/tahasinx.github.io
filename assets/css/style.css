@@ -319,11 +319,18 @@ dialog::backdrop { background: rgb(15 17 21 / .6); }
 .stack li { padding: 3px 11px; background: var(--surface); border: 1px solid var(--line); font-size: 16px; line-height: 1.5; }
 .no-shot .sheet_shot { display: none; }
 
-.cv { width: min(900px, 100vw); max-width: none; height: min(94dvh, 1300px); max-height: none; overflow: hidden; }
+/* The CV: a drawer from the right */
+.cv { width: min(760px, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; overflow: hidden; overscroll-behavior: contain; }
 .cv[open] { display: flex; flex-direction: column; }
-.cv iframe { flex: 1; width: 100%; border: 0; background: #525659; }
-.cv p { margin: auto; padding: 24px; max-width: 28em; text-align: center; }
-.cv p a { color: var(--accent); text-decoration: underline; }
+.cv .sheet_bar { flex: none; padding-inline: 24px; }
+.cv_pages { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 20px 24px 32px; outline-offset: -2px; }
+.cv_page { position: relative; width: calc(100% * var(--zoom, 1)); background: #fff; box-shadow: 0 1px 8px rgb(0 0 0 / .22); cursor: zoom-in; }
+.cv_page + .cv_page { margin-top: 20px; }
+.cv_page img { display: block; width: 100%; height: auto; }
+.cv_page a { position: absolute; }
+.cv_page a:hover { background: rgb(0 92 158 / .14); }
+.is-zoomed .cv_page { cursor: zoom-out; }
+.is-zoomed .cv_plus { display: none; }
 
 /* 11 Graphics -------------------------------------------------------- */
 
@@ -393,6 +400,11 @@ dialog::backdrop { background: rgb(15 17 21 / .6); }
 	.panel { animation: arrive .4s var(--ease); }
 	dialog[open] { animation: arrive .3s var(--ease); }
 	dialog[open]::backdrop { animation: fade .3s; }
+	.cv, .cv[open] { animation: none; transform: translateX(100%); transition: transform .42s var(--ease), display .42s allow-discrete, overlay .42s allow-discrete; }
+	.cv[open] { transform: none; }
+	@starting-style { .cv[open] { transform: translateX(100%); } }
+	.cv::backdrop { opacity: 0; transition: opacity .42s, display .42s allow-discrete, overlay .42s allow-discrete; }
+	.cv[open]::backdrop { opacity: 1; }
 	@keyframes arrive { from { opacity: 0; transform: translateY(12px); } }
 	@keyframes fade { from { opacity: 0; } }
 
@@ -511,6 +523,11 @@ dialog::backdrop { background: rgb(15 17 21 / .6); }
 	.sheet { width: 100vw; max-height: none; height: 100dvh; }
 	.sheet_small { height: auto; max-height: 90dvh; margin-bottom: 0; }
 	.sheet_bar { padding-inline: 20px; }
+	.cv .sheet_bar { padding-inline: 16px; }
+	.cv_open { display: none !important; }
+	.cv_pages { padding: 12px 12px 24px; }
+	.cv_page + .cv_page { margin-top: 12px; }
+	.cv_pages:not(.is-zoomed) a { pointer-events: none; } /* too small to hit: the first tap zooms in */
 	.sheet_in { padding: 20px 20px 32px; }
 }
 

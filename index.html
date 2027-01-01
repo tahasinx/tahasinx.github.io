@@ -26,7 +26,7 @@
 
     <link rel="icon" href="assets/img/slider/me.png" type="image/png">
     <link rel="preload" href="assets/fonts/saira-var.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/style.css?v=7.0.0">
+    <link rel="stylesheet" href="assets/css/style.css?v=7.1.0">
 
     <script>
         // Runs before first paint: theme without a flash, and the first section without a jump.
@@ -634,13 +634,32 @@
     </dialog>
 
     <!-- CV PREVIEW -->
-    <dialog class="cv" id="cv_preview_modal" aria-label="CV preview" data-cv-url="assets/cv/CV%20%5B%20Tahasin%20Islam%20%5D.pdf">
+    <dialog class="cv" id="cv_preview_modal" aria-label="CV of Tahasin Islam">
         <div class="sheet_bar">
             <a id="cv_modal_download" href="assets/cv/CV%20%5B%20Tahasin%20Islam%20%5D.pdf" download="Tahasin_Islam_CV.pdf"><svg class="i"><use href="#i-pdf"/></svg> Download</a>
+            <a class="cv_open" href="assets/cv/CV%20%5B%20Tahasin%20Islam%20%5D.pdf" target="_blank" rel="noopener"><svg class="i i_line" viewBox="0 0 16 16"><path d="M6.5 3H3v10h10V9.500M9.500 2.500h4v4M13.200 2.800 7.500 8.500"/></svg> Open PDF</a>
+            <button type="button" class="cv_zoom" aria-pressed="false"><svg class="i i_line" viewBox="0 0 16 16"><path d="M11.300 11.300 14.500 14.500M12.500 7a5.500 5.500 0 1 1-11 0 5.500 5.500 0 0 1 11 0zM4.500 7h5"/><path class="cv_plus" d="M7 4.500v5"/></svg> Zoom</button>
             <button type="button" class="sheet_close" data-close><svg class="i"><use href="#i-x"/></svg> Close</button>
         </div>
-        <iframe id="cv_preview_frame" title="CV preview" src="about:blank"></iframe>
-        <p id="cv_modal_fallback" hidden>The CV could not be loaded. Email <a href="mailto:tahasinx.me@gmail.com">tahasinx.me@gmail.com</a> and I will send it.</p>
+        <div class="cv_pages" tabindex="0" role="group" aria-label="Pages">
+            <!-- CV PAGES, written by tools/cv-pages.py -->
+            <div class="cv_page">
+                <img src="assets/cv/page-1.webp?v=202701011547" srcset="assets/cv/page-1-small.webp?v=202701011547 900w, assets/cv/page-1.webp?v=202701011547 1600w" sizes="(max-width: 800px) 100vw, 760px" width="1600" height="2263" loading="lazy" alt="CV, page 1 of 2: summary, contact details, key figures and work experience">
+                <a href="https://tecfiq.com" target="_blank" rel="noopener" style="left:42.83%;top:33.54%;width:5.00%;height:1.93%" aria-label="tecfiq.com"></a>
+                <a href="https://trysolutions.us" target="_blank" rel="noopener" style="left:42.83%;top:50.32%;width:14.22%;height:1.93%" aria-label="trysolutions.us"></a>
+                <a href="https://wa.me/tahasinx" target="_blank" rel="noopener" style="left:6.05%;top:54.74%;width:13.36%;height:1.93%" aria-label="wa.me/tahasinx"></a>
+                <a href="mailto:tahasinx.me@gmail.com" style="left:6.05%;top:56.90%;width:20.49%;height:1.93%" aria-label="tahasinx.me@gmail.com"></a>
+                <a href="https://tahasinx.github.io" target="_blank" rel="noopener" style="left:6.05%;top:59.05%;width:15.38%;height:1.93%" aria-label="tahasinx.github.io"></a>
+                <a href="https://github.com/tahasinx" target="_blank" rel="noopener" style="left:6.05%;top:66.63%;width:17.43%;height:1.93%" aria-label="github.com/tahasinx"></a>
+                <a href="https://linkedin.com/in/tahasinx" target="_blank" rel="noopener" style="left:6.05%;top:68.78%;width:21.12%;height:1.93%" aria-label="linkedin.com/in/tahasinx"></a>
+                <a href="https://stackoverflow.com/users/8702157/tahasin" target="_blank" rel="noopener" style="left:6.05%;top:70.94%;width:28.97%;height:1.93%" aria-label="stackoverflow.com/users/8702157/tahasin"></a>
+                <a href="https://codepen.io/tahasinx" target="_blank" rel="noopener" style="left:6.05%;top:73.09%;width:17.28%;height:1.93%" aria-label="codepen.io/tahasinx"></a>
+            </div>
+            <div class="cv_page">
+                <img src="assets/cv/page-2.webp?v=202701011547" srcset="assets/cv/page-2-small.webp?v=202701011547 900w, assets/cv/page-2.webp?v=202701011547 1600w" sizes="(max-width: 800px) 100vw, 760px" width="1600" height="2263" loading="lazy" alt="CV, page 2 of 2: technical skills and key projects">
+            </div>
+            <!-- /CV PAGES -->
+        </div>
     </dialog>
 
     <div class="cord">
@@ -653,11 +672,11 @@
     <div class="cursor" aria-hidden="true"></div>
 
     <!-- SCRIPTS -->
-    <script src="assets/js/init.js?v=7.0.0" defer></script>
-    <script src="assets/js/ink.js?v=7.0.0" defer></script>
-    <script src="assets/js/face.js?v=7.0.0" defer></script>
-    <script src="assets/js/cv.js?v=7.0.0" defer></script>
-    <script src="assets/js/cord.js?v=7.0.0" defer></script>
+    <script src="assets/js/init.js?v=7.1.0" defer></script>
+    <script src="assets/js/ink.js?v=7.1.0" defer></script>
+    <script src="assets/js/face.js?v=7.1.0" defer></script>
+    <script src="assets/js/cv.js?v=7.1.0" defer></script>
+    <script src="assets/js/cord.js?v=7.1.0" defer></script>
     <script src="assets/js/jquery.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
     <script src="assets/js/email.js" defer></script>
