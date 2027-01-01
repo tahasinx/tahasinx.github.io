@@ -80,8 +80,8 @@ def page(path, title, about, image, graph, crumbs, body):
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta http-equiv="Content-Security-Policy" content="{CSP}">
-    <link rel="icon" href="{up}assets/img/icons/icon-192.png" type="image/png" sizes="192x192">
-    <link rel="apple-touch-icon" href="{up}assets/img/icons/icon-180.png">
+    <link rel="icon" href="{up}assets/img/icons/icon-192.png?v=2" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="{up}assets/img/icons/icon-180.png?v=2">
     <link rel="preload" href="{up}assets/fonts/saira-var.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{up}assets/css/style.css?v={V}">
     {BOOT}
