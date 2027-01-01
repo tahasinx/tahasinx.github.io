@@ -67,7 +67,7 @@ P = {
            "Orders come in by hand, as a table, or over an API."]),
 "sharp-eye": dict(
     title="Visual quality inspection with any camera",
-    about="Sharp Eye turns any camera into a quality inspector: it learns from ten good photos, finds damaged products and marks the place. .NET 10, no GPU, no cloud.",
+    about="Sharp Eye turns any camera into a quality inspector: it learns from ten good photos, finds damaged products and marks the place. Python, no GPU, no cloud.",
     does=[
         ("Learns from good ones only", "Ten to sixty photos and a few seconds of learning. Nobody has to collect faults first."),
         ("Finds and shows", "A verdict in about 0.03 seconds, with the damaged place ringed. A product that lies turned or shifted is laid straight first."),
@@ -79,8 +79,8 @@ P = {
     ],
     facts=["Tested on four invented products: all 1,600 damaged pieces were found, 76.7% of those with hardly visible damage, and 0.5% of good ones were stopped by mistake. Real products will differ."]),
 "paper-tray": dict(
-    title="Invoice OCR and data extraction in .NET",
-    about="Paper Tray reads supplier invoices and delivery notes from a photo, scan or PDF without templates, shows its source and says when it is not sure. .NET 10.",
+    title="Invoice OCR and data extraction in Python",
+    about="Paper Tray reads supplier invoices and delivery notes from a photo, scan or PDF without templates, shows its source and says when it is not sure. Python.",
     does=[
         ("Straightens first", "A photo taken at an angle is found on the table, pulled flat, levelled and freed of shadows."),
         ("Reads without templates", "Supplier, number, dates, order, net, tax, total and every row of goods, for layouts it has never seen."),
@@ -107,7 +107,7 @@ P = {
     facts=["It helps to work in the way standards such as ISO 9001 ask for. It is not a certificate."]),
 "bearing-watch": dict(
     title="Predictive maintenance from vibration data",
-    about="Bearing Watch listens to machine vibration, finds a failing bearing, names the damaged part and estimates the days left as a range. Signal processing, .NET 10.",
+    about="Bearing Watch listens to machine vibration, finds a failing bearing, names the damaged part and estimates the days left as a range. Signal processing in Python.",
     does=[
         ("Finds the damage", "A pit in the outer race knocks at another rhythm than one in the inner race or in a ball."),
         ("Says how long", "A model turns the change since the machine's healthy days into a low, a middle and a high number of days."),

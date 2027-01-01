@@ -131,7 +131,7 @@ def write(path, text):
         f.write(text)
 
 
-LANG = lambda stack: next(l for k, l in (("TypeScript", "TypeScript"), ("Next", "TypeScript"), (".NET", "C#"), ("Laravel", "PHP"), ("", "JavaScript")) if any(k in s for s in stack))
+LANG = lambda stack: next(l for k, l in (("Python", "Python"), ("TypeScript", "TypeScript"), ("Next", "TypeScript"), (".NET", "C#"), ("Laravel", "PHP"), ("", "JavaScript")) if any(k in s for s in stack))
 ME = {"@id": SITE + "#me"}
 for n, i in enumerate(items):
     p, path = P[i["slug"]], f'work/{i["slug"]}/'
