@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Written by tools/seo-pages.py: change that, or tools/projects.py, and run it again -->
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vanilla SPA Framework: Laravel-inspired JavaScript SPA framework</title>
+    <meta name="description" content="A Laravel-inspired single-page application framework in pure JavaScript: routing, middleware, validation and Blade-like templates. No build tools needed.">
+    <meta name="author" content="Tahasin Islam">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#005c9e">
+    <link rel="canonical" href="https://tahasinx.github.io/work/vanilla-spa-framework/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tahasin Islam">
+    <meta property="og:title" content="Vanilla SPA Framework: Laravel-inspired JavaScript SPA framework">
+    <meta property="og:description" content="A Laravel-inspired single-page application framework in pure JavaScript: routing, middleware, validation and Blade-like templates. No build tools needed.">
+    <meta property="og:url" content="https://tahasinx.github.io/work/vanilla-spa-framework/">
+    <meta property="og:image" content="https://tahasinx.github.io/assets/img/share/vanilla-spa-framework.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+    <link rel="icon" href="../../assets/img/icons/icon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="../../assets/img/icons/icon-180.png">
+    <link rel="preload" href="../../assets/fonts/saira-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/style.css?v=7.3.0">
+    <script>
+        // Runs before first paint: theme without a flash, and the first section without a jump.
+        (function (root) {
+            var mode = null;
+            try { mode = localStorage.getItem('mode'); } catch (e) { }
+            if (mode !== 'dark' && mode !== 'light') {
+                mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            root.classList.toggle('dark', mode === 'dark');
+            root.classList.add('js');
+        })(document.documentElement);
+    </script>
+    <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://tahasinx.github.io/work/vanilla-spa-framework/#code",
+   "name": "Vanilla SPA Framework",
+   "description": "A Laravel-inspired single-page application framework in pure JavaScript: routing, middleware, validation and Blade-like templates. No build tools needed.",
+   "url": "https://tahasinx.github.io/work/vanilla-spa-framework/",
+   "codeRepository": "https://github.com/tahasinx/vanilla-spa-framework",
+   "programmingLanguage": "JavaScript",
+   "keywords": "Vanilla JS",
+   "image": "https://tahasinx.github.io/assets/img/share/vanilla-spa-framework.jpg",
+   "author": {
+    "@id": "https://tahasinx.github.io/#me"
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://tahasinx.github.io/#me",
+   "name": "Tahasin Islam",
+   "url": "https://tahasinx.github.io/"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Tahasin Islam",
+     "item": "https://tahasinx.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Work",
+     "item": "https://tahasinx.github.io/work/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Vanilla SPA Framework",
+     "item": "https://tahasinx.github.io/work/vanilla-spa-framework/"
+    }
+   ]
+  }
+ ]
+}
+    </script>
+</head>
+
+<body class="paper">
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="paper_top">
+        <a class="paper_me" href="../../"><img src="../../assets/img/home/hacker.webp?v=3" width="44" height="44" alt=""><span><b>Tahasin Islam</b><span>Senior Software Engineer</span></span></a>
+        <nav aria-label="Main"><a href="../../#about">About</a> <a href="../../work/">Work</a> <a href="../../#contact">Contact</a></nav>
+    </header>
+    <main class="paper_in" id="content">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Tahasin Islam</a> <span aria-hidden="true">/</span> <a href="../../work/">Work</a> <span aria-hidden="true">/</span> <span aria-current="page">Vanilla SPA Framework</span></nav>
+        <h1>Vanilla SPA Framework</h1>
+        <p class="paper_lead">Laravel-inspired JavaScript SPA framework</p>
+        <div class="paper_text">
+            <p>A Laravel-inspired frontend framework built with pure JavaScript &mdash; no Node.js required.</p>
+                        <p>Unified routing, route groups and named routes, for anyone who already knows Laravel's <code>web.php</code>.</p>
+        </div>
+        <p class="actions"><a class="btn" href="https://github.com/tahasinx/vanilla-spa-framework" target="_blank" rel="noopener">View on GitHub</a></p>
+        <figure class="paper_art"><img src="../../assets/img/spots/vanilla-spa.webp" width="640" height="800" alt=""></figure>
+        <h2>What it does</h2>
+        <ul class="bullets">
+                <li><b>Laravel-like routing.</b> Route groups, prefixes and named routes, defined as in web.php.</li>
+                <li><b>Middleware.</b> Guards per route, such as auth and guest.</li>
+                <li><b>Blade-like templates.</b> @if, @foreach, @extends, @section, @include and many more directives.</li>
+                <li><b>Validation.</b> Laravel-like rules for forms.</li>
+                <li><b>Service container and providers.</b> Register services and boot providers, or install plugins.</li>
+                <li><b>Store.</b> Lightweight shared state management.</li>
+                <li><b>Pure JavaScript.</b> No build tools and no Node.js required.</li>
+        </ul>
+        <h2>Built with</h2>
+        <ul class="stack"><li>Vanilla JS</li></ul>
+        <h2>More projects</h2>
+        <ul class="paper_list">
+            <li><a href="../karkhana/"><b>Karkhana</b> <span>An ERP for a manufacturing business, from the customer’s order to the general ledger.</span></a></li>
+            <li><a href="../garments-floor/"><b>Garments Floor</b> <span>Runs the production floor of a garments factory from one scan of a bundle ticket.</span></a></li>
+            <li><a href="../carbon-ledger/"><b>Carbon Ledger</b> <span>A greenhouse gas statement in which every tonne leads back to a dial or a paper.</span></a></li>
+        </ul>
+        <p class="paper_all"><a href="../">All projects</a></p>
+    </main>
+    <footer class="paper_end">
+        <p>Built by <a href="../../">Tahasin Islam</a>, a senior software engineer in Dhaka, Bangladesh. <a href="../../#contact">Get in touch</a></p>
+    </footer>
+</body>
+
+</html>

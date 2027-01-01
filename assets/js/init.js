@@ -196,6 +196,14 @@
 	}
 	function leaveProject() { history.pushState(null, "", "#work"); closeProject(); }
 
+	// The links lead to real pages, for search engines and new tabs; a plain click opens the sheet
+	projects.forEach(function (p) {
+		$(".project_link", p).addEventListener("click", function (e) {
+			if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+			e.preventDefault();
+			location.hash = "#work/" + p.dataset.slug;
+		});
+	});
 	sheet.addEventListener("cancel", function (e) { e.preventDefault(); leaveProject(); });
 	sheet.addEventListener("click", function (e) {
 		var step = e.target.closest("[data-step]");
@@ -222,12 +230,27 @@
 		cv.classList.toggle("is-zoomed", on); pages.classList.toggle("is-zoomed", on);
 		pages.style.setProperty("--zoom", on ? (pages.clientWidth < 600 ? 2.3 : 1.6) : 1);
 		zoomBtn.setAttribute("aria-pressed", String(on));
-		if (on) $$("img", pages).forEach(function (img) { img.sizes = "1600px"; }); // the sharper pictures
+		if (on) $$("img[srcset]", pages).forEach(function (img) { img.sizes = "1600px"; }); // the sharper pictures
 		r = page.getBoundingClientRect();
 		pages.scrollLeft += r.left + u * r.width - x; pages.scrollTop += r.top + v * r.height - y;
 	}
+	// The pictures are fetched as soon as someone reaches for the button
+	function loadCv() {
+		$$("img[data-src]", pages).forEach(function (img) {
+			var page = img.parentNode, src = img.dataset.src, again = false;
+			img.addEventListener("load", function () { page.classList.add("is-ready"); page.classList.remove("is-missing"); });
+			img.addEventListener("error", function () {
+				if (again) { page.classList.add("is-missing"); return; }
+				again = true; img.removeAttribute("srcset"); img.src = src + "&again";
+			});
+			img.srcset = img.dataset.srcset; img.src = src;
+			img.removeAttribute("data-src");
+		});
+	}
 	$$("[data-open-cv]").forEach(function (btn) {
+		["pointerenter", "pointerdown", "focus"].forEach(function (n) { btn.addEventListener(n, loadCv); });
 		btn.addEventListener("click", function () {
+			loadCv();
 			openDialog(cv);
 			pages.focus({ preventScroll: true });
 		});

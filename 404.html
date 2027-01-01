@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page not found – Tahasin Islam</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="/assets/img/icons/icon-192.png" type="image/png">
+    <link rel="stylesheet" href="/assets/css/style.css?v=7.3.0">
+    <script>
+        // Runs before first paint: theme without a flash, and the first section without a jump.
+        (function (root) {
+            var mode = null;
+            try { mode = localStorage.getItem('mode'); } catch (e) { }
+            if (mode !== 'dark' && mode !== 'light') {
+                mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            root.classList.toggle('dark', mode === 'dark');
+            root.classList.add('js');
+        })(document.documentElement);
+    </script>
+</head>
+
+<body class="paper">
+    <header class="paper_top">
+        <a class="paper_me" href="/"><img src="/assets/img/home/hacker.webp?v=3" width="44" height="44" alt=""><span><b>Tahasin Islam</b><span>Senior Software Engineer</span></span></a>
+        <nav aria-label="Main"><a href="/#about">About</a> <a href="/work/">Work</a> <a href="/#contact">Contact</a></nav>
+    </header>
+    <main class="paper_in paper_lost">
+        <h1>This page does not exist</h1>
+        <p class="paper_lead">The address may be mistyped, or the page may have moved.</p>
+        <p class="actions"><a class="btn" href="/">Go to the home page</a> <a class="btn btn_line" href="/work/">See the projects</a></p>
+    </main>
+</body>
+
+</html>

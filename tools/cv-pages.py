@@ -23,7 +23,7 @@ for n, page in enumerate(doc, 1):
         if width == 1600:
             size = f'width="{p.width}" height="{p.height}"'
     says = f"CV, page {n} of {len(doc)}" + (f": {SAYS[n - 1]}" if n <= len(SAYS) else "")
-    out.append(f'            <div class="cv_page">\n                <img src="assets/cv/page-{n}.webp?v={stamp}" srcset="assets/cv/page-{n}-small.webp?v={stamp} 900w, assets/cv/page-{n}.webp?v={stamp} 1600w" sizes="(max-width: 800px) 100vw, 760px" {size} loading="lazy" alt="{says}">')
+    out.append(f'            <div class="cv_page">\n                <img data-src="assets/cv/page-{n}.webp?v={stamp}" data-srcset="assets/cv/page-{n}-small.webp?v={stamp} 900w, assets/cv/page-{n}.webp?v={stamp} 1600w" sizes="(max-width: 800px) 100vw, 760px" {size} alt="{says}">')
     for link in sorted((l for l in page.get_links() if l.get("uri")), key=lambda l: l["from"].y0):
         r, u = link["from"], link["uri"]
         at = f"left:{r.x0 / w:.2%};top:{(r.y0 - 2) / h:.2%};width:{r.width / w:.2%};height:{(r.height + 4) / h:.2%}"

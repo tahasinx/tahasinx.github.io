@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Written by tools/seo-pages.py: change that, or tools/projects.py, and run it again -->
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bearing Watch: Predictive maintenance from vibration data</title>
+    <meta name="description" content="Bearing Watch listens to machine vibration, finds a failing bearing, names the damaged part and estimates the days left as a range. Signal processing, .NET 10.">
+    <meta name="author" content="Tahasin Islam">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#005c9e">
+    <link rel="canonical" href="https://tahasinx.github.io/work/bearing-watch/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tahasin Islam">
+    <meta property="og:title" content="Bearing Watch: Predictive maintenance from vibration data">
+    <meta property="og:description" content="Bearing Watch listens to machine vibration, finds a failing bearing, names the damaged part and estimates the days left as a range. Signal processing, .NET 10.">
+    <meta property="og:url" content="https://tahasinx.github.io/work/bearing-watch/">
+    <meta property="og:image" content="https://tahasinx.github.io/assets/img/share/bearing-watch.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+    <link rel="icon" href="../../assets/img/icons/icon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="../../assets/img/icons/icon-180.png">
+    <link rel="preload" href="../../assets/fonts/saira-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../assets/css/style.css?v=7.3.0">
+    <script>
+        // Runs before first paint: theme without a flash, and the first section without a jump.
+        (function (root) {
+            var mode = null;
+            try { mode = localStorage.getItem('mode'); } catch (e) { }
+            if (mode !== 'dark' && mode !== 'light') {
+                mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            root.classList.toggle('dark', mode === 'dark');
+            root.classList.add('js');
+        })(document.documentElement);
+    </script>
+    <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://tahasinx.github.io/work/bearing-watch/#code",
+   "name": "Bearing Watch",
+   "description": "Bearing Watch listens to machine vibration, finds a failing bearing, names the damaged part and estimates the days left as a range. Signal processing, .NET 10.",
+   "url": "https://tahasinx.github.io/work/bearing-watch/",
+   "codeRepository": "https://github.com/tahasinx/bearing-watch",
+   "programmingLanguage": "C#",
+   "keywords": ".NET 10, Signal Processing",
+   "image": "https://tahasinx.github.io/assets/img/share/bearing-watch.jpg",
+   "author": {
+    "@id": "https://tahasinx.github.io/#me"
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://tahasinx.github.io/#me",
+   "name": "Tahasin Islam",
+   "url": "https://tahasinx.github.io/"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Tahasin Islam",
+     "item": "https://tahasinx.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Work",
+     "item": "https://tahasinx.github.io/work/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Bearing Watch",
+     "item": "https://tahasinx.github.io/work/bearing-watch/"
+    }
+   ]
+  }
+ ]
+}
+    </script>
+</head>
+
+<body class="paper">
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="paper_top">
+        <a class="paper_me" href="../../"><img src="../../assets/img/home/hacker.webp?v=3" width="44" height="44" alt=""><span><b>Tahasin Islam</b><span>Senior Software Engineer</span></span></a>
+        <nav aria-label="Main"><a href="../../#about">About</a> <a href="../../work/">Work</a> <a href="../../#contact">Contact</a></nav>
+    </header>
+    <main class="paper_in" id="content">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Tahasin Islam</a> <span aria-hidden="true">/</span> <a href="../../work/">Work</a> <span aria-hidden="true">/</span> <span aria-current="page">Bearing Watch</span></nav>
+        <h1>Bearing Watch</h1>
+        <p class="paper_lead">Predictive maintenance from vibration data</p>
+        <div class="paper_text">
+            <p>Listens to the vibration of a machine, finds a failing bearing, names the damaged part, and says how many days are left, as a range and not as a promise.</p>
+                        <p>In English and Bangla.</p>
+        </div>
+        <p class="actions"><a class="btn" href="https://github.com/tahasinx/bearing-watch" target="_blank" rel="noopener">View on GitHub</a></p>
+        <figure class="paper_shot"><img class="paper_img" src="../../assets/img/work/sm/bearing-watch.webp" srcset="../../assets/img/work/sm/bearing-watch.webp 960w, ../../assets/img/work/bearing-watch.webp 2040w" sizes="(max-width: 900px) 100vw, 860px" width="2040" height="1275" alt="Bearing Watch: an exhaust fan with 2 to 11 days left and a rising knocking curve"></figure>
+        <h2>What it does</h2>
+        <ul class="bullets">
+                <li><b>Finds the damage.</b> A pit in the outer race knocks at another rhythm than one in the inner race or in a ball.</li>
+                <li><b>Says how long.</b> A model turns the change since the machine&#x27;s healthy days into a low, a middle and a high number of days.</li>
+                <li><b>Explains itself.</b> Every verdict comes with what changed and by how much, and the signal it was made from.</li>
+                <li><b>Warns once.</b> One alert each time a machine gets worse. Somebody takes it, and it ends when the machine is good again.</li>
+                <li><b>Keeps score.</b> When a bearing is changed, the team records what was found. The app shows how often it was right, wrong or silent.</li>
+                <li><b>Takes data from anywhere.</b> An API with keys for sensors, or a CSV file.</li>
+        </ul>
+        <h2>Good to know</h2>
+        <ul class="bullets">
+            <li>Tested on 50 simulated bearings: an average error of 7.2 days over the last 60 days, against 13.0 for a rule of thumb. On real machines expect worse figures.</li>
+        </ul>
+        <h2>Built with</h2>
+        <ul class="stack"><li>.NET 10</li><li>Signal Processing</li></ul>
+        <h2>More projects</h2>
+        <ul class="paper_list">
+            <li><a href="../asset-care/"><b>Asset Care</b> <span>Keeps the machines of a plant running, from QR fault report to spare part.</span></a></li>
+            <li><a href="../almirah/"><b>Almirah</b> <span>A drive for a team, on your own server.</span></a></li>
+            <li><a href="../qrshare/"><b>QRShare</b> <span>Send files and messages straight from one browser to another.</span></a></li>
+        </ul>
+        <p class="paper_all"><a href="../">All projects</a></p>
+    </main>
+    <footer class="paper_end">
+        <p>Built by <a href="../../">Tahasin Islam</a>, a senior software engineer in Dhaka, Bangladesh. <a href="../../#contact">Get in touch</a></p>
+    </footer>
+</body>
+
+</html>
