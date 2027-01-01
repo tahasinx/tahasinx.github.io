@@ -168,6 +168,7 @@ html:not(.js) .cord, .is-known .cord_hint { display: none !important; }
 .logo { display: inline-block; width: 1em; height: 1em; margin-left: .1em; vertical-align: -.12em; fill: currentColor; }
 .logo .cut { fill: var(--ground); }
 .based { margin-top: 14px; font-size: 14px; }
+.handle { font-size: 14px; }
 .clock { font-variant-numeric: tabular-nums; }
 .clock i { display: inline-block; font-style: normal; white-space: pre; }
 .social { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 44px; }

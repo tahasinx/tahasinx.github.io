@@ -50,7 +50,7 @@ assert len(items) == len(P) and all(i["slug"] in P for i in items), "index.html 
 def page(path, title, about, image, graph, crumbs, body):
     up = "../" * path.count("/")
     url = SITE + path
-    trail = [("Tahasin Islam", "")] + crumbs
+    trail = [("tahasinx", "")] + crumbs
     graph = graph + [{"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": n, "name": t, "item": SITE + p} for n, (t, p) in enumerate(trail, 1)]}]
     nav = " <span aria-hidden=\"true\">/</span> ".join(
@@ -71,7 +71,7 @@ def page(path, title, about, image, graph, crumbs, body):
     <meta name="theme-color" content="#005c9e">
     <link rel="canonical" href="{url}">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Tahasin Islam">
+    <meta property="og:site_name" content="tahasinx">
     <meta property="og:title" content="{E(title)}">
     <meta property="og:description" content="{E(about)}">
     <meta property="og:url" content="{url}">
@@ -101,7 +101,7 @@ def page(path, title, about, image, graph, crumbs, body):
 {body}
     </main>
     <footer class="paper_end">
-        <p>Built by <a href="{up}">Tahasin Islam</a>, a senior software engineer in Dhaka, Bangladesh. <a href="{up}#contact">Get in touch</a></p>
+        <p>Built by <a href="{up}">Tahasin Islam (tahasinx)</a>, a senior software engineer in Dhaka, Bangladesh. <a href="{up}#contact">Get in touch</a></p>
     </footer>
 </body>
 
@@ -140,7 +140,7 @@ for n, i in enumerate(items):
     demo = next((u for u, t in i["links"] if "github.com/" not in u), None)
     thing = {"@type": "SoftwareSourceCode", "@id": url + "#code", "name": i["name"], "description": p["about"], "url": url,
              "codeRepository": code, "programmingLanguage": LANG(i["stack"]), "keywords": ", ".join(i["stack"]), "image": f'{SITE}assets/img/share/{i["slug"]}.jpg', "author": ME, "inLanguage": "en"}
-    graph = [thing, {"@type": "Person", "@id": SITE + "#me", "name": "Tahasin Islam", "url": SITE}]
+    graph = [thing, {"@type": "Person", "@id": SITE + "#me", "name": "Tahasin Islam", "alternateName": "tahasinx", "url": SITE}]
     if demo:
         graph.append({"@type": "WebApplication", "name": i["name"], "url": demo, "description": p["about"], "applicationCategory": p["app"],
                       "operatingSystem": "Any, in a web browser", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": ME})
@@ -169,11 +169,11 @@ for n, i in enumerate(items):
     write(path, page(path, f'{i["name"]}: {p["title"]}', p["about"], f'assets/img/share/{i["slug"]}.jpg', graph, [("Work", "work/"), (i["name"], path)], body))
 
 rows = "\n".join(f'            <li><a href="{i["slug"]}/"><b>{E(i["name"])}</b> <i>{E(P[i["slug"]]["title"])}</i> <span>{E(i["blurb"])}</span></a></li>' for i in items)
-about = "Fourteen apps by Tahasin Islam, built end to end and open on GitHub: ERP, warehouse, garments, quality and maintenance systems, computer vision, WebRTC."
-write("work/", page("work/", "Projects by Tahasin Islam: ERP, vision and web apps", about, "assets/img/share/home.jpg",
+about = "Fourteen apps by Tahasin Islam (tahasinx), built end to end, open on GitHub: ERP, warehouse, garments, quality and maintenance systems, computer vision, WebRTC."
+write("work/", page("work/", "tahasinx: projects by Tahasin Islam, ERP to web apps", about, "assets/img/share/home.jpg",
       [{"@type": "CollectionPage", "name": "Projects by Tahasin Islam", "url": SITE + "work/", "author": ME, "mainEntity": {"@type": "ItemList", "itemListElement": [
           {"@type": "ListItem", "position": n, "name": i["name"], "url": f'{SITE}work/{i["slug"]}/'} for n, i in enumerate(items, 1)]}},
-       {"@type": "Person", "@id": SITE + "#me", "name": "Tahasin Islam", "url": SITE}],
+       {"@type": "Person", "@id": SITE + "#me", "name": "Tahasin Islam", "alternateName": "tahasinx", "url": SITE}],
       [("Work", "work/")], f'''        <h1>Selected projects</h1>
         <div class="paper_text"><p>{plain(one(r'<p class="work_intro">(.*?)</p>', home)).split(" Click any")[0]}</p></div>
         <ul class="paper_list">
