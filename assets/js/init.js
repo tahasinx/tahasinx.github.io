@@ -102,8 +102,16 @@
 
 		function atEnd(w) { return w < 0 ? scrollY <= 2 : root.scrollHeight - innerHeight - scrollY <= 4; }
 		function target(w) { return sections[sections.findIndex(function (s) { return s.id === current; }) + w]; }
-		function typing() { return /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName); }
-		function draft() { return $$(".contact_form input, .contact_form textarea").some(function (f) { return f.value.trim(); }); }
+		function typing() { return !!window.visualViewport && innerHeight - visualViewport.height > 120; } // the keyboard is open
+
+		// A half-written message survives the reload
+		var fields = $$(".contact_form input, .contact_form textarea");
+		function keep() { try { sessionStorage.setItem("draft", JSON.stringify(fields.map(function (f) { return f.value; }))); } catch (e) { } }
+		try {
+			(JSON.parse(sessionStorage.getItem("draft")) || []).forEach(function (v, i) { if (v && fields[i]) fields[i].value = v; });
+			sessionStorage.removeItem("draft");
+		} catch (e) { }
+
 		function stop() { ends = null; way = far = 0; pill.classList.remove("is-on", "is-ready"); }
 
 		function hint(w) {
@@ -132,7 +140,6 @@
 			if (!way) {
 				if (far < START) return;
 				if (!ends[w] || String(getSelection())) return stop();
-				if (!target(w) && draft()) return stop(); // never throw away a half-written message
 				hint(w);
 			}
 			if (w !== way) far = 0; // pulled back
@@ -147,7 +154,7 @@
 			var to = target(way), go = ends && way && far >= FAR;
 			if (!go) return stop();
 			if (to) { stop(); location.hash = "#" + to.id; }
-			else { busy = true; pill.classList.add("is-busy"); location.reload(); }
+			else { busy = true; pill.classList.add("is-busy"); keep(); location.reload(); }
 		});
 		document.addEventListener("touchcancel", function () { if (!busy) stop(); });
 	})();
