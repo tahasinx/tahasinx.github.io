@@ -112,6 +112,12 @@ html:not(.js) .cord, .is-known .cord_hint { display: none !important; }
 ::view-transition-new(root) { animation: light .75s cubic-bezier(.4, 0, .2, 1); mix-blend-mode: normal; }
 ::view-transition-old(cord) { display: none; }
 ::view-transition-new(cord), ::view-transition-group(cord) { animation: none; }
+/* Between sections: the page left behind dims, so the edge of the new one shows */
+.is-paging::view-transition-image-pair(root) { background: #000; }
+.is-paging::view-transition-old(root) { animation: dim .65s ease-out both; mix-blend-mode: normal; }
+.is-paging::view-transition-new(root) { animation-duration: .65s; }
+@keyframes dim { to { opacity: var(--dim, .75); } }
+.dark { --dim: .55; }
 @keyframes light { from { clip-path: circle(0 at var(--x) var(--y)); } to { clip-path: circle(var(--r) at var(--x) var(--y)); } }
 
 /* 04 Side panel ------------------------------------------------------ */
@@ -391,8 +397,6 @@ dialog::backdrop { background: rgb(15 17 21 / .6); }
 /* Skills rise towards the pointer */
 .skill li { --near: 0; transform: translateY(calc(var(--near) * -5px)); border-color: color-mix(in srgb, var(--accent) calc(var(--near) * 100%), var(--line)); background: color-mix(in srgb, var(--accent) calc(var(--near) * 22%), var(--surface)); transition: transform .25s var(--ease), border-color .25s, background-color .25s; }
 
-.shutter { position: fixed; z-index: 9; inset: 0 0 0 var(--rail-w); display: flex; pointer-events: none; }
-.shutter i { flex: 1; background: var(--surface); border-bottom: 3px solid var(--accent); }
 
 .cursor { display: none; }
 .opening { display: none; }
@@ -425,12 +429,6 @@ dialog::backdrop { background: rgb(15 17 21 / .6); }
 	@keyframes stretch { to { height: 100%; opacity: 0; } }
 	@keyframes part { to { transform: translateX(var(--to, -100%)); } }
 	@keyframes opened { to { visibility: hidden; } }
-
-	/* Sections open like a shop-floor shutter */
-	.shutter i { animation: lift .6s cubic-bezier(.7, 0, .2, 1) both; }
-	.shutter i:nth-child(2) { animation-delay: .05s; } .shutter i:nth-child(3) { animation-delay: .1s; }
-	.shutter i:nth-child(4) { animation-delay: .15s; } .shutter i:nth-child(5) { animation-delay: .2s; }
-	@keyframes lift { to { transform: translateY(-101%); } }
 
 	.cards .card, .projects .project, .skill { animation: arrive .6s calc(.25s + var(--i, 0) * .06s) var(--ease) backwards; }
 	.roll [data-strip]::before { animation: roll 1.5s calc(.35s + var(--n) * .12s) cubic-bezier(.2, .8, .2, 1) backwards; }

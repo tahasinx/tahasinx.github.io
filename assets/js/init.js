@@ -15,14 +15,18 @@
 
 	/* ---- Theme ------------------------------------------------------ */
 
+	function spreadFrom(x, y) {
+		root.style.setProperty("--x", x + "px");
+		root.style.setProperty("--y", y + "px");
+		root.style.setProperty("--r", Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + "px");
+	}
+
 	// The new theme spreads from (x, y), where the cord was pulled
 	window.change_mode = function (x, y) {
 		var mode = root.classList.contains("dark") ? "light" : "dark";
 		var apply = function () { root.classList.toggle("dark", mode === "dark"); };
 		if (document.startViewTransition && !calm) {
-			root.style.setProperty("--x", x + "px");
-			root.style.setProperty("--y", y + "px");
-			root.style.setProperty("--r", Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + "px");
+			spreadFrom(x, y);
 			document.startViewTransition(apply);
 		} else apply();
 		try { localStorage.setItem("mode", mode); } catch (e) { }
@@ -33,12 +37,14 @@
 	var sections = $$(".section");
 	var current = "home";
 
-	function showSection(id) {
-		sections.forEach(function (s) { s.classList.toggle("is-current", s.id === id); });
+	function markNav(id) {
 		$$(".nav a").forEach(function (a) {
 			if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "page");
 			else a.removeAttribute("aria-current");
 		});
+	}
+	function showSection(id) {
+		sections.forEach(function (s) { s.classList.toggle("is-current", s.id === id); });
 		root.classList.toggle("off-home", id !== "home");
 		current = id;
 		window.scrollTo(0, 0);
@@ -52,23 +58,45 @@
 
 		closeMenu();
 		if (service.open) service.close();
-		if (id !== current) {
-			showSection(id);
-			if (first !== true) shutter();
-			if (first !== true) $("#content").focus({ preventScroll: true });
+		markNav(id);
+		var mine = ++visit, from = origin();
+		function arrive() {
+			if (id !== current) {
+				showSection(id);
+				if (first !== true) $("#content").focus({ preventScroll: true });
+			}
+			if (id === "about") selectTab(parts[1]);
+			if (id === "work" && parts[1]) openProject(parts[1]); else closeProject();
 		}
-		if (id === "about") selectTab(parts[1]);
-		if (id === "work" && parts[1]) openProject(parts[1]); else closeProject();
+		if (first === true || calm || id === current || !document.startViewTransition) return arrive();
+		root.classList.add("is-paging");
+		spreadFrom(from.x, from.y);
+		var change = paging = document.startViewTransition(function () { if (mine === visit) arrive(); });
+		change.ready.catch(function () { }); // skipped, as when the next click comes early
+		change.finished.catch(function () { }).then(function () { if (paging === change) { root.classList.remove("is-paging"); paging = null; } });
 	}
 
-	// Covers the new section, then lifts off it strip by strip.
-	function shutter() {
-		if (calm) return;
-		var old = $(".shutter"), next = old.cloneNode(true);
-		next.hidden = false;
-		old.replaceWith(next); // a fresh node restarts the animation
-		next.lastElementChild.addEventListener("animationend", function () { next.hidden = true; });
+	// Sections change like the theme does: the new one spreads from where the visitor
+	// clicked or swiped, or from the middle when they used Back.
+	var visit = 0, paging = null, spot = { x: 0, y: 0, at: -1e4 };
+	function touched(x, y) { spot = { x: x, y: y, at: performance.now() }; }
+	function origin() {
+		if (performance.now() - spot.at < 600) return spot;
+		var r = $("#content").getBoundingClientRect();
+		return { x: r.left + r.width / 2, y: innerHeight / 2 };
 	}
+	document.addEventListener("click", function (e) {
+		if (paging && e.target === root) { // browsers hold clicks back while the circle opens: finish it, then pass the click on
+			paging.finished.then(function () {
+				var el = document.elementFromPoint(e.clientX, e.clientY);
+				if (el && el !== root) el.click();
+			});
+			return paging.skipTransition();
+		}
+		if (e.detail) return touched(e.clientX, e.clientY);
+		var r = e.target.getBoundingClientRect(); // the keyboard
+		touched(r.left + r.width / 2, r.top + r.height / 2);
+	}, true);
 
 	/* ---- Menu (small screens) --------------------------------------- */
 
@@ -139,10 +167,12 @@
 			pill.classList.toggle("is-ready", far >= FAR);
 		}, { passive: true });
 
-		document.addEventListener("touchend", function () {
+		document.addEventListener("touchend", function (e) {
 			var to = target(way), go = ends && way && far >= FAR;
 			stop();
-			if (go) location.hash = "#" + to.id;
+			if (!go) return;
+			touched(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+			location.hash = "#" + to.id;
 		});
 		document.addEventListener("touchcancel", stop);
 	})();
