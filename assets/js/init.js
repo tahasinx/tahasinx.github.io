@@ -39,6 +39,7 @@
 			if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "page");
 			else a.removeAttribute("aria-current");
 		});
+		root.classList.toggle("off-home", id !== "home");
 		current = id;
 		window.scrollTo(0, 0);
 	}
@@ -94,36 +95,25 @@
 	/* ---- Pull past the end (small screens) ---------------------------- */
 
 	// A swipe that starts at the very end of a section leads to the next one, at the very
-	// top to the previous one. Where there is none, the page reloads.
+	// top to the previous one. The top of Home is left to the browser's own pull to refresh.
 	(function () {
 		var small = matchMedia("(max-width: 1040px)"), pill = $(".pull"), text = $("span", pill);
 		var START = 14, FAR = 110; // px: when the hint appears, when letting go counts
-		var x = 0, y = 0, ends = null, way = 0, far = 0, busy = false;
+		var x = 0, y = 0, ends = null, way = 0, far = 0;
 
 		function atEnd(w) { return w < 0 ? scrollY <= 2 : root.scrollHeight - innerHeight - scrollY <= 4; }
 		function target(w) { return sections[sections.findIndex(function (s) { return s.id === current; }) + w]; }
 		function typing() { return !!window.visualViewport && innerHeight - visualViewport.height > 120; } // the keyboard is open
-
-		// A half-written message survives the reload
-		var fields = $$(".contact_form input, .contact_form textarea");
-		function keep() { try { sessionStorage.setItem("draft", JSON.stringify(fields.map(function (f) { return f.value; }))); } catch (e) { } }
-		try {
-			(JSON.parse(sessionStorage.getItem("draft")) || []).forEach(function (v, i) { if (v && fields[i]) fields[i].value = v; });
-			sessionStorage.removeItem("draft");
-		} catch (e) { }
-
 		function stop() { ends = null; way = far = 0; pill.classList.remove("is-on", "is-ready"); }
 
 		function hint(w) {
-			var to = target(w), name = to && $('#menu .nav a[href="#' + to.id + '"]').lastChild.textContent.trim();
+			var to = target(w), name = $('#menu .nav a[href="#' + to.id + '"]').lastChild.textContent.trim();
 			way = w;
-			text.textContent = to ? (w > 0 ? "Next: " : "Previous: ") + name : "Reload";
+			text.textContent = (w > 0 ? "Next: " : "Previous: ") + name;
 			pill.classList.toggle("at-top", w < 0);
-			pill.classList.toggle("is-reload", !to);
 		}
 
 		document.addEventListener("touchstart", function (e) {
-			if (busy) return;
 			stop();
 			if (!small.matches || e.touches.length > 1 || document.body.classList.contains("is-locked")) return;
 			var box = e.target.closest("textarea");
@@ -133,13 +123,13 @@
 		}, { passive: true });
 
 		document.addEventListener("touchmove", function (e) {
-			if (busy || !ends) return;
+			if (!ends) return;
 			var dx = e.touches[0].clientX - x, dy = y - e.touches[0].clientY, w = dy > 0 ? 1 : -1;
 			far = Math.abs(dy);
 			if (e.touches.length > 1 || (!way && Math.abs(dx) > START && Math.abs(dx) > far)) return stop(); // a pinch, or a sideways swipe
 			if (!way) {
 				if (far < START) return;
-				if (!ends[w] || String(getSelection())) return stop();
+				if (!ends[w] || !target(w) || String(getSelection())) return stop();
 				hint(w);
 			}
 			if (w !== way) far = 0; // pulled back
@@ -150,13 +140,11 @@
 		}, { passive: true });
 
 		document.addEventListener("touchend", function () {
-			if (busy) return;
 			var to = target(way), go = ends && way && far >= FAR;
-			if (!go) return stop();
-			if (to) { stop(); location.hash = "#" + to.id; }
-			else { busy = true; pill.classList.add("is-busy"); keep(); location.reload(); }
+			stop();
+			if (go) location.hash = "#" + to.id;
 		});
-		document.addEventListener("touchcancel", function () { if (!busy) stop(); });
+		document.addEventListener("touchcancel", stop);
 	})();
 
 	/* ---- About tabs ------------------------------------------------- */
