@@ -33,7 +33,7 @@
     <link rel="manifest" href="site.webmanifest">
     <link rel="me" href="https://github.com/tahasinx">
     <link rel="preload" href="assets/fonts/saira-var.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/style.css?v=7.6.0">
+    <link rel="stylesheet" href="assets/css/style.css?v=7.7.0">
 
     <script>
         // Runs before first paint: theme without a flash, and the first section without a jump.
@@ -477,11 +477,98 @@
 
         <!-- WORK -->
         <section id="work" class="section work" aria-labelledby="work_title">
-            <div class="work_head">
-                <header class="head">
-                    <p class="label">Work</p>
-                    <h2 id="work_title">Selected Projects</h2>
-                </header>
+            <header class="head">
+                <p class="label">Work</p>
+                <h2 id="work_title">What I’ve Built</h2>
+            </header>
+            <nav class="tabs" aria-label="Kinds of work">
+                <a class="tab" href="#work" data-work="live" aria-current="true">Live products</a>
+                <a class="tab" href="#work/selected" data-work="selected">Selected projects</a>
+            </nav>
+            <div id="work_live">
+            <p class="work_intro">Thirteen products, shops and websites I built from scratch, all running today. Click any one to open it.</p>
+            <ul class="projects lives">
+                <li class="live">
+                    <div class="live_win"><p class="live_bar" aria-hidden="true"><i></i><i></i><i></i><span>eod365.com</span></p><div class="live_view"><img src="assets/img/live/eod365-small.webp" srcset="assets/img/live/eod365-small.webp 800w, assets/img/live/eod365.webp 1600w" sizes="(max-width: 620px) 92vw, (max-width: 860px) 46vw, 330px" width="1600" height="1000" loading="lazy" decoding="async" alt="EOD365 home page: AI-powered productivity insights"></div></div>
+                    <h3><a class="live_link" href="https://eod365.com" target="_blank" rel="noopener">EOD365</a></h3>
+                    <p class="project_blurb">Time tracking, tasks and activity reports for offices and remote teams.</p>
+                    <p class="meta">Employee monitoring</p>
+                </li>
+                <li class="live">
+                    <div class="live_win"><p class="live_bar" aria-hidden="true"><i></i><i></i><i></i><span>lendensoft.com</span></p><div class="live_view"><img src="assets/img/live/lendensoft-small.webp" srcset="assets/img/live/lendensoft-small.webp 800w, assets/img/live/lendensoft.webp 1600w" sizes="(max-width: 620px) 92vw, (max-width: 860px) 46vw, 330px" width="1600" height="1000" loading="lazy" decoding="async" alt="LenDen Soft home page: run your business with LenDen Soft"></div></div>
+                    <h3><a class="live_link" href="https://lendensoft.com" target="_blank" rel="noopener">LenDen Soft</a></h3>
+                    <p class="project_blurb">Point of sale, stock across branches and accounts for shops and growing teams.</p>
+                    <p class="meta">POS and ERP</p>
+                </li>
+                <li class="live">
+                    <div class="live_win"><p class="live_bar" aria-hidden="true"><i></i><i></i><i></i><span>isp-desk.com</span></p><div class="live_view"><img src="assets/img/live/isp-desk-small.webp" srcset="assets/img/live/isp-desk-small.webp 800w, assets/img/live/isp-desk.webp 1600w" sizes="(max-width: 620px) 92vw, (max-width: 860px) 46vw, 330px" width="1600" height="1000" loading="lazy" decoding="async" alt="ISP Desk home page: run your ISP, all in one place"></div></div>
+                    <h3><a class="live_link" href="https://isp-desk.com" target="_blank" rel="noopener">ISP Desk</a></h3>
+                    <p class="project_blurb">Subscribers, network, billing and support on one platform for internet providers.</p>
+                    <p class="meta">Internet providers <a class="live_admin" href="https://admin.isp-desk.com" target="_blank" rel="noopener" aria-label="ISP Desk sign-in page">Sign-in page</a></p>
+                </li>
+                <li class="live">
+                    <div class="live_win"><p class="live_bar" aria-hidden="true"><i></i><i></i><i></i><span>ehospital.cloud</span></p><div class="live_view"><img src="assets/img/live/ehospital-small.webp" srcset="assets/img/live/ehospital-small.webp 800w, assets/img/live/ehospital.webp 1600w" sizes="(max-width: 620px) 92vw, (max-width: 860px) 46vw, 330px" width="1600" height="1000" loading="lazy" decoding="async" alt="eHospital home page: hospital management software"></div></div>
+                    <h3><a class="live_link" href="https://ehospital.cloud" target="_blank" rel="noopener">eHospital</a></h3>
+                    <p class="project_blurb">Hospital management: billing, revenue and inventory.</p>
+                    <p class="meta">Healthcare <a class="live_admin" href="https://admin.ehospital.cloud" target="_blank" rel="noopener" aria-label="eHospital sign-in page">Sign-in page</a></p>
+                </li>
+                <li class="live">
+                    <div class="live_win"><p class="live_bar" aria-hidden="true"><i></i><i></i><i></i><span>admin.epharma.cloud</span></p><div class="live_view"><img src="assets/img/live/epharma-small.webp" srcset="assets/img/live/epharma-small.webp 800w, assets/img/live/epharma.webp 1600w" sizes="(max-width: 620px) 92vw, (max-width: 860px) 46vw, 330px" width="1600" height="1000" loading="lazy" decoding="async" alt="Epharma sign-in page: stock, sales and prescriptions in one place"></div></div>
+                    <h3><a class="live_link" href="https://admin.epharma.cloud" target="_blank" rel="noopener">Epharma</a></h3>
+                    <p class="project_blurb">Pharmacy stock, expiry dates, sales and prescriptions in one place.</p>
+                    <p class="meta">Healthcare</p>
+                </li>
+                <li class="live">
+                    <div class="live_win"><p class="live_bar" aria-hidden="true"><i></i><i></i><i></i><span>hisab-e.com</span></p><div class="live_view"><img src="assets/img/live/hisab-e-small.webp" srcset="assets/img/live/hisab-e-small.webp 800w, assets/img/live/hisab-e.webp 1600w" sizes="(max-width: 620px) 92vw, (max-width: 860px) 46vw, 330px" width="1600" height="1000" loading="lazy" decoding="async" alt="Hisab-E home page: a sale flowing into cash, dues, stock and profit"></div></div>
+                    <h3><a class="live_link" href="https://hisab-e.com" target="_blank" rel="noopener">Hisab-E</a></h3>
+                    <p class="project_blurb">Sales, stock, customer dues and profit in one set of books.</p>
+                    <p class="meta">Shop accounts</p>
+                </li>
+                <li class="live">
+                    <div class="live_win"><p class="live_bar" aria-hidden="true"><i></i><i></i><i></i><span>bestposbd.xyz</span></p><div class="live_view"><img src="assets/img/live/bestposbd-small.webp" srcset="assets/img/live/bestposbd-small.webp 800w, assets/img/live/bestposbd.webp 1600w" sizes="(max-width: 620px) 92vw, (max-width: 860px) 46vw, 330px" width="1600" height="1000" loading="lazy" decoding="async" alt="BestPOS home page: sell with speed, stay in control"></div></div>
+                    <h3><a class="live_link" href="https://bestposbd.xyz" target="_blank" rel="noopener">BestPOS</a></h3>
+                    <p class="project_blurb">Fast checkout, live stock for every outlet and clear accounts.</p>
+                    <p class="meta">POS and ERP</p>
+                </li>
+                <li class="live">
+                    <div class="live_win"><p class="live_bar" aria-hidden="true"><i></i><i></i><i></i><span>genzlife.bd</span></p><div class="live_view"><img src="assets/img/live/genzlife-small.webp" srcset="assets/img/live/genzlife-small.webp 800w, assets/img/live/genzlife.webp 1600w" sizes="(max-width: 620px) 92vw, (max-width: 860px) 46vw, 330px" width="1600" height="1000" loading="lazy" decoding="async" alt="GEN-Z LIFE shop: T-shirt banner, categories and a flash sale"></div></div>
+                    <h3><a class="live_link" href="https://genzlife.bd" target="_blank" rel="noopener">GEN-Z LIFE</a></h3>
+                    <p class="project_blurb">Fashion and lifestyle products, with flash sales and order tracking.</p>
+                    <p class="meta">Online shop</p>
+                </li>
+                <li class="live">
+                    <div class="live_win"><p class="live_bar" aria-hidden="true"><i></i><i></i><i></i><span>isparkbd.com</span></p><div class="live_view"><img src="assets/img/live/isparkbd-small.webp" srcset="assets/img/live/isparkbd-small.webp 800w, assets/img/live/isparkbd.webp 1600w" sizes="(max-width: 620px) 92vw, (max-width: 860px) 46vw, 330px" width="1600" height="1000" loading="lazy" decoding="async" alt="iSpark shop: phone banner and popular categories"></div></div>
+                    <h3><a class="live_link" href="https://isparkbd.com" target="_blank" rel="noopener">iSpark</a></h3>
+                    <p class="project_blurb">New and used phones, sound devices and accessories.</p>
+                    <p class="meta">Online shop</p>
+                </li>
+                <li class="live">
+                    <div class="live_win"><p class="live_bar" aria-hidden="true"><i></i><i></i><i></i><span>anzumsjewellery.com</span></p><div class="live_view"><img src="assets/img/live/anzumsjewellery-small.webp" srcset="assets/img/live/anzumsjewellery-small.webp 800w, assets/img/live/anzumsjewellery.webp 1600w" sizes="(max-width: 620px) 92vw, (max-width: 860px) 46vw, 330px" width="1600" height="1000" loading="lazy" decoding="async" alt="Anzum’s Jewellery shop: bridal jewellery"></div></div>
+                    <h3><a class="live_link" href="https://anzumsjewellery.com" target="_blank" rel="noopener">Anzum’s Jewellery</a></h3>
+                    <p class="project_blurb">Necklaces, bangles, rings and bridal jewellery.</p>
+                    <p class="meta">Online shop</p>
+                </li>
+                <li class="live">
+                    <div class="live_win"><p class="live_bar" aria-hidden="true"><i></i><i></i><i></i><span>tukitakishoppingbd.com</span></p><div class="live_view"><img src="assets/img/live/tukitakishoppingbd-small.webp" srcset="assets/img/live/tukitakishoppingbd-small.webp 800w, assets/img/live/tukitakishoppingbd.webp 1600w" sizes="(max-width: 620px) 92vw, (max-width: 860px) 46vw, 330px" width="1600" height="1000" loading="lazy" decoding="async" alt="Tuki-Taki Shopping: fashion banner and categories"></div></div>
+                    <h3><a class="live_link" href="https://tukitakishoppingbd.com" target="_blank" rel="noopener">Tuki-Taki Shopping</a></h3>
+                    <p class="project_blurb">Women’s clothing, bags, shoes and jewellery.</p>
+                    <p class="meta">Online shop</p>
+                </li>
+                <li class="live">
+                    <div class="live_win"><p class="live_bar" aria-hidden="true"><i></i><i></i><i></i><span>waz-it.com</span></p><div class="live_view"><img src="assets/img/live/waz-it-small.webp" srcset="assets/img/live/waz-it-small.webp 800w, assets/img/live/waz-it.webp 1600w" sizes="(max-width: 620px) 92vw, (max-width: 860px) 46vw, 330px" width="1600" height="1000" loading="lazy" decoding="async" alt="Waz IT home page: digital products for start-ups and growing companies"></div></div>
+                    <h3><a class="live_link" href="https://waz-it.com" target="_blank" rel="noopener">Waz IT</a></h3>
+                    <p class="project_blurb">The website of a software engineering company.</p>
+                    <p class="meta">Company website</p>
+                </li>
+                <li class="live">
+                    <div class="live_win"><p class="live_bar" aria-hidden="true"><i></i><i></i><i></i><span>jmasolutionsllc.com</span></p><div class="live_view"><img src="assets/img/live/jmasolutionsllc-small.webp" srcset="assets/img/live/jmasolutionsllc-small.webp 800w, assets/img/live/jmasolutionsllc.webp 1600w" sizes="(max-width: 620px) 92vw, (max-width: 860px) 46vw, 330px" width="1600" height="1000" loading="lazy" decoding="async" alt="JMA Solutions home page: build your remote team"></div></div>
+                    <h3><a class="live_link" href="https://jmasolutionsllc.com" target="_blank" rel="noopener">JMA Solutions</a></h3>
+                    <p class="project_blurb">Remote teams for lead generation, appointment setting and client support.</p>
+                    <p class="meta">Company website</p>
+                </li>
+            </ul>
+            </div>
+            <div id="work_selected">
                 <div class="filters" role="group" aria-label="Filter projects by stack">
                     <button type="button" data-filter="*" aria-pressed="true">All</button>
                     <button type="button" data-filter="stack-dotnet" aria-pressed="false">.NET</button>
@@ -490,7 +577,6 @@
                     <button type="button" data-filter="stack-js" aria-pressed="false">JavaScript</button>
                     <button type="button" data-filter="stack-laravel" aria-pressed="false">Laravel</button>
                 </div>
-            </div>
             <p class="work_intro">Fourteen apps, built end to end and shipped to GitHub: ERPs that run a real factory floor, computer vision that needs no cloud, and tools people actually open in a browser. Click any one to read what it does, or filter by stack.</p>
             <p class="sr" id="filter_status" role="status"></p>
             <ul class="projects" id="projects">
@@ -663,6 +749,7 @@
                     </div>
                 </li>
             </ul>
+            </div>
         </section>
 
         <!-- CONTACT -->
@@ -774,11 +861,11 @@
     <div class="cursor" aria-hidden="true"></div>
 
     <!-- SCRIPTS -->
-    <script src="assets/js/init.js?v=7.6.0" defer></script>
-    <script src="assets/js/ink.js?v=7.6.0" defer></script>
-    <script src="assets/js/face.js?v=7.6.0" defer></script>
-    <script src="assets/js/cv.js?v=7.6.0" defer></script>
-    <script src="assets/js/cord.js?v=7.6.0" defer></script>
+    <script src="assets/js/init.js?v=7.7.0" defer></script>
+    <script src="assets/js/ink.js?v=7.7.0" defer></script>
+    <script src="assets/js/face.js?v=7.7.0" defer></script>
+    <script src="assets/js/cv.js?v=7.7.0" defer></script>
+    <script src="assets/js/cord.js?v=7.7.0" defer></script>
     <script src="assets/js/jquery.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
     <script src="assets/js/email.js" defer></script>

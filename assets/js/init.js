@@ -66,6 +66,7 @@
 				if (first !== true) $("#content").focus({ preventScroll: true });
 			}
 			if (id === "about") selectTab(parts[1]);
+			if (id === "work") showWork(parts[1]);
 			if (id === "work" && parts[1]) openProject(parts[1]); else closeProject();
 		}
 		if (first === true || calm || id === current || !document.startViewTransition) return arrive();
@@ -179,7 +180,7 @@
 
 	/* ---- About tabs ------------------------------------------------- */
 
-	var tabs = $$(".tab");
+	var tabs = $$("#about .tab");
 
 	function selectTab(name) {
 		var tab = tabs.filter(function (t) { return t.dataset.tab === name; })[0] || tabs[0];
@@ -236,6 +237,16 @@
 
 	/* ---- Work ------------------------------------------------------- */
 
+	// #work is the live products; #work/selected and #work/SLUG the projects on GitHub
+	function showWork(part) {
+		var live = part !== "selected" && !projects.some(function (p) { return p.dataset.slug === part; });
+		$("#work_live").hidden = !live;
+		$("#work_selected").hidden = live;
+		$$("#work .tab").forEach(function (t) {
+			if ((t.dataset.work === "live") === live) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current");
+		});
+	}
+
 	var projects = $$(".project");
 	var filters = $$(".filters button");
 
@@ -256,7 +267,8 @@
 
 	function openProject(slug) {
 		var item = projects.filter(function (p) { return p.dataset.slug === slug; })[0];
-		if (!item || (sheet.open && openSlug === slug)) return;
+		if (!item) return closeProject(); // #work/selected
+		if (sheet.open && openSlug === slug) return;
 		openSlug = slug;
 
 		var img = $(".shot:not(.shot_icon) img", item), big = $(".sheet_shot img", sheet);
@@ -280,7 +292,7 @@
 		if (current === "work") $("#p-" + openSlug + " .project_link").focus({ preventScroll: true });
 		openSlug = null;
 	}
-	function leaveProject() { history.pushState(null, "", "#work"); closeProject(); }
+	function leaveProject() { history.pushState(null, "", "#work/selected"); closeProject(); }
 
 	// The links lead to real pages, for search engines and new tabs; a plain click opens the sheet
 	projects.forEach(function (p) {
@@ -357,7 +369,7 @@
 	/* ---- Motion graphics that need a hand --------------------------- */
 
 	// Order of arrival
-	[".card", ".project", ".skill"].forEach(function (s) {
+	[".card", ".project", ".live", ".skill"].forEach(function (s) {
 		$$(s).forEach(function (el, i) { el.style.setProperty("--i", Math.min(i, 9)); });
 	});
 
