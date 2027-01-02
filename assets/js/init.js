@@ -91,6 +91,67 @@
 	});
 	matchMedia("(max-width: 1040px)").addEventListener("change", closeMenu);
 
+	/* ---- Pull past the end (small screens) ---------------------------- */
+
+	// A swipe that starts at the very end of a section leads to the next one, at the very
+	// top to the previous one. Where there is none, the page reloads.
+	(function () {
+		var small = matchMedia("(max-width: 1040px)"), pill = $(".pull"), text = $("span", pill);
+		var START = 14, FAR = 110; // px: when the hint appears, when letting go counts
+		var x = 0, y = 0, ends = null, way = 0, far = 0, busy = false;
+
+		function atEnd(w) { return w < 0 ? scrollY <= 2 : root.scrollHeight - innerHeight - scrollY <= 4; }
+		function target(w) { return sections[sections.findIndex(function (s) { return s.id === current; }) + w]; }
+		function typing() { return /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName); }
+		function draft() { return $$(".contact_form input, .contact_form textarea").some(function (f) { return f.value.trim(); }); }
+		function stop() { ends = null; way = far = 0; pill.classList.remove("is-on", "is-ready"); }
+
+		function hint(w) {
+			var to = target(w), name = to && $('#menu .nav a[href="#' + to.id + '"]').lastChild.textContent.trim();
+			way = w;
+			text.textContent = to ? (w > 0 ? "Next: " : "Previous: ") + name : "Reload";
+			pill.classList.toggle("at-top", w < 0);
+			pill.classList.toggle("is-reload", !to);
+		}
+
+		document.addEventListener("touchstart", function (e) {
+			if (busy) return;
+			stop();
+			if (!small.matches || e.touches.length > 1 || document.body.classList.contains("is-locked")) return;
+			var box = e.target.closest("textarea");
+			if (typing() || e.target.closest(".cord") || (box && box.scrollHeight > box.clientHeight + 1) || (window.visualViewport && visualViewport.scale > 1.05)) return;
+			x = e.touches[0].clientX; y = e.touches[0].clientY;
+			ends = { "-1": atEnd(-1), "1": atEnd(1) };
+		}, { passive: true });
+
+		document.addEventListener("touchmove", function (e) {
+			if (busy || !ends) return;
+			var dx = e.touches[0].clientX - x, dy = y - e.touches[0].clientY, w = dy > 0 ? 1 : -1;
+			far = Math.abs(dy);
+			if (e.touches.length > 1 || (!way && Math.abs(dx) > START && Math.abs(dx) > far)) return stop(); // a pinch, or a sideways swipe
+			if (!way) {
+				if (far < START) return;
+				if (!ends[w] || String(getSelection())) return stop();
+				if (!target(w) && draft()) return stop(); // never throw away a half-written message
+				hint(w);
+			}
+			if (w !== way) far = 0; // pulled back
+			else if (!atEnd(way)) return stop();
+			pill.style.setProperty("--pull", Math.max(0, Math.min(1, (far - START) / (FAR - START))).toFixed(3));
+			pill.classList.toggle("is-on", far >= START);
+			pill.classList.toggle("is-ready", far >= FAR);
+		}, { passive: true });
+
+		document.addEventListener("touchend", function () {
+			if (busy) return;
+			var to = target(way), go = ends && way && far >= FAR;
+			if (!go) return stop();
+			if (to) { stop(); location.hash = "#" + to.id; }
+			else { busy = true; pill.classList.add("is-busy"); location.reload(); }
+		});
+		document.addEventListener("touchcancel", function () { if (!busy) stop(); });
+	})();
+
 	/* ---- About tabs ------------------------------------------------- */
 
 	var tabs = $$(".tab");

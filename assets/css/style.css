@@ -69,6 +69,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 main:focus, h2:focus { outline: none; }
 
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pull { display: none; }
 .skip { position: fixed; z-index: 50; top: 8px; left: 8px; padding: 10px 16px; background: var(--button); color: #fff; transform: translateY(-200%); }
 .skip:focus { transform: none; }
 .sprite { position: absolute; }
@@ -484,7 +485,25 @@ dialog::backdrop { background: rgb(15 17 21 / .6); }
 	.menu .nav a { padding: 10px 0; font-size: 17px; }
 	.stage { padding-top: 60px; }
 	.section { min-height: calc(100svh - 60px); padding: 48px 32px 104px; }
+	/* Pull past the end: init.js */
+	.js, .js body { overscroll-behavior-y: none; } /* the browser's own pull to refresh would get in the way */
+	.pull {
+		position: fixed; z-index: 18; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 10px;
+		padding: 7px 18px 7px 8px; border: 1px solid var(--line); border-radius: 99px;
+		background: var(--surface); color: var(--ink); font-size: 15px; font-weight: 500; line-height: 1; white-space: nowrap; pointer-events: none;
+		opacity: 0; transform: translate(-50%, 24px); transition: opacity .2s, transform .25s var(--ease), background-color .15s, color .15s, border-color .15s;
+	}
+	.pull.at-top { top: 74px; bottom: auto; transform: translate(-50%, -24px); }
+	.pull.is-on { opacity: 1; transform: translate(-50%, 0); }
+	.pull.is-ready { background: var(--button); border-color: var(--button); color: #fff; }
+	.pull svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+	.pull .ring { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--pull, 0)); transform: rotate(-90deg); transform-origin: 50% 50%; }
+	.pull .again, .pull.is-reload .arrow { display: none; }
+	.pull.is-reload .again { display: inline; }
+	.pull.at-top .arrow { transform: rotate(180deg); transform-origin: 50% 50%; }
+	.pull.is-busy svg { animation: turn .8s linear infinite; }
 }
+@keyframes turn { to { transform: rotate(1turn); } }
 
 @media (max-width: 860px) {
 	.contact .spot { position: relative; bottom: 0; width: 100%; max-width: 440px; margin-top: 20px; }
